@@ -1,0 +1,43 @@
+NVIDIA A100 80GB PCIe PyTorch=2.9.0+cu128 FlagGems=/work/sources/FlagGems/src/flag_gems/__init__.py
+/opt/conda/lib/python3.11/site-packages/torch/library.py:364: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::mm(Tensor self, Tensor mat2) -> Tensor
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: CUDA
+  previous kernel: registered at /pytorch/aten/src/ATen/LegacyBatchingRegistrations.cpp:1079
+       new kernel: registered at /work/sources/FlagGems/src/flag_gems/__init__.py:2917 (Triggered internally at /pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:218.)
+  self.m.impl(
+flaggems_mm_f16_128x128x128_b1 passed
+flaggems_mm_f16_512x512x512_b1 passed
+flaggems_mm_f16_1024x1024x1024_b1 passed
+flaggems_mm_f16_2048x2048x2048_b1 passed
+flaggems_mm_f16_64x1024x512_b1 passed
+flaggems_mm_f16_32x2048x1024_b1 passed
+flaggems_mm_f16_256x1536x768_b1 passed
+flaggems_mm_f16_514x258x130_b1 passed
+flaggems_bmm_f16_64x128x128_b2 passed
+flaggems_bmm_f16_64x128x128_b8 passed
+flaggems_bmm_f16_64x128x128_b32 passed
+flaggems_bmm_f16_256x256x128_b2 passed
+flaggems_bmm_f16_256x256x128_b8 passed
+flaggems_bmm_f16_256x256x128_b32 passed
+flaggems_bmm_f16_128x512x256_b2 passed
+flaggems_bmm_f16_128x512x256_b8 passed
+flaggems_bmm_f16_128x512x256_b32 passed
+flaggems_mm_bf16_128x128x128_b1 passed
+flaggems_mm_bf16_512x512x512_b1 passed
+flaggems_mm_bf16_1024x1024x1024_b1 passed
+flaggems_mm_bf16_2048x2048x2048_b1 passed
+flaggems_mm_bf16_64x1024x512_b1 passed
+flaggems_mm_bf16_32x2048x1024_b1 passed
+flaggems_mm_bf16_256x1536x768_b1 passed
+flaggems_mm_bf16_514x258x130_b1 passed
+flaggems_bmm_bf16_64x128x128_b2 passed
+flaggems_bmm_bf16_64x128x128_b8 passed
+flaggems_bmm_bf16_64x128x128_b32 passed
+flaggems_bmm_bf16_256x256x128_b2 passed
+flaggems_bmm_bf16_256x256x128_b8 passed
+flaggems_bmm_bf16_256x256x128_b32 passed
+flaggems_bmm_bf16_128x512x256_b2 passed
+flaggems_bmm_bf16_128x512x256_b8 passed
+flaggems_bmm_bf16_128x512x256_b32 passed
