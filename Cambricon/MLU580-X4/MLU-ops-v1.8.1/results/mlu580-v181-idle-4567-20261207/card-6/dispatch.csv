@@ -1,0 +1,55 @@
+case_id,physical_card,kernel,dispatch_detail
+abs_fp32_n4096,6,Kernel3StagePipelineAbs,
+abs_fp32_n1048576,6,Kernel3StagePipelineAbs,
+abs_fp32_n262144,6,Kernel3StagePipelineAbs,
+abs_fp32_n16384,6,Kernel3StagePipelineAbs,
+abs_fp16_n4096,6,Kernel3StagePipelineAbs,
+abs_fp16_n16384,6,Kernel3StagePipelineAbs,
+abs_fp16_n262144,6,Kernel3StagePipelineAbs,
+abs_fp32_n257,6,Kernel3StagePipelineAbs,
+abs_fp32_n65536,6,Kernel3StagePipelineAbs,
+abs_fp32_n4194304,6,Kernel3StagePipelineAbs,
+abs_fp16_n1048576,6,Kernel3StagePipelineAbs,
+abs_fp16_n1048579,6,Kernel3StagePipelineAbs,
+abs_fp32_n1048579,6,Kernel3StagePipelineAbs,
+abs_fp16_n257,6,Kernel3StagePipelineAbs,
+abs_fp16_n65536,6,Kernel3StagePipelineAbs,
+sqrt_fp32_n1048579,6,Kernel3StagePipelineSqrt,.
+sqrt_fp32_n4194304,6,Kernel3StagePipelineSqrt,.
+sqrt_fp32_n1048576,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n4096,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n65536,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n1048579,6,Kernel3StagePipelineSqrt,.
+sqrt_fp32_n262144,6,Kernel3StagePipelineSqrt,.
+sqrt_fp32_n257,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n4194304,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n1048576,6,Kernel3StagePipelineSqrt,.
+sqrt_fp32_n4096,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n257,6,Kernel3StagePipelineSqrt,.
+sqrt_fp32_n16384,6,Kernel3StagePipelineSqrt,.
+sqrt_fp32_n65536,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n16384,6,Kernel3StagePipelineSqrt,.
+sqrt_fp16_n262144,6,Kernel3StagePipelineSqrt,.
+nms_rotated_n128_disjoint,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n256_disjoint,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n256_clustered,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n512_disjoint,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n64_clustered,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n32_clustered,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n128_clustered,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n32_disjoint,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n512_clustered,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n64_disjoint,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n1024_clustered,6,MLUKernelNmsRotated,in UNION1 type
+nms_rotated_n1024_disjoint,6,MLUKernelNmsRotated,in UNION1 type
+ms_deform_attn_forward_q128_p4,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q128_p8,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q1_p4,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 2, 1>>>"
+ms_deform_attn_forward_q1024_p4,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q128_p2,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q128_p16,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q128_p1,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q17_p4,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q64_p4,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q300_p4,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"
+ms_deform_attn_forward_q512_p4,6,MLUKernelMsDeformAttnForwardSmallChannel,"<<<Union1, 4, 4, 1>>>"

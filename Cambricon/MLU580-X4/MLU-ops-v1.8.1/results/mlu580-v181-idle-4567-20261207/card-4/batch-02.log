@@ -1,0 +1,1236 @@
+Note: Google Test filter = abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*
+[==========] Running 54 test cases from 4 test suites.
+[----------] Global test environment set-up.
+[2026-12-07 07:05:02.670622][MLU-OPS][WARNING][49102][Card:0]: mluOpInternalGetCommitId not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:327  pid:49102]
+fatal: not a git repository (or any of the parent directories): .git
+[2026-12-07 07:05:02.672409][MLU-OPS][WARNING][49102][Card:0]: mluOpInternalGetBranchInfo not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:290  pid:49102]
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+[date                   ]: 2026_12_07_15_05_02
+[mluop_version           ]: 1.8.0
+[mlu_platform           ]: MLU580-X4
+[job_limit              ]: 
+[cluster_limit          ]: 
+[commit_id              ]: 
+[mluop_branch            ]: 
+[driver_version         ]: 6.5.47
+[cnrt_version           ]: 7.7.2
+[ip                     ]: 172.23.0.1
+[repeat_count           ]: 100
+[----------] 15 tests from abs/TestSuite
+[ RUN      ] abs/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 1.61 (us)
+[MLU Hardware Time CV          ]: 0.30295
+[Average MLU Interface Time    ]: 3.4605 (us)
+[Average MLU IO Efficiency     ]: 0.0152891
+[Average MLU Compute Efficiency]: 0.00382226
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 32768 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n4096.prototxt
+[       OK ] abs/TestSuite.mluOp/0 (10 ms)
+[ RUN      ] abs/TestSuite.mluOp/1
+[Average MLU Hardware Time     ]: 8.93 (us)
+[MLU Hardware Time CV          ]: 0.0285719
+[Average MLU Interface Time    ]: 2.47575 (us)
+[Average MLU IO Efficiency     ]: 0.705659
+[Average MLU Compute Efficiency]: 0.176415
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38861e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n1048576.prototxt
+[       OK ] abs/TestSuite.mluOp/1 (112 ms)
+[ RUN      ] abs/TestSuite.mluOp/2
+[Average MLU Hardware Time     ]: 4 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 2.50625 (us)
+[Average MLU IO Efficiency     ]: 0.393846
+[Average MLU Compute Efficiency]: 0.0984615
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 2.09715e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n262144.prototxt
+[       OK ] abs/TestSuite.mluOp/2 (31 ms)
+[ RUN      ] abs/TestSuite.mluOp/3
+[Average MLU Hardware Time     ]: 2 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 2.39 (us)
+[Average MLU IO Efficiency     ]: 0.0492308
+[Average MLU Compute Efficiency]: 0.0123077
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 131072 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n16384.prototxt
+[       OK ] abs/TestSuite.mluOp/3 (5 ms)
+[ RUN      ] abs/TestSuite.mluOp/4
+[Average MLU Hardware Time     ]: 1.64 (us)
+[MLU Hardware Time CV          ]: 0.292683
+[Average MLU Interface Time    ]: 2.889 (us)
+[Average MLU IO Efficiency     ]: 0.00750469
+[Average MLU Compute Efficiency]: 0.00187617
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 16384 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n4096.prototxt
+[       OK ] abs/TestSuite.mluOp/4 (5 ms)
+[ RUN      ] abs/TestSuite.mluOp/5
+[Average MLU Hardware Time     ]: 2 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 2.46825 (us)
+[Average MLU IO Efficiency     ]: 0.0246154
+[Average MLU Compute Efficiency]: 0.00615385
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 65536 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n16384.prototxt
+[       OK ] abs/TestSuite.mluOp/5 (6 ms)
+[ RUN      ] abs/TestSuite.mluOp/6
+[Average MLU Hardware Time     ]: 3 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 2.61525 (us)
+[Average MLU IO Efficiency     ]: 0.262564
+[Average MLU Compute Efficiency]: 0.065641
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 1.04858e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n262144.prototxt
+[       OK ] abs/TestSuite.mluOp/6 (37 ms)
+[ RUN      ] abs/TestSuite.mluOp/7
+[Average MLU Hardware Time     ]: 1.23 (us)
+[MLU Hardware Time CV          ]: 0.34214
+[Average MLU Interface Time    ]: 2.44625 (us)
+[Average MLU IO Efficiency     ]: 0.00125567
+[Average MLU Compute Efficiency]: 0.000313917
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 2056 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n257.prototxt
+[       OK ] abs/TestSuite.mluOp/7 (3 ms)
+[ RUN      ] abs/TestSuite.mluOp/8
+[Average MLU Hardware Time     ]: 2.03 (us)
+[MLU Hardware Time CV          ]: 0.0840331
+[Average MLU Interface Time    ]: 2.36725 (us)
+[Average MLU IO Efficiency     ]: 0.194013
+[Average MLU Compute Efficiency]: 0.0485032
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 524288 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n65536.prototxt
+[       OK ] abs/TestSuite.mluOp/8 (10 ms)
+[ RUN      ] abs/TestSuite.mluOp/9
+[Average MLU Hardware Time     ]: 29.86 (us)
+[MLU Hardware Time CV          ]: 0.0125486
+[Average MLU Interface Time    ]: 3.96925 (us)
+[Average MLU IO Efficiency     ]: 0.844144
+[Average MLU Compute Efficiency]: 0.211036
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4.1943e+06 (Ops)
+[MLU TheoryIOs          ]: 3.35544e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n4194304.prototxt
+[       OK ] abs/TestSuite.mluOp/9 (448 ms)
+[ RUN      ] abs/TestSuite.mluOp/10
+[Average MLU Hardware Time     ]: 6 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 2.637 (us)
+[Average MLU IO Efficiency     ]: 0.525128
+[Average MLU Compute Efficiency]: 0.131282
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.1943e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n1048576.prototxt
+[       OK ] abs/TestSuite.mluOp/10 (145 ms)
+[ RUN      ] abs/TestSuite.mluOp/11
+[Average MLU Hardware Time     ]: 6 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 2.53025 (us)
+[Average MLU IO Efficiency     ]: 0.52513
+[Average MLU Compute Efficiency]: 0.131282
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.19432e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n1048579.prototxt
+[       OK ] abs/TestSuite.mluOp/11 (146 ms)
+[ RUN      ] abs/TestSuite.mluOp/12
+[Average MLU Hardware Time     ]: 8.97 (us)
+[MLU Hardware Time CV          ]: 0.0190175
+[Average MLU Interface Time    ]: 3.11225 (us)
+[Average MLU IO Efficiency     ]: 0.702515
+[Average MLU Compute Efficiency]: 0.175629
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38863e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n1048579.prototxt
+[       OK ] abs/TestSuite.mluOp/12 (114 ms)
+[ RUN      ] abs/TestSuite.mluOp/13
+[Average MLU Hardware Time     ]: 1.16 (us)
+[MLU Hardware Time CV          ]: 0.31604
+[Average MLU Interface Time    ]: 3.081 (us)
+[Average MLU IO Efficiency     ]: 0.00066572
+[Average MLU Compute Efficiency]: 0.00016643
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 1028 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n257.prototxt
+[       OK ] abs/TestSuite.mluOp/13 (4 ms)
+[ RUN      ] abs/TestSuite.mluOp/14
+[Average MLU Hardware Time     ]: 2 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 3.1945 (us)
+[Average MLU IO Efficiency     ]: 0.0984615
+[Average MLU Compute Efficiency]: 0.0246154
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 262144 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n65536.prototxt
+[       OK ] abs/TestSuite.mluOp/14 (12 ms)
+[----------] 15 tests from abs/TestSuite (1089 ms total)
+
+[----------] 16 tests from sqrt/TestSuite
+[ RUN      ] sqrt/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 10.27 (us)
+[MLU Hardware Time CV          ]: 0.0432288
+[Average MLU Interface Time    ]: 3.72275 (us)
+[Average MLU IO Efficiency     ]: 0.613589
+[Average MLU Compute Efficiency]: 0.153397
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38863e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.590017e-09
+DIFF2: 2.294966e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n1048579.prototxt
+[       OK ] sqrt/TestSuite.mluOp/0 (104 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/1
+[Average MLU Hardware Time     ]: 30.99 (us)
+[MLU Hardware Time CV          ]: 0.0133007
+[Average MLU Interface Time    ]: 3.44625 (us)
+[Average MLU IO Efficiency     ]: 0.813364
+[Average MLU Compute Efficiency]: 0.203341
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4.1943e+06 (Ops)
+[MLU TheoryIOs          ]: 3.35544e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.585439e-09
+DIFF2: 2.293751e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n4194304.prototxt
+[       OK ] sqrt/TestSuite.mluOp/1 (402 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/2
+[Average MLU Hardware Time     ]: 10.08 (us)
+[MLU Hardware Time CV          ]: 0.026914
+[Average MLU Interface Time    ]: 3.26575 (us)
+[Average MLU IO Efficiency     ]: 0.625153
+[Average MLU Compute Efficiency]: 0.156288
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38861e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.590032e-09
+DIFF2: 2.294968e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n1048576.prototxt
+[       OK ] sqrt/TestSuite.mluOp/2 (104 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/3
+[Average MLU Hardware Time     ]: 1.9 (us)
+[MLU Hardware Time CV          ]: 0.157895
+[Average MLU Interface Time    ]: 3.2805 (us)
+[Average MLU IO Efficiency     ]: 0.00647773
+[Average MLU Compute Efficiency]: 0.00161943
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 16384 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.972096e-08
+DIFF2: 3.674047e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n4096.prototxt
+[       OK ] sqrt/TestSuite.mluOp/3 (5 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/4
+[Average MLU Hardware Time     ]: 2.18 (us)
+[MLU Hardware Time CV          ]: 0.176233
+[Average MLU Interface Time    ]: 3.6305 (us)
+[Average MLU IO Efficiency     ]: 0.0903317
+[Average MLU Compute Efficiency]: 0.0225829
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 262144 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.765838e-07
+DIFF2: 8.617236e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n65536.prototxt
+[       OK ] sqrt/TestSuite.mluOp/4 (12 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/5
+[Average MLU Hardware Time     ]: 8.97 (us)
+[MLU Hardware Time CV          ]: 0.0190175
+[Average MLU Interface Time    ]: 3.1485 (us)
+[Average MLU IO Efficiency     ]: 0.351257
+[Average MLU Compute Efficiency]: 0.0878143
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.19432e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.385616e-07
+DIFF2: 7.724938e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n1048579.prototxt
+[       OK ] sqrt/TestSuite.mluOp/5 (129 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/6
+[Average MLU Hardware Time     ]: 4.01 (us)
+[MLU Hardware Time CV          ]: 0.0248127
+[Average MLU Interface Time    ]: 3.3825 (us)
+[Average MLU IO Efficiency     ]: 0.392864
+[Average MLU Compute Efficiency]: 0.098216
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 2.09715e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.584598e-09
+DIFF2: 2.291516e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n262144.prototxt
+[       OK ] sqrt/TestSuite.mluOp/6 (29 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/7
+[Average MLU Hardware Time     ]: 1.43 (us)
+[MLU Hardware Time CV          ]: 0.346207
+[Average MLU Interface Time    ]: 3.20775 (us)
+[Average MLU IO Efficiency     ]: 0.00108005
+[Average MLU Compute Efficiency]: 0.000270012
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 2056 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 4.613565e-09
+DIFF2: 2.077981e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n257.prototxt
+[       OK ] sqrt/TestSuite.mluOp/7 (4 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/8
+[Average MLU Hardware Time     ]: 23.51 (us)
+[MLU Hardware Time CV          ]: 0.0212633
+[Average MLU Interface Time    ]: 4.23275 (us)
+[Average MLU IO Efficiency     ]: 0.536073
+[Average MLU Compute Efficiency]: 0.134018
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4.1943e+06 (Ops)
+[MLU TheoryIOs          ]: 1.67772e+07 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.383843e-07
+DIFF2: 7.713642e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n4194304.prototxt
+[       OK ] sqrt/TestSuite.mluOp/8 (513 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/9
+[Average MLU Hardware Time     ]: 8.39 (us)
+[MLU Hardware Time CV          ]: 0.0581347
+[Average MLU Interface Time    ]: 3.28825 (us)
+[Average MLU IO Efficiency     ]: 0.375539
+[Average MLU Compute Efficiency]: 0.0938847
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.1943e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.385620e-07
+DIFF2: 7.724947e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n1048576.prototxt
+[       OK ] sqrt/TestSuite.mluOp/9 (130 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/10
+[Average MLU Hardware Time     ]: 1.66 (us)
+[MLU Hardware Time CV          ]: 0.285367
+[Average MLU Interface Time    ]: 3.23125 (us)
+[Average MLU IO Efficiency     ]: 0.0148285
+[Average MLU Compute Efficiency]: 0.00370714
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 32768 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.307222e-09
+DIFF2: 2.229864e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n4096.prototxt
+[       OK ] sqrt/TestSuite.mluOp/10 (4 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/11
+[Average MLU Hardware Time     ]: 1.34 (us)
+[MLU Hardware Time CV          ]: 0.353514
+[Average MLU Interface Time    ]: 3.1725 (us)
+[Average MLU IO Efficiency     ]: 0.000576295
+[Average MLU Compute Efficiency]: 0.000144074
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 1028 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n257.prototxt
+[       OK ] sqrt/TestSuite.mluOp/11 (4 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/12
+[Average MLU Hardware Time     ]: 2 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 3.501 (us)
+[Average MLU IO Efficiency     ]: 0.0492308
+[Average MLU Compute Efficiency]: 0.0123077
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 131072 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.400552e-09
+DIFF2: 2.249327e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n16384.prototxt
+[       OK ] sqrt/TestSuite.mluOp/12 (6 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/13
+[Average MLU Hardware Time     ]: 2.21 (us)
+[MLU Hardware Time CV          ]: 0.184302
+[Average MLU Interface Time    ]: 3.3035 (us)
+[Average MLU IO Efficiency     ]: 0.178211
+[Average MLU Compute Efficiency]: 0.0445527
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 524288 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.411816e-09
+DIFF2: 2.251118e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n65536.prototxt
+[       OK ] sqrt/TestSuite.mluOp/13 (10 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/14
+[Average MLU Hardware Time     ]: 2 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 3.17 (us)
+[Average MLU IO Efficiency     ]: 0.0246154
+[Average MLU Compute Efficiency]: 0.00615385
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 65536 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 2.105300e-07
+DIFF2: 9.426868e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n16384.prototxt
+[       OK ] sqrt/TestSuite.mluOp/14 (6 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/15
+[Average MLU Hardware Time     ]: 4 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 3.2555 (us)
+[Average MLU IO Efficiency     ]: 0.196923
+[Average MLU Compute Efficiency]: 0.0492308
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 1.04858e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.447193e-07
+DIFF2: 7.843242e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n262144.prototxt
+[       OK ] sqrt/TestSuite.mluOp/15 (36 ms)
+[----------] 16 tests from sqrt/TestSuite (1498 ms total)
+
+[----------] 12 tests from nms_rotated/TestSuite
+[ RUN      ] nms_rotated/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 7433.17 (us)
+[MLU Hardware Time CV          ]: 5.05347e-05
+[Average MLU Interface Time    ]: 4.59725 (us)
+[Average MLU IO Efficiency     ]: 3.62202e-07
+[Average MLU Compute Efficiency]: 0.00155229
+[Average MLU Workspace Size    ]: 3072 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 7.68e+06 (Ops)
+[MLU TheoryIOs          ]: 3584 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n128_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/0 (768 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/1
+[Average MLU Hardware Time     ]: 14863.9 (us)
+[MLU Hardware Time CV          ]: 1.71655e-05
+[Average MLU Interface Time    ]: 4.169 (us)
+[Average MLU IO Efficiency     ]: 3.62261e-07
+[Average MLU Compute Efficiency]: 0.00155255
+[Average MLU Workspace Size    ]: 6144 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.536e+07 (Ops)
+[MLU TheoryIOs          ]: 7168 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n256_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/1 (1536 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/2
+[Average MLU Hardware Time     ]: 5072.99 (us)
+[MLU Hardware Time CV          ]: 1.96134e-05
+[Average MLU Interface Time    ]: 4.58325 (us)
+[Average MLU IO Efficiency     ]: 1.06143e-06
+[Average MLU Compute Efficiency]: 0.000568622
+[Average MLU Workspace Size    ]: 6144 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.92e+06 (Ops)
+[MLU TheoryIOs          ]: 7168 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n256_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/2 (524 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/3
+[Average MLU Hardware Time     ]: 29727.8 (us)
+[MLU Hardware Time CV          ]: 1.39347e-05
+[Average MLU Interface Time    ]: 7.4085 (us)
+[Average MLU IO Efficiency     ]: 3.62262e-07
+[Average MLU Compute Efficiency]: 0.00155255
+[Average MLU Workspace Size    ]: 12288 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 3.072e+07 (Ops)
+[MLU TheoryIOs          ]: 14336 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n512_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/3 (3116 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/4
+[Average MLU Hardware Time     ]: 1272.09 (us)
+[MLU Hardware Time CV          ]: 0.00022497
+[Average MLU Interface Time    ]: 3.631 (us)
+[Average MLU IO Efficiency     ]: 1.05822e-06
+[Average MLU Compute Efficiency]: 0.000566905
+[Average MLU Workspace Size    ]: 1536 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 480000 (Ops)
+[MLU TheoryIOs          ]: 1792 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n64_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/4 (135 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/5
+[Average MLU Hardware Time     ]: 635 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 3.34425 (us)
+[Average MLU IO Efficiency     ]: 1.05996e-06
+[Average MLU Compute Efficiency]: 0.000567838
+[Average MLU Workspace Size    ]: 768 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 240000 (Ops)
+[MLU TheoryIOs          ]: 896 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n32_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/5 (71 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/6
+[Average MLU Hardware Time     ]: 2539.01 (us)
+[MLU Hardware Time CV          ]: 3.9188e-05
+[Average MLU Interface Time    ]: 3.69575 (us)
+[Average MLU IO Efficiency     ]: 1.06038e-06
+[Average MLU Compute Efficiency]: 0.000568059
+[Average MLU Workspace Size    ]: 3072 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 960000 (Ops)
+[MLU TheoryIOs          ]: 3584 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n128_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/6 (265 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/7
+[Average MLU Hardware Time     ]: 1857.15 (us)
+[MLU Hardware Time CV          ]: 0.000192268
+[Average MLU Interface Time    ]: 3.50025 (us)
+[Average MLU IO Efficiency     ]: 3.62425e-07
+[Average MLU Compute Efficiency]: 0.00155325
+[Average MLU Workspace Size    ]: 768 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.92e+06 (Ops)
+[MLU TheoryIOs          ]: 896 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n32_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/7 (195 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/8
+[Average MLU Hardware Time     ]: 10141 (us)
+[MLU Hardware Time CV          ]: 9.81154e-06
+[Average MLU Interface Time    ]: 10.1387 (us)
+[Average MLU IO Efficiency     ]: 1.06195e-06
+[Average MLU Compute Efficiency]: 0.000568902
+[Average MLU Workspace Size    ]: 12288 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 3.84e+06 (Ops)
+[MLU TheoryIOs          ]: 14336 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n512_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/8 (1047 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/9
+[Average MLU Hardware Time     ]: 3718.74 (us)
+[MLU Hardware Time CV          ]: 0.000117952
+[Average MLU Interface Time    ]: 5.409 (us)
+[Average MLU IO Efficiency     ]: 3.61992e-07
+[Average MLU Compute Efficiency]: 0.00155139
+[Average MLU Workspace Size    ]: 1536 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 3.84e+06 (Ops)
+[MLU TheoryIOs          ]: 1792 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n64_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/9 (386 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/10
+[Average MLU Hardware Time     ]: 20278 (us)
+[MLU Hardware Time CV          ]: 4.90674e-06
+[Average MLU Interface Time    ]: 5.2055 (us)
+[Average MLU IO Efficiency     ]: 1.06216e-06
+[Average MLU Compute Efficiency]: 0.000569014
+[Average MLU Workspace Size    ]: 24576 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 7.68e+06 (Ops)
+[MLU TheoryIOs          ]: 28672 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n1024_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/10 (2116 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/11
+[Average MLU Hardware Time     ]: 59465.1 (us)
+[MLU Hardware Time CV          ]: 4.81262e-06
+[Average MLU Interface Time    ]: 12.9455 (us)
+[Average MLU IO Efficiency     ]: 3.62203e-07
+[Average MLU Compute Efficiency]: 0.0015523
+[Average MLU Workspace Size    ]: 24576 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 6.144e+07 (Ops)
+[MLU TheoryIOs          ]: 28672 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n1024_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/11 (6430 ms)
+[----------] 12 tests from nms_rotated/TestSuite (16623 ms total)
+
+[----------] 11 tests from ms_deform_attn_forward/TestSuite
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 586.17 (us)
+[MLU Hardware Time CV          ]: 0.00287554
+[Average MLU Interface Time    ]: 3.91525 (us)
+[Average MLU IO Efficiency     ]: 0.0111704
+[Average MLU Compute Efficiency]: 0.00046193
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 180224 (Ops)
+[MLU TheoryIOs          ]: 8.71634e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.406092e-08
+DIFF2: 7.673513e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/0 (287 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/1
+[Average MLU Hardware Time     ]: 1163.08 (us)
+[MLU Hardware Time CV          ]: 0.00235362
+[Average MLU Interface Time    ]: 3.341 (us)
+[Average MLU IO Efficiency     ]: 0.0111746
+[Average MLU Compute Efficiency]: 0.000465607
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 360448 (Ops)
+[MLU TheoryIOs          ]: 1.73016e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 7.454175e-08
+DIFF2: 1.000966e-07
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p8.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/1 (535 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/2
+[Average MLU Hardware Time     ]: 66.92 (us)
+[MLU Hardware Time CV          ]: 0.00405399
+[Average MLU Interface Time    ]: 3.218 (us)
+[Average MLU IO Efficiency     ]: 0.000764942
+[Average MLU Compute Efficiency]: 3.16106e-05
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1408 (Ops)
+[MLU TheoryIOs          ]: 68144 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.249564e-08
+DIFF2: 7.571323e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q1_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/2 (28 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/3
+[Average MLU Hardware Time     ]: 4660.32 (us)
+[MLU Hardware Time CV          ]: 0.00124857
+[Average MLU Interface Time    ]: 3.38425 (us)
+[Average MLU IO Efficiency     ]: 0.0112399
+[Average MLU Compute Efficiency]: 0.000464808
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.44179e+06 (Ops)
+[MLU TheoryIOs          ]: 6.97304e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.428880e-08
+DIFF2: 7.707498e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q1024_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/3 (2142 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/4
+[Average MLU Hardware Time     ]: 324.96 (us)
+[MLU Hardware Time CV          ]: 0.00499851
+[Average MLU Interface Time    ]: 3.323 (us)
+[Average MLU IO Efficiency     ]: 0.0102262
+[Average MLU Compute Efficiency]: 0.000416619
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 90112 (Ops)
+[MLU TheoryIOs          ]: 4.42373e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 4.139607e-08
+DIFF2: 6.313165e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p2.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/4 (163 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/5
+[Average MLU Hardware Time     ]: 2312.94 (us)
+[MLU Hardware Time CV          ]: 0.00149997
+[Average MLU Interface Time    ]: 3.2275 (us)
+[Average MLU IO Efficiency     ]: 0.0111959
+[Average MLU Compute Efficiency]: 0.000468268
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 720896 (Ops)
+[MLU TheoryIOs          ]: 3.4472e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 1.051792e-07
+DIFF2: 1.369042e-07
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p16.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/5 (1033 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/6
+[Average MLU Hardware Time     ]: 163.73 (us)
+[MLU Hardware Time CV          ]: 0.00495094
+[Average MLU Interface Time    ]: 3.14275 (us)
+[Average MLU IO Efficiency     ]: 0.0104489
+[Average MLU Compute Efficiency]: 0.000413439
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 45056 (Ops)
+[MLU TheoryIOs          ]: 2.27742e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 3.102123e-08
+DIFF2: 5.395122e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p1.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/6 (100 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/7
+[Average MLU Hardware Time     ]: 117.87 (us)
+[MLU Hardware Time CV          ]: 0.0059575
+[Average MLU Interface Time    ]: 3.2465 (us)
+[Average MLU IO Efficiency     ]: 0.00737806
+[Average MLU Compute Efficiency]: 0.000305095
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 23936 (Ops)
+[MLU TheoryIOs          ]: 1.15768e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.530287e-08
+DIFF2: 7.737124e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q17_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/7 (58 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/8
+[Average MLU Hardware Time     ]: 323.5 (us)
+[MLU Hardware Time CV          ]: 0.00374787
+[Average MLU Interface Time    ]: 3.208 (us)
+[Average MLU IO Efficiency     ]: 0.0101202
+[Average MLU Compute Efficiency]: 0.0004185
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 90112 (Ops)
+[MLU TheoryIOs          ]: 4.35819e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.430156e-08
+DIFF2: 7.683519e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q64_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/8 (155 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/9
+[Average MLU Hardware Time     ]: 1365.82 (us)
+[MLU Hardware Time CV          ]: 0.00172759
+[Average MLU Interface Time    ]: 3.11725 (us)
+[Average MLU IO Efficiency     ]: 0.0112359
+[Average MLU Compute Efficiency]: 0.000464641
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 422400 (Ops)
+[MLU TheoryIOs          ]: 2.04288e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.429881e-08
+DIFF2: 7.696724e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q300_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/9 (640 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/10
+[Average MLU Hardware Time     ]: 2326.07 (us)
+[MLU Hardware Time CV          ]: 0.00155275
+[Average MLU Interface Time    ]: 3.443 (us)
+[Average MLU IO Efficiency     ]: 0.0112597
+[Average MLU Compute Efficiency]: 0.000465625
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 720896 (Ops)
+[MLU TheoryIOs          ]: 3.48652e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.417556e-08
+DIFF2: 7.696816e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q512_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/10 (1076 ms)
+[----------] 11 tests from ms_deform_attn_forward/TestSuite (6555 ms total)
+
+[----------] Global test environment tear-down
+[ SUMMARY  ] Total 54 cases of 4 op(s).
+ALL PASSED.
+[==========] 54 test cases from 4 test suites ran. (25797 ms total)
+[  PASSED  ] 54 test cases.

@@ -1,0 +1,125 @@
+Note: Google Test filter = abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*
+[==========] Running 4 test cases from 4 test suites.
+[----------] Global test environment set-up.
+[2026-12-07 06:55:54.552144][MLU-OPS][WARNING][13534][Card:0]: mluOpInternalGetCommitId not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:327  pid:13534]
+fatal: not a git repository (or any of the parent directories): .git
+[2026-12-07 06:55:54.555145][MLU-OPS][WARNING][13534][Card:0]: mluOpInternalGetBranchInfo not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:290  pid:13534]
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+[date                   ]: 2026_12_07_14_55_54
+[mluop_version           ]: 1.8.0
+[mlu_platform           ]: MLU580-X4
+[job_limit              ]: 
+[cluster_limit          ]: 
+[commit_id              ]: 
+[mluop_branch            ]: 
+[driver_version         ]: 6.5.47
+[cnrt_version           ]: 7.7.2
+[ip                     ]: 172.23.0.1
+[repeat_count           ]: 100
+[----------] 1 test from abs/TestSuite
+[ RUN      ] abs/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 4 (us)
+[MLU Hardware Time CV          ]: 0
+[Average MLU Interface Time    ]: 3.5445 (us)
+[Average MLU IO Efficiency     ]: 0.393846
+[Average MLU Compute Efficiency]: 0.0984615
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 2.09715e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/supplement/idle-card2/cases/abs/test_case/abs_fp32_n262144.prototxt
+[       OK ] abs/TestSuite.mluOp/0 (36 ms)
+[----------] 1 test from abs/TestSuite (36 ms total)
+
+[----------] 1 test from sqrt/TestSuite
+[ RUN      ] sqrt/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 23.71 (us)
+[MLU Hardware Time CV          ]: 0.019138
+[Average MLU Interface Time    ]: 3.312 (us)
+[Average MLU IO Efficiency     ]: 0.531551
+[Average MLU Compute Efficiency]: 0.132888
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4.1943e+06 (Ops)
+[MLU TheoryIOs          ]: 1.67772e+07 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.383843e-07
+DIFF2: 7.713642e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/supplement/idle-card2/cases/sqrt/test_case/sqrt_fp16_n4194304.prototxt
+[       OK ] sqrt/TestSuite.mluOp/0 (492 ms)
+[----------] 1 test from sqrt/TestSuite (492 ms total)
+
+[----------] 1 test from nms_rotated/TestSuite
+[ RUN      ] nms_rotated/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 635.05 (us)
+[MLU Hardware Time CV          ]: 0.000343193
+[Average MLU Interface Time    ]: 3.74275 (us)
+[Average MLU IO Efficiency     ]: 1.05988e-06
+[Average MLU Compute Efficiency]: 0.000567793
+[Average MLU Workspace Size    ]: 768 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 240000 (Ops)
+[MLU TheoryIOs          ]: 896 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/supplement/idle-card2/cases/nms_rotated/test_case/nms_rotated_n32_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/0 (72 ms)
+[----------] 1 test from nms_rotated/TestSuite (72 ms total)
+
+[----------] 1 test from ms_deform_attn_forward/TestSuite
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/0
+[Average MLU Hardware Time     ]: 324.67 (us)
+[MLU Hardware Time CV          ]: 0.00369747
+[Average MLU Interface Time    ]: 2.8295 (us)
+[Average MLU IO Efficiency     ]: 0.0102354
+[Average MLU Compute Efficiency]: 0.000416991
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 90112 (Ops)
+[MLU TheoryIOs          ]: 4.42373e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 4.139607e-08
+DIFF2: 6.313165e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/supplement/idle-card2/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p2.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/0 (162 ms)
+[----------] 1 test from ms_deform_attn_forward/TestSuite (162 ms total)
+
+[----------] Global test environment tear-down
+[ SUMMARY  ] Total 4 cases of 4 op(s).
+ALL PASSED.
+[==========] 4 test cases from 4 test suites ran. (798 ms total)
+[  PASSED  ] 4 test cases.

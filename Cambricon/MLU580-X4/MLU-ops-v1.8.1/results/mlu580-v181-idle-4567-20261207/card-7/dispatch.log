@@ -1,0 +1,1569 @@
+Note: Google Test filter = abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*
+[==========] Running 54 test cases from 4 test suites.
+[----------] Global test environment set-up.
+[2026-12-07 07:15:46.674573][MLU-OPS][WARNING][56703][Card:0]: mluOpInternalGetCommitId not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:327  pid:56703]
+fatal: not a git repository (or any of the parent directories): .git
+[2026-12-07 07:15:46.677488][MLU-OPS][WARNING][56703][Card:0]: mluOpInternalGetBranchInfo not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:290  pid:56703]
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+[date                   ]: 2026_12_07_15_15_46
+[mluop_version           ]: 1.8.0
+[mlu_platform           ]: MLU580-X4
+[job_limit              ]: 
+[cluster_limit          ]: 
+[commit_id              ]: 
+[mluop_branch            ]: 
+[driver_version         ]: 6.5.47
+[cnrt_version           ]: 7.7.2
+[ip                     ]: 172.23.0.1
+[repeat_count           ]: 1
+[----------] 15 tests from abs/TestSuite
+[ RUN      ] abs/TestSuite.mluOp/0
+[2026-12-07 07:15:46.697015][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.697052][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.697122][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.699036][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 4096 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 1473.1 (us)
+[MLU IO Efficiency      ]: 0.0123077
+[MLU Compute Efficiency ]: 0.00307692
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 32768 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n4096.prototxt
+[       OK ] abs/TestSuite.mluOp/0 (7 ms)
+[ RUN      ] abs/TestSuite.mluOp/1
+[2026-12-07 07:15:46.732522][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.732559][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.732577][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.803966][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048576 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 9 (us)
+[MLU Interface Time     ]: 35.718 (us)
+[MLU IO Efficiency      ]: 0.700171
+[MLU Compute Efficiency ]: 0.175043
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38861e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n1048576.prototxt
+[       OK ] abs/TestSuite.mluOp/1 (106 ms)
+[ RUN      ] abs/TestSuite.mluOp/2
+[2026-12-07 07:15:46.813294][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.813327][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.813344][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.831280][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 262144 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 4 (us)
+[MLU Interface Time     ]: 35.378 (us)
+[MLU IO Efficiency      ]: 0.393846
+[MLU Compute Efficiency ]: 0.0984615
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 2.09715e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n262144.prototxt
+[       OK ] abs/TestSuite.mluOp/2 (26 ms)
+[ RUN      ] abs/TestSuite.mluOp/3
+[2026-12-07 07:15:46.832374][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.832397][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.832413][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.833729][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 16384 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 32.472 (us)
+[MLU IO Efficiency      ]: 0.0492308
+[MLU Compute Efficiency ]: 0.0123077
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 131072 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n16384.prototxt
+[       OK ] abs/TestSuite.mluOp/3 (2 ms)
+[ RUN      ] abs/TestSuite.mluOp/4
+[2026-12-07 07:15:46.834341][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.834363][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.834379][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.835272][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 4096 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 384.518 (us)
+[MLU IO Efficiency      ]: 0.00615385
+[MLU Compute Efficiency ]: 0.00153846
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 16384 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n4096.prototxt
+[       OK ] abs/TestSuite.mluOp/4 (2 ms)
+[ RUN      ] abs/TestSuite.mluOp/5
+[2026-12-07 07:15:46.836476][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.836520][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.836542][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.838174][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 16384 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 38.06 (us)
+[MLU IO Efficiency      ]: 0.0246154
+[MLU Compute Efficiency ]: 0.00615385
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 65536 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n16384.prototxt
+[       OK ] abs/TestSuite.mluOp/5 (3 ms)
+[ RUN      ] abs/TestSuite.mluOp/6
+[2026-12-07 07:15:46.849947][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.849981][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.850000][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.872452][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 262144 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 3 (us)
+[MLU Interface Time     ]: 33.913 (us)
+[MLU IO Efficiency      ]: 0.262564
+[MLU Compute Efficiency ]: 0.065641
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 1.04858e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n262144.prototxt
+[       OK ] abs/TestSuite.mluOp/6 (34 ms)
+[ RUN      ] abs/TestSuite.mluOp/7
+[2026-12-07 07:15:46.873072][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.873095][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.873117][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.873289][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 257 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 1 (us)
+[MLU Interface Time     ]: 31.317 (us)
+[MLU IO Efficiency      ]: 0.00154447
+[MLU Compute Efficiency ]: 0.000386118
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 2056 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n257.prototxt
+[       OK ] abs/TestSuite.mluOp/7 (1 ms)
+[ RUN      ] abs/TestSuite.mluOp/8
+[2026-12-07 07:15:46.875547][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:46.875570][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:46.875586][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:46.880294][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 65536 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 29.08 (us)
+[MLU IO Efficiency      ]: 0.196923
+[MLU Compute Efficiency ]: 0.0492308
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 524288 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n65536.prototxt
+[       OK ] abs/TestSuite.mluOp/8 (7 ms)
+[ RUN      ] abs/TestSuite.mluOp/9
+[2026-12-07 07:15:47.008773][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:47.008827][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:47.008848][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:47.294511][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 4194304 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 30 (us)
+[MLU Interface Time     ]: 42.196 (us)
+[MLU IO Efficiency      ]: 0.840205
+[MLU Compute Efficiency ]: 0.210051
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4.1943e+06 (Ops)
+[MLU TheoryIOs          ]: 3.35544e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n4194304.prototxt
+[       OK ] abs/TestSuite.mluOp/9 (419 ms)
+[ RUN      ] abs/TestSuite.mluOp/10
+[2026-12-07 07:15:47.347927][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:47.347995][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:47.348019][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:47.437082][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048576 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 6 (us)
+[MLU Interface Time     ]: 51.529 (us)
+[MLU IO Efficiency      ]: 0.525128
+[MLU Compute Efficiency ]: 0.131282
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.1943e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n1048576.prototxt
+[       OK ] abs/TestSuite.mluOp/10 (139 ms)
+[ RUN      ] abs/TestSuite.mluOp/11
+[2026-12-07 07:15:47.481610][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:47.481652][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:47.481675][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:47.569889][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048579 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 6 (us)
+[MLU Interface Time     ]: 49.903 (us)
+[MLU IO Efficiency      ]: 0.52513
+[MLU Compute Efficiency ]: 0.131282
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.19432e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n1048579.prototxt
+[       OK ] abs/TestSuite.mluOp/11 (1062 ms)
+[ RUN      ] abs/TestSuite.mluOp/12
+[2026-12-07 07:15:48.534907][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:48.534971][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:48.534994][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:48.608156][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048579 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 9 (us)
+[MLU Interface Time     ]: 51.233 (us)
+[MLU IO Efficiency      ]: 0.700173
+[MLU Compute Efficiency ]: 0.175043
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38863e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n1048579.prototxt
+[       OK ] abs/TestSuite.mluOp/12 (109 ms)
+[ RUN      ] abs/TestSuite.mluOp/13
+[2026-12-07 07:15:48.610007][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:48.610036][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:48.610057][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:48.610309][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 257 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 1 (us)
+[MLU Interface Time     ]: 66.13 (us)
+[MLU IO Efficiency      ]: 0.000772236
+[MLU Compute Efficiency ]: 0.000193059
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 1028 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n257.prototxt
+[       OK ] abs/TestSuite.mluOp/13 (1 ms)
+[ RUN      ] abs/TestSuite.mluOp/14
+[2026-12-07 07:15:48.613380][MLU-OPS][VLOG][56703][Card:0]: AbsExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:35  pid:56703]
+[2026-12-07 07:15:48.613405][MLU-OPS][VLOG][56703][Card:0]: call mluOpAbs()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:40  pid:56703]
+[2026-12-07 07:15:48.613422][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineAbs  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/abs/abs.cpp:166  pid:56703]
+[2026-12-07 07:15:48.619469][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 65536 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/abs.cpp:73  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 33.32 (us)
+[MLU IO Efficiency      ]: 0.0984615
+[MLU Compute Efficiency ]: 0.0246154
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 262144 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n65536.prototxt
+[       OK ] abs/TestSuite.mluOp/14 (9 ms)
+[----------] 15 tests from abs/TestSuite (1927 ms total)
+
+[----------] 16 tests from sqrt/TestSuite
+[ RUN      ] sqrt/TestSuite.mluOp/0
+[2026-12-07 07:15:48.651814][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:48.651860][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:48.651882][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:48.651908][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:48.715756][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048579 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 10 (us)
+[MLU Interface Time     ]: 773.577 (us)
+[MLU IO Efficiency      ]: 0.630156
+[MLU Compute Efficiency ]: 0.157539
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38863e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.590017e-09
+DIFF2: 2.294966e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n1048579.prototxt
+[       OK ] sqrt/TestSuite.mluOp/0 (97 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/1
+[2026-12-07 07:15:48.845147][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:48.845206][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:48.845225][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:48.845261][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:49.108438][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 4194304 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 31 (us)
+[MLU Interface Time     ]: 63.328 (us)
+[MLU IO Efficiency      ]: 0.813102
+[MLU Compute Efficiency ]: 0.203275
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4.1943e+06 (Ops)
+[MLU TheoryIOs          ]: 3.35544e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.585439e-09
+DIFF2: 2.293751e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n4194304.prototxt
+[       OK ] sqrt/TestSuite.mluOp/1 (397 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/2
+[2026-12-07 07:15:49.148804][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.098823][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.098959][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.099058][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.165330][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048576 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 10 (us)
+[MLU Interface Time     ]: 232.029 (us)
+[MLU IO Efficiency      ]: 0.630154
+[MLU Compute Efficiency ]: 0.157538
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 8.38861e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.590032e-09
+DIFF2: 2.294968e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n1048576.prototxt
+[       OK ] sqrt/TestSuite.mluOp/2 (1053 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/3
+[2026-12-07 07:15:50.167579][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.167609][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.167631][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.167676][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.168454][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 4096 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 320.849 (us)
+[MLU IO Efficiency      ]: 0.00615385
+[MLU Compute Efficiency ]: 0.00153846
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 16384 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.972096e-08
+DIFF2: 3.674047e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n4096.prototxt
+[       OK ] sqrt/TestSuite.mluOp/3 (1 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/4
+[2026-12-07 07:15:50.171874][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.171902][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.171919][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.171946][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.177206][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 65536 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 50.192 (us)
+[MLU IO Efficiency      ]: 0.0984615
+[MLU Compute Efficiency ]: 0.0246154
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 262144 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.765838e-07
+DIFF2: 8.617236e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n65536.prototxt
+[       OK ] sqrt/TestSuite.mluOp/4 (9 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/5
+[2026-12-07 07:15:50.219885][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.219921][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.219936][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.219961][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.299639][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048579 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 9 (us)
+[MLU Interface Time     ]: 46.693 (us)
+[MLU IO Efficiency      ]: 0.350086
+[MLU Compute Efficiency ]: 0.0875216
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.19432e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.385616e-07
+DIFF2: 7.724938e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n1048579.prototxt
+[       OK ] sqrt/TestSuite.mluOp/5 (123 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/6
+[2026-12-07 07:15:50.309012][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.309043][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.309058][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.309086][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.325063][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 262144 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 4 (us)
+[MLU Interface Time     ]: 50.572 (us)
+[MLU IO Efficiency      ]: 0.393846
+[MLU Compute Efficiency ]: 0.0984615
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 2.09715e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.584598e-09
+DIFF2: 2.291516e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n262144.prototxt
+[       OK ] sqrt/TestSuite.mluOp/6 (25 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/7
+[2026-12-07 07:15:50.325734][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.325757][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.325780][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.325802][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.325981][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 257 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 42.483 (us)
+[MLU IO Efficiency      ]: 0.000772236
+[MLU Compute Efficiency ]: 0.000193059
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 2056 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 4.613565e-09
+DIFF2: 2.077981e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n257.prototxt
+[       OK ] sqrt/TestSuite.mluOp/7 (1 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/8
+[2026-12-07 07:15:50.504179][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.504255][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.504278][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.504325][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.828265][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 4194304 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 24 (us)
+[MLU Interface Time     ]: 81.619 (us)
+[MLU IO Efficiency      ]: 0.525128
+[MLU Compute Efficiency ]: 0.131282
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4.1943e+06 (Ops)
+[MLU TheoryIOs          ]: 1.67772e+07 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.383843e-07
+DIFF2: 7.713642e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n4194304.prototxt
+[       OK ] sqrt/TestSuite.mluOp/8 (506 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/9
+[2026-12-07 07:15:50.876198][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.876239][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.876261][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.876310][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.955802][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1048576 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 9 (us)
+[MLU Interface Time     ]: 82.515 (us)
+[MLU IO Efficiency      ]: 0.350085
+[MLU Compute Efficiency ]: 0.0875214
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.04858e+06 (Ops)
+[MLU TheoryIOs          ]: 4.1943e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.385620e-07
+DIFF2: 7.724947e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n1048576.prototxt
+[       OK ] sqrt/TestSuite.mluOp/9 (125 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/10
+[2026-12-07 07:15:50.957699][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.957726][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.957746][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.957790][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.958236][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 4096 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 75.351 (us)
+[MLU IO Efficiency      ]: 0.0123077
+[MLU Compute Efficiency ]: 0.00307692
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 4096 (Ops)
+[MLU TheoryIOs          ]: 32768 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.307222e-09
+DIFF2: 2.229864e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n4096.prototxt
+[       OK ] sqrt/TestSuite.mluOp/10 (1 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/11
+[2026-12-07 07:15:50.958763][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.958785][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.958800][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.958823][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.959013][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 257 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 1 (us)
+[MLU Interface Time     ]: 44.28 (us)
+[MLU IO Efficiency      ]: 0.000772236
+[MLU Compute Efficiency ]: 0.000193059
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 257 (Ops)
+[MLU TheoryIOs          ]: 1028 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 0.000000e+00
+DIFF2: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n257.prototxt
+[       OK ] sqrt/TestSuite.mluOp/11 (1 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/12
+[2026-12-07 07:15:50.959969][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.959991][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.960006][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.960029][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.961248][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 16384 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 42.355 (us)
+[MLU IO Efficiency      ]: 0.0492308
+[MLU Compute Efficiency ]: 0.0123077
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 131072 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.400552e-09
+DIFF2: 2.249327e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n16384.prototxt
+[       OK ] sqrt/TestSuite.mluOp/12 (2 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/13
+[2026-12-07 07:15:50.963783][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.963807][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.963823][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.963845][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.968100][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 65536 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 43.304 (us)
+[MLU IO Efficiency      ]: 0.196923
+[MLU Compute Efficiency ]: 0.0492308
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 65536 (Ops)
+[MLU TheoryIOs          ]: 524288 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 5.411816e-09
+DIFF2: 2.251118e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n65536.prototxt
+[       OK ] sqrt/TestSuite.mluOp/13 (7 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/14
+[2026-12-07 07:15:50.969391][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.969414][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.969429][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.969458][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:50.970922][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 16384 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 2 (us)
+[MLU Interface Time     ]: 50.807 (us)
+[MLU IO Efficiency      ]: 0.0246154
+[MLU Compute Efficiency ]: 0.00615385
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 16384 (Ops)
+[MLU TheoryIOs          ]: 65536 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 2.105300e-07
+DIFF2: 9.426868e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n16384.prototxt
+[       OK ] sqrt/TestSuite.mluOp/14 (3 ms)
+[ RUN      ] sqrt/TestSuite.mluOp/15
+[2026-12-07 07:15:50.982544][MLU-OPS][VLOG][56703][Card:0]: SqrtExecutor compute   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:33  pid:56703]
+[2026-12-07 07:15:50.982576][MLU-OPS][VLOG][56703][Card:0]: call mluOpSqrt()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.982591][MLU-OPS][VLOG][56703][Card:0]: [mluOpSqrt] begin:   [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:44  pid:56703]
+[2026-12-07 07:15:50.982615][MLU-OPS][VLOG][56703][Card:0]: kernel Kernel3StagePipelineSqrt.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/sqrt/sqrt.cpp:120  pid:56703]
+[2026-12-07 07:15:51.002684][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 262144 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/sqrt.cpp:64  pid:56703]
+[MLU Hardware Time      ]: 4 (us)
+[MLU Interface Time     ]: 45.66 (us)
+[MLU IO Efficiency      ]: 0.196923
+[MLU Compute Efficiency ]: 0.0492308
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 262144 (Ops)
+[MLU TheoryIOs          ]: 1.04858e+06 (Bytes)
+[MLU ComputeForce       ]: 1.3312e+12 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output]
+DIFF1: 1.447193e-07
+DIFF2: 7.843242e-06
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n262144.prototxt
+[       OK ] sqrt/TestSuite.mluOp/15 (32 ms)
+[----------] 16 tests from sqrt/TestSuite (2383 ms total)
+
+[----------] 12 tests from nms_rotated/TestSuite
+[ RUN      ] nms_rotated/TestSuite.mluOp/0
+[2026-12-07 07:15:51.003953][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.003989][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 3072  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.004029][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.004073][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.004096][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.004125][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.006146][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.013601][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.013669][MLU-OPS][VLOG][56703][Card:0]: num_box: 128  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.013682][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.013694][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.013710][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.020562][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.020575][MLU-OPS][VLOG][56703][Card:0]: output box num is: 128  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.020779][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 7680000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.020796][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 3584 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 7435 (us)
+[MLU Interface Time     ]: 2055.75 (us)
+[MLU IO Efficiency      ]: 3.62113e-07
+[MLU Compute Efficiency ]: 0.00155191
+[MLU Workspace Size     ]: 3072 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 7.68e+06 (Ops)
+[MLU TheoryIOs          ]: 3584 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n128_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/0 (18 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/1
+[2026-12-07 07:15:51.021800][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.021829][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 6144  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.021862][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.021898][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.021921][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.021943][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.021965][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.036849][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.036902][MLU-OPS][VLOG][56703][Card:0]: num_box: 256  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.036915][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.036927][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.036942][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.063553][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.063576][MLU-OPS][VLOG][56703][Card:0]: output box num is: 256  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.063783][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 15360000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.063801][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 7168 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 14864 (us)
+[MLU Interface Time     ]: 46.535 (us)
+[MLU IO Efficiency      ]: 3.62259e-07
+[MLU Compute Efficiency ]: 0.00155254
+[MLU Workspace Size     ]: 6144 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.536e+07 (Ops)
+[MLU TheoryIOs          ]: 7168 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n256_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/1 (43 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/2
+[2026-12-07 07:15:51.064849][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.064883][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 6144  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.064920][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.064955][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.064986][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.065011][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.065035][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.070129][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.070182][MLU-OPS][VLOG][56703][Card:0]: num_box: 256  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.070195][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.070207][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.070221][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.073611][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.073624][MLU-OPS][VLOG][56703][Card:0]: output box num is: 32  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.073820][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1920000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.073836][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 7168 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 5073 (us)
+[MLU Interface Time     ]: 51.974 (us)
+[MLU IO Efficiency      ]: 1.06143e-06
+[MLU Compute Efficiency ]: 0.000568621
+[MLU Workspace Size     ]: 6144 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.92e+06 (Ops)
+[MLU TheoryIOs          ]: 7168 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n256_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/2 (10 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/3
+[2026-12-07 07:15:51.075212][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.075243][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec00a200 , size: 12288  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.075277][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.075320][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.075339][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.075361][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.075386][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.105137][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.105193][MLU-OPS][VLOG][56703][Card:0]: num_box: 512  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.105205][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.105217][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.105232][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.208982][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.208998][MLU-OPS][VLOG][56703][Card:0]: output box num is: 512  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.209207][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 30720000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.209224][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 14336 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 29727 (us)
+[MLU Interface Time     ]: 51.36 (us)
+[MLU IO Efficiency      ]: 3.62271e-07
+[MLU Compute Efficiency ]: 0.00155259
+[MLU Workspace Size     ]: 12288 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 3.072e+07 (Ops)
+[MLU TheoryIOs          ]: 14336 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n512_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/3 (135 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/4
+[2026-12-07 07:15:51.209863][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.209893][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 1536  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.209933][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.209968][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.209985][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.210008][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.210029][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.211320][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.211371][MLU-OPS][VLOG][56703][Card:0]: num_box: 64  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.211383][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.211395][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.211409][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.211674][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.211686][MLU-OPS][VLOG][56703][Card:0]: output box num is: 8  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.211869][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 480000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.211885][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 1792 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 1272 (us)
+[MLU Interface Time     ]: 46.566 (us)
+[MLU IO Efficiency      ]: 1.0583e-06
+[MLU Compute Efficiency ]: 0.000566945
+[MLU Workspace Size     ]: 1536 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 480000 (Ops)
+[MLU TheoryIOs          ]: 1792 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n64_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/4 (3 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/5
+[2026-12-07 07:15:51.212423][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.212456][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 768  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.212488][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.212532][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.212548][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.212570][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.212589][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.213242][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.213291][MLU-OPS][VLOG][56703][Card:0]: num_box: 32  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.213304][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.213316][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.213331][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.213422][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.213434][MLU-OPS][VLOG][56703][Card:0]: output box num is: 4  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.213628][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 240000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.213644][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 896 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 635 (us)
+[MLU Interface Time     ]: 43.372 (us)
+[MLU IO Efficiency      ]: 1.05996e-06
+[MLU Compute Efficiency ]: 0.000567838
+[MLU Workspace Size     ]: 768 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 240000 (Ops)
+[MLU TheoryIOs          ]: 896 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n32_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/5 (1 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/6
+[2026-12-07 07:15:51.214352][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.214385][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 3072  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.214416][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.214449][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.214465][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.214486][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.214506][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.217064][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.217114][MLU-OPS][VLOG][56703][Card:0]: num_box: 128  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.217126][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.217138][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.217153][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.218052][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.218064][MLU-OPS][VLOG][56703][Card:0]: output box num is: 16  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.218256][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 960000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.218276][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 3584 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 2539 (us)
+[MLU Interface Time     ]: 42.503 (us)
+[MLU IO Efficiency      ]: 1.06038e-06
+[MLU Compute Efficiency ]: 0.000568061
+[MLU Workspace Size     ]: 3072 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 960000 (Ops)
+[MLU TheoryIOs          ]: 3584 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n128_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/6 (5 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/7
+[2026-12-07 07:15:51.218822][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.218851][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 768  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.218883][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.218916][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.218933][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.218953][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.218973][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.220851][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.220902][MLU-OPS][VLOG][56703][Card:0]: num_box: 32  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.220914][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.220926][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.220940][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.221342][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.221355][MLU-OPS][VLOG][56703][Card:0]: output box num is: 32  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.221555][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 1920000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.221571][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 896 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 1857 (us)
+[MLU Interface Time     ]: 42.76 (us)
+[MLU IO Efficiency      ]: 3.62454e-07
+[MLU Compute Efficiency ]: 0.00155337
+[MLU Workspace Size     ]: 768 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.92e+06 (Ops)
+[MLU TheoryIOs          ]: 896 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n32_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/7 (3 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/8
+[2026-12-07 07:15:51.223031][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.223062][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec00a200 , size: 12288  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.223094][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.223129][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.223145][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.223168][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.223187][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.233354][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.233410][MLU-OPS][VLOG][56703][Card:0]: num_box: 512  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.233422][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.233435][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.233450][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.247708][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.247723][MLU-OPS][VLOG][56703][Card:0]: output box num is: 64  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.247928][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 3840000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.247945][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 14336 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 10141 (us)
+[MLU Interface Time     ]: 44.294 (us)
+[MLU IO Efficiency      ]: 1.06195e-06
+[MLU Compute Efficiency ]: 0.000568902
+[MLU Workspace Size     ]: 12288 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 3.84e+06 (Ops)
+[MLU TheoryIOs          ]: 14336 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n512_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/8 (27 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/9
+[2026-12-07 07:15:51.248563][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.248593][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec008200 , size: 1536  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.248626][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.248660][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.248677][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.248699][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.248720][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.252457][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.252512][MLU-OPS][VLOG][56703][Card:0]: num_box: 64  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.252526][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.252537][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.252552][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.254296][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.254309][MLU-OPS][VLOG][56703][Card:0]: output box num is: 64  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.254499][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 3840000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.254515][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 1792 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 3719 (us)
+[MLU Interface Time     ]: 44.957 (us)
+[MLU IO Efficiency      ]: 3.61967e-07
+[MLU Compute Efficiency ]: 0.00155129
+[MLU Workspace Size     ]: 1536 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 3.84e+06 (Ops)
+[MLU TheoryIOs          ]: 1792 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n64_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/9 (6 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/10
+[2026-12-07 07:15:51.256994][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.257026][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec00c200 , size: 24576  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.257059][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.257093][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.257110][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.257132][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.257152][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.277452][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:51.277510][MLU-OPS][VLOG][56703][Card:0]: num_box: 1024  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:51.277522][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:51.277534][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:51.277549][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:51.332392][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:51.332410][MLU-OPS][VLOG][56703][Card:0]: output box num is: 128  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:51.332640][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 7680000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:51.332658][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 28672 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 20278 (us)
+[MLU Interface Time     ]: 44.154 (us)
+[MLU IO Efficiency      ]: 1.06216e-06
+[MLU Compute Efficiency ]: 0.000569014
+[MLU Workspace Size     ]: 24576 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 7.68e+06 (Ops)
+[MLU TheoryIOs          ]: 28672 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n1024_clustered.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/10 (78 ms)
+[ RUN      ] nms_rotated/TestSuite.mluOp/11
+[2026-12-07 07:15:51.335163][MLU-OPS][VLOG][56703][Card:0]: Malloc workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:76  pid:56703]
+[2026-12-07 07:15:51.335194][MLU-OPS][VLOG][56703][Card:0]: Malloc addr: 0x30787ffec00c200 , size: 24576  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:79  pid:56703]
+[2026-12-07 07:15:51.335232][MLU-OPS][VLOG][56703][Card:0]: NmsRotatedExecutor compute  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:91  pid:56703]
+[2026-12-07 07:15:51.335268][MLU-OPS][VLOG][56703][Card:0]: call mluOpNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:109  pid:56703]
+[2026-12-07 07:15:51.335287][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelNmsRotated in UNION1 type  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:51  pid:56703]
+[2026-12-07 07:15:51.335311][MLU-OPS][VLOG][56703][Card:0]: [mluOpNmsRotated] launch kernel [4, 1, 1].  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/nms_rotated/nms_rotated.cpp:161  pid:56703]
+[2026-12-07 07:15:51.335332][MLU-OPS][VLOG][56703][Card:0]: mluOpNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:118  pid:56703]
+[2026-12-07 07:15:51.394826][MLU-OPS][VLOG][56703][Card:0]: Free device workspace space.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:84  pid:56703]
+[2026-12-07 07:15:52.178967][MLU-OPS][VLOG][56703][Card:0]: num_box: 1024  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:132  pid:56703]
+[2026-12-07 07:15:52.179103][MLU-OPS][VLOG][56703][Card:0]: box_dim: 5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:133  pid:56703]
+[2026-12-07 07:15:52.179149][MLU-OPS][VLOG][56703][Card:0]: iou_threshold: 0.5  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:134  pid:56703]
+[2026-12-07 07:15:52.179214][MLU-OPS][VLOG][56703][Card:0]: call cpuNmsRotated()  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:135  pid:56703]
+[2026-12-07 07:15:52.594404][MLU-OPS][VLOG][56703][Card:0]: cpuNmsRotated() finished!  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:139  pid:56703]
+[2026-12-07 07:15:52.594493][MLU-OPS][VLOG][56703][Card:0]: output box num is: 1024  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:140  pid:56703]
+[2026-12-07 07:15:52.594871][MLU-OPS][VLOG][56703][Card:0]: getTheoryOps: 61440000 ops  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:464  pid:56703]
+[2026-12-07 07:15:52.594893][MLU-OPS][VLOG][56703][Card:0]: getTheoryIos: 28672 bytes  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/nms_rotated.cpp:472  pid:56703]
+[MLU Hardware Time      ]: 59465 (us)
+[MLU Interface Time     ]: 48.144 (us)
+[MLU IO Efficiency      ]: 3.62204e-07
+[MLU Compute Efficiency ]: 0.0015523
+[MLU Workspace Size     ]: 24576 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 6.144e+07 (Ops)
+[MLU TheoryIOs          ]: 28672 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[output1]
+DIFF3: 0.000000e+00
+[output2]
+DIFF3: 0.000000e+00
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n1024_disjoint.prototxt
+[       OK ] nms_rotated/TestSuite.mluOp/11 (1263 ms)
+[----------] 12 tests from nms_rotated/TestSuite (1592 ms total)
+
+[----------] 11 tests from ms_deform_attn_forward/TestSuite
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/0
+[2026-12-07 07:15:52.608591][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:52.608650][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:52.609293][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:52.610012][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:52.799772][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 587 (us)
+[MLU Interface Time     ]: 649.474 (us)
+[MLU IO Efficiency      ]: 0.0111546
+[MLU Compute Efficiency ]: 0.000461276
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 180224 (Ops)
+[MLU TheoryIOs          ]: 8.71634e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.406092e-08
+DIFF2: 7.673513e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/0 (220 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/1
+[2026-12-07 07:15:52.828449][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:52.828505][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:52.828551][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:52.829826][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:53.223481][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 1156 (us)
+[MLU Interface Time     ]: 57.506 (us)
+[MLU IO Efficiency      ]: 0.011243
+[MLU Compute Efficiency ]: 0.000468459
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 360448 (Ops)
+[MLU TheoryIOs          ]: 1.73016e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 7.454175e-08
+DIFF2: 1.000966e-07
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p8.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/1 (424 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/2
+[2026-12-07 07:15:53.250106][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:53.250165][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 2, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:53.250211][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:53.250330][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:53.251836][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 67 (us)
+[MLU Interface Time     ]: 52.043 (us)
+[MLU IO Efficiency      ]: 0.000764028
+[MLU Compute Efficiency ]: 3.15729e-05
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1408 (Ops)
+[MLU TheoryIOs          ]: 68144 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.249564e-08
+DIFF2: 7.571323e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q1_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/2 (13 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/3
+[2026-12-07 07:15:53.275028][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:53.275070][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:53.275116][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:53.280405][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:54.810979][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 4642 (us)
+[MLU Interface Time     ]: 47.729 (us)
+[MLU IO Efficiency      ]: 0.0112843
+[MLU Compute Efficiency ]: 0.000466642
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 1.44179e+06 (Ops)
+[MLU TheoryIOs          ]: 6.97304e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.428880e-08
+DIFF2: 7.707498e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q1024_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/3 (1943 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/4
+[2026-12-07 07:15:55.207213][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:55.207280][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:55.207325][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:55.207772][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:55.303693][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 322 (us)
+[MLU Interface Time     ]: 51.379 (us)
+[MLU IO Efficiency      ]: 0.0103202
+[MLU Compute Efficiency ]: 0.000420449
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 90112 (Ops)
+[MLU TheoryIOs          ]: 4.42373e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 4.139607e-08
+DIFF2: 6.313165e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p2.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/4 (123 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/5
+[2026-12-07 07:15:55.335644][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:55.335696][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:55.335752][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:55.338200][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:56.099102][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 2308 (us)
+[MLU Interface Time     ]: 60.987 (us)
+[MLU IO Efficiency      ]: 0.0112199
+[MLU Compute Efficiency ]: 0.000469271
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 720896 (Ops)
+[MLU TheoryIOs          ]: 3.4472e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 1.051792e-07
+DIFF2: 1.369042e-07
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p16.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/5 (897 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/6
+[2026-12-07 07:15:56.226781][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:56.226847][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:56.226894][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:56.227184][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:56.275406][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 164 (us)
+[MLU Interface Time     ]: 51.992 (us)
+[MLU IO Efficiency      ]: 0.0104317
+[MLU Compute Efficiency ]: 0.000412758
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 45056 (Ops)
+[MLU TheoryIOs          ]: 2.27742e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 3.102123e-08
+DIFF2: 5.395122e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p1.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/6 (75 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/7
+[2026-12-07 07:15:56.301160][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:56.302172][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:56.302219][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:56.302398][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:56.327669][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 117 (us)
+[MLU Interface Time     ]: 50.03 (us)
+[MLU IO Efficiency      ]: 0.00743292
+[MLU Compute Efficiency ]: 0.000307364
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 23936 (Ops)
+[MLU TheoryIOs          ]: 1.15768e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.530287e-08
+DIFF2: 7.737124e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q17_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/7 (40 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/8
+[2026-12-07 07:15:56.341628][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:56.341669][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:56.341704][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:56.342106][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:56.437741][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 322 (us)
+[MLU Interface Time     ]: 37.122 (us)
+[MLU IO Efficiency      ]: 0.0101673
+[MLU Compute Efficiency ]: 0.000420449
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 90112 (Ops)
+[MLU TheoryIOs          ]: 4.35819e+06 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.430156e-08
+DIFF2: 7.683519e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q64_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/8 (115 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/9
+[2026-12-07 07:15:56.459827][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:56.459871][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:56.459906][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:56.461468][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:56.911740][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 1354 (us)
+[MLU Interface Time     ]: 37.607 (us)
+[MLU IO Efficiency      ]: 0.011334
+[MLU Compute Efficiency ]: 0.000468697
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 422400 (Ops)
+[MLU TheoryIOs          ]: 2.04288e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.429881e-08
+DIFF2: 7.696724e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q300_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/9 (501 ms)
+[ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/10
+[2026-12-07 07:15:56.963874][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:152  pid:56703]
+[2026-12-07 07:15:56.963926][MLU-OPS][VLOG][56703][Card:0]: Launch Kernel MLUKernelMsDeformAttnForwardSmallChannel<<<Union1, 4, 4, 1>>>  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/kernels/ms_deform_attn/ms_deform_attn_forward/ms_deform_attn_forward.mlu:340  pid:56703]
+[2026-12-07 07:15:56.963989][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::compute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:176  pid:56703]
+[2026-12-07 07:15:56.966643][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() Begin.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:180  pid:56703]
+[2026-12-07 07:15:57.734793][MLU-OPS][VLOG][56703][Card:0]: MsDeformAttnForwardExecutor::cpuCompute() End.  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/ms_deform_attn_forward.cpp:204  pid:56703]
+[MLU Hardware Time      ]: 2319 (us)
+[MLU Interface Time     ]: 68.362 (us)
+[MLU IO Efficiency      ]: 0.011294
+[MLU Compute Efficiency ]: 0.000467045
+[MLU Workspace Size     ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: 720896 (Ops)
+[MLU TheoryIOs          ]: 3.48652e+07 (Bytes)
+[MLU ComputeForce       ]: 6.656e+11 (op/s)
+[MLU IoBandWidth        ]: 1331.2 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+[Diffs]:
+[data_col]
+DIFF1: 5.417556e-08
+DIFF2: 7.696816e-08
+[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q512_p4.prototxt
+[       OK ] ms_deform_attn_forward/TestSuite.mluOp/10 (849 ms)
+[----------] 11 tests from ms_deform_attn_forward/TestSuite (5200 ms total)
+
+[----------] Global test environment tear-down
+[ SUMMARY  ] Total 54 cases of 4 op(s).
+ALL PASSED.
+[==========] 54 test cases from 4 test suites ran. (11139 ms total)
+[  PASSED  ] 54 test cases.

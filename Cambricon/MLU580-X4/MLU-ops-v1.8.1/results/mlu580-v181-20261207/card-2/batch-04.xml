@@ -1,0 +1,1787 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="54" failures="0" disabled="0" errors="0" timestamp="2026-12-07T14:42:07" time="30.488" date="2026_12_07_14_42_07" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="" mluop_branch="" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="100" name="AllTests">
+  <testsuite name="abs/TestSuite" tests="15" failures="0" disabled="0" errors="0" time="1.257">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;abs&quot;, 0)" status="run" time="0.021" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n4096.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n4096.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n4096.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.02" />
+<property name="hardware_time_cv_mlu" value="0.1562349885" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.41475" />
+<property name="io_efficiency_mlu" value="0.01218583397" />
+<property name="compute_efficiency_mlu" value="0.003046458492" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="4096" />
+<property name="theory_ios" value="32768" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;abs&quot;, 1)" status="run" time="0.131" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n1048576.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n1048576.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n1048576.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="11.41" />
+<property name="hardware_time_cv_mlu" value="0.3716482949" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.14125" />
+<property name="io_efficiency_mlu" value="0.5522820738" />
+<property name="compute_efficiency_mlu" value="0.1380705184" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048576" />
+<property name="theory_ios" value="8388608" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;abs&quot;, 2)" status="run" time="0.05" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n262144.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n262144.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n262144.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="5.52" />
+<property name="hardware_time_cv_mlu" value="0.4543310678" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.2165" />
+<property name="io_efficiency_mlu" value="0.2853957637" />
+<property name="compute_efficiency_mlu" value="0.07134894091" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="262144" />
+<property name="theory_ios" value="2097152" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;abs&quot;, 3)" status="run" time="0.015" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n16384.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n16384.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n16384.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.63" />
+<property name="hardware_time_cv_mlu" value="0.6538334052" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.754" />
+<property name="io_efficiency_mlu" value="0.02712439076" />
+<property name="compute_efficiency_mlu" value="0.00678109769" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="16384" />
+<property name="theory_ios" value="131072" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;abs&quot;, 4)" status="run" time="0.005" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp16_n4096.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n4096.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp16_n4096.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1.64" />
+<property name="hardware_time_cv_mlu" value="0.2926829268" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.9745" />
+<property name="io_efficiency_mlu" value="0.007504690432" />
+<property name="compute_efficiency_mlu" value="0.001876172608" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="4096" />
+<property name="theory_ios" value="16384" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;abs&quot;, 5)" status="run" time="0.017" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp16_n16384.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n16384.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp16_n16384.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.23" />
+<property name="hardware_time_cv_mlu" value="0.322464868" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.7405" />
+<property name="io_efficiency_mlu" value="0.02207657813" />
+<property name="compute_efficiency_mlu" value="0.005519144533" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="16384" />
+<property name="theory_ios" value="65536" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;abs&quot;, 6)" status="run" time="0.051" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp16_n262144.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n262144.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp16_n262144.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="4.17" />
+<property name="hardware_time_cv_mlu" value="0.5634777239" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.26075" />
+<property name="io_efficiency_mlu" value="0.1888950378" />
+<property name="compute_efficiency_mlu" value="0.04722375945" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="262144" />
+<property name="theory_ios" value="1048576" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;abs&quot;, 7)" status="run" time="0.015" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n257.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n257.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n257.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1.25" />
+<property name="hardware_time_cv_mlu" value="0.3464101615" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.9885" />
+<property name="io_efficiency_mlu" value="0.001235576923" />
+<property name="compute_efficiency_mlu" value="0.0003088942308" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="257" />
+<property name="theory_ios" value="2056" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;abs&quot;, 8)" status="run" time="0.022" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n65536.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n65536.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n65536.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.03" />
+<property name="hardware_time_cv_mlu" value="0.3861668208" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.43425" />
+<property name="io_efficiency_mlu" value="0.129982229" />
+<property name="compute_efficiency_mlu" value="0.03249555725" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="65536" />
+<property name="theory_ios" value="524288" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;abs&quot;, 9)" status="run" time="0.46" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n4194304.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n4194304.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n4194304.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="35.32" />
+<property name="hardware_time_cv_mlu" value="0.2893672165" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.572" />
+<property name="io_efficiency_mlu" value="0.7136510149" />
+<property name="compute_efficiency_mlu" value="0.1784127537" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="4194304" />
+<property name="theory_ios" value="33554432" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;abs&quot;, 10)" status="run" time="0.155" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp16_n1048576.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n1048576.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp16_n1048576.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="8.03" />
+<property name="hardware_time_cv_mlu" value="0.4802051306" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="4.161" />
+<property name="io_efficiency_mlu" value="0.3923747485" />
+<property name="compute_efficiency_mlu" value="0.09809368713" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048576" />
+<property name="theory_ios" value="4194304" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;abs&quot;, 11)" status="run" time="0.149" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp16_n1048579.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n1048579.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp16_n1048579.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="7.88" />
+<property name="hardware_time_cv_mlu" value="0.4136666545" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.64025" />
+<property name="io_efficiency_mlu" value="0.399844955" />
+<property name="compute_efficiency_mlu" value="0.09996123874" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048579" />
+<property name="theory_ios" value="4194316" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/12" value_param="(&quot;abs&quot;, 12)" status="run" time="0.125" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp32_n1048579.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp32_n1048579.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp32_n1048579.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="12.82" />
+<property name="hardware_time_cv_mlu" value="0.4419935144" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.15575" />
+<property name="io_efficiency_mlu" value="0.4915410679" />
+<property name="compute_efficiency_mlu" value="0.122885267" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048579" />
+<property name="theory_ios" value="8388632" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/13" value_param="(&quot;abs&quot;, 13)" status="run" time="0.017" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp16_n257.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n257.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp16_n257.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1.25" />
+<property name="hardware_time_cv_mlu" value="0.3464101615" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.6025" />
+<property name="io_efficiency_mlu" value="0.0006177884615" />
+<property name="compute_efficiency_mlu" value="0.0001544471154" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="257" />
+<property name="theory_ios" value="1028" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/14" value_param="(&quot;abs&quot;, 14)" status="run" time="0.024" classname="abs/TestSuite">
+<properties>
+<property name="caseId" value="abs_fp16_n65536.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="abs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/abs/test_case/abs_fp16_n65536.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="abs_fp16_n65536.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.91" />
+<property name="hardware_time_cv_mlu" value="0.4068792374" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.578" />
+<property name="io_efficiency_mlu" value="0.06767116045" />
+<property name="compute_efficiency_mlu" value="0.01691779011" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="65536" />
+<property name="theory_ios" value="262144" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="sqrt/TestSuite" tests="16" failures="0" disabled="0" errors="0" time="5.053">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;sqrt&quot;, 0)" status="run" time="0.121" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n1048579.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n1048579.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n1048579.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="13.68" />
+<property name="hardware_time_cv_mlu" value="0.467822551" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.84075" />
+<property name="io_efficiency_mlu" value="0.4606400943" />
+<property name="compute_efficiency_mlu" value="0.1151600236" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048579" />
+<property name="theory_ios" value="8388632" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.590017e-09" />
+<property name="output_error_diff2" value="2.294966e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;sqrt&quot;, 1)" status="run" time="0.423" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n4194304.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n4194304.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n4194304.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="36.11" />
+<property name="hardware_time_cv_mlu" value="0.2944316901" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.282" />
+<property name="io_efficiency_mlu" value="0.6980380461" />
+<property name="compute_efficiency_mlu" value="0.1745095115" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="4194304" />
+<property name="theory_ios" value="33554432" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.585439e-09" />
+<property name="output_error_diff2" value="2.293751e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;sqrt&quot;, 2)" status="run" time="0.12" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n1048576.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n1048576.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n1048576.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="13.44" />
+<property name="hardware_time_cv_mlu" value="0.4137761131" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.85575" />
+<property name="io_efficiency_mlu" value="0.4688644689" />
+<property name="compute_efficiency_mlu" value="0.1172161172" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048576" />
+<property name="theory_ios" value="8388608" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.590032e-09" />
+<property name="output_error_diff2" value="2.294968e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;sqrt&quot;, 3)" status="run" time="0.016" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n4096.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n4096.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n4096.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1.95" />
+<property name="hardware_time_cv_mlu" value="0.1117666396" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.28225" />
+<property name="io_efficiency_mlu" value="0.006311637081" />
+<property name="compute_efficiency_mlu" value="0.00157790927" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="4096" />
+<property name="theory_ios" value="16384" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.972096e-08" />
+<property name="output_error_diff2" value="3.674047e-06" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;sqrt&quot;, 4)" status="run" time="0.025" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n65536.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n65536.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n65536.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.46" />
+<property name="hardware_time_cv_mlu" value="0.6480952076" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.182" />
+<property name="io_efficiency_mlu" value="0.05691418408" />
+<property name="compute_efficiency_mlu" value="0.01422854602" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="65536" />
+<property name="theory_ios" value="262144" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="1.765838e-07" />
+<property name="output_error_diff2" value="8.617236e-06" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;sqrt&quot;, 5)" status="run" time="0.143" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n1048579.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n1048579.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n1048579.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="11.92" />
+<property name="hardware_time_cv_mlu" value="0.4945653021" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.96475" />
+<property name="io_efficiency_mlu" value="0.264327034" />
+<property name="compute_efficiency_mlu" value="0.0660817585" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048579" />
+<property name="theory_ios" value="4194316" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="1.385616e-07" />
+<property name="output_error_diff2" value="7.724938e-06" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;sqrt&quot;, 6)" status="run" time="0.047" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n262144.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n262144.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n262144.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="5.74" />
+<property name="hardware_time_cv_mlu" value="0.5423801315" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.0395" />
+<property name="io_efficiency_mlu" value="0.2744572501" />
+<property name="compute_efficiency_mlu" value="0.06861431252" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="262144" />
+<property name="theory_ios" value="2097152" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.584598e-09" />
+<property name="output_error_diff2" value="2.291516e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;sqrt&quot;, 7)" status="run" time="0.021" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n257.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n257.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n257.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1.37" />
+<property name="hardware_time_cv_mlu" value="0.3524119038" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.9905" />
+<property name="io_efficiency_mlu" value="0.001127351207" />
+<property name="compute_efficiency_mlu" value="0.0002818378018" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="257" />
+<property name="theory_ios" value="2056" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="4.613565e-09" />
+<property name="output_error_diff2" value="2.077981e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;sqrt&quot;, 8)" status="run" time="0.522" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n4194304.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n4194304.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n4194304.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="31.52" />
+<property name="hardware_time_cv_mlu" value="0.536035712" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.3145" />
+<property name="io_efficiency_mlu" value="0.399843811" />
+<property name="compute_efficiency_mlu" value="0.09996095275" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="4194304" />
+<property name="theory_ios" value="16777216" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="1.383843e-07" />
+<property name="output_error_diff2" value="7.713642e-06" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;sqrt&quot;, 9)" status="run" time="0.15" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n1048576.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n1048576.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n1048576.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="12.27" />
+<property name="hardware_time_cv_mlu" value="0.5014517005" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.32125" />
+<property name="io_efficiency_mlu" value="0.2567864084" />
+<property name="compute_efficiency_mlu" value="0.06419660209" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048576" />
+<property name="theory_ios" value="4194304" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="1.385620e-07" />
+<property name="output_error_diff2" value="7.724947e-06" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;sqrt&quot;, 10)" status="run" time="0.012" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n4096.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n4096.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n4096.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.03" />
+<property name="hardware_time_cv_mlu" value="0.2025702975" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.5715" />
+<property name="io_efficiency_mlu" value="0.01212580523" />
+<property name="compute_efficiency_mlu" value="0.003031451307" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="4096" />
+<property name="theory_ios" value="32768" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.307222e-09" />
+<property name="output_error_diff2" value="2.229864e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;sqrt&quot;, 11)" status="run" time="0.012" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n257.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n257.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n257.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1.45" />
+<property name="hardware_time_cv_mlu" value="0.3430991162" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.70275" />
+<property name="io_efficiency_mlu" value="0.0005325762599" />
+<property name="compute_efficiency_mlu" value="0.000133144065" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="257" />
+<property name="theory_ios" value="1028" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="0.000000e+00" />
+<property name="output_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/12" value_param="(&quot;sqrt&quot;, 12)" status="run" time="0.017" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n16384.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n16384.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n16384.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.97" />
+<property name="hardware_time_cv_mlu" value="0.6253115402" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.06375" />
+<property name="io_efficiency_mlu" value="0.03315203315" />
+<property name="compute_efficiency_mlu" value="0.008288008288" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="16384" />
+<property name="theory_ios" value="131072" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.400552e-09" />
+<property name="output_error_diff2" value="2.249327e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/13" value_param="(&quot;sqrt&quot;, 13)" status="run" time="0.021" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp32_n65536.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp32_n65536.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp32_n65536.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.68" />
+<property name="hardware_time_cv_mlu" value="0.693738877" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.04475" />
+<property name="io_efficiency_mlu" value="0.1070234114" />
+<property name="compute_efficiency_mlu" value="0.02675585284" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="65536" />
+<property name="theory_ios" value="524288" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="5.411816e-09" />
+<property name="output_error_diff2" value="2.251118e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/14" value_param="(&quot;sqrt&quot;, 14)" status="run" time="0.016" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n16384.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n16384.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n16384.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.39" />
+<property name="hardware_time_cv_mlu" value="0.4384130687" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.9375" />
+<property name="io_efficiency_mlu" value="0.02059864821" />
+<property name="compute_efficiency_mlu" value="0.005149662053" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="16384" />
+<property name="theory_ios" value="65536" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="2.105300e-07" />
+<property name="output_error_diff2" value="9.426868e-06" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/15" value_param="(&quot;sqrt&quot;, 15)" status="run" time="0.05" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n262144.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/sqrt/test_case/sqrt_fp16_n262144.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n262144.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="6.09" />
+<property name="hardware_time_cv_mlu" value="0.5754604565" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.129" />
+<property name="io_efficiency_mlu" value="0.1293419224" />
+<property name="compute_efficiency_mlu" value="0.03233548061" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="262144" />
+<property name="theory_ios" value="1048576" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="1.447193e-07" />
+<property name="output_error_diff2" value="7.843242e-06" />
+</properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="nms_rotated/TestSuite" tests="12" failures="0" disabled="0" errors="0" time="17.896">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;nms_rotated&quot;, 0)" status="run" time="0.779" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n128_disjoint.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n128_disjoint.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n128_disjoint.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="3072" />
+<property name="hardware_time_mlu" value="7436.41" />
+<property name="hardware_time_cv_mlu" value="0.0002516451381" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="5.502" />
+<property name="io_efficiency_mlu" value="3.620440094e-07" />
+<property name="compute_efficiency_mlu" value="0.001551617183" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="7680000" />
+<property name="theory_ios" value="3584" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;nms_rotated&quot;, 1)" status="run" time="1.543" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n256_disjoint.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n256_disjoint.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n256_disjoint.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="6144" />
+<property name="hardware_time_mlu" value="14868.18" />
+<property name="hardware_time_cv_mlu" value="0.000209122868" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="4.989" />
+<property name="io_efficiency_mlu" value="3.621569946e-07" />
+<property name="compute_efficiency_mlu" value="0.001552101406" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="15360000" />
+<property name="theory_ios" value="7168" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;nms_rotated&quot;, 2)" status="run" time="0.564" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n256_clustered.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n256_clustered.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n256_clustered.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="6144" />
+<property name="hardware_time_mlu" value="5074.62" />
+<property name="hardware_time_cv_mlu" value="0.0002208117229" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="4.15725" />
+<property name="io_efficiency_mlu" value="1.061087408e-06" />
+<property name="compute_efficiency_mlu" value="0.0005684396831" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1920000" />
+<property name="theory_ios" value="7168" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;nms_rotated&quot;, 3)" status="run" time="3.124" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n512_disjoint.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n512_disjoint.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n512_disjoint.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="12288" />
+<property name="hardware_time_mlu" value="29735.23" />
+<property name="hardware_time_cv_mlu" value="0.0001944656951" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="5.6825" />
+<property name="io_efficiency_mlu" value="3.621707574e-07" />
+<property name="compute_efficiency_mlu" value="0.001552160389" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="30720000" />
+<property name="theory_ios" value="14336" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;nms_rotated&quot;, 4)" status="run" time="0.175" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n64_clustered.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n64_clustered.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n64_clustered.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="1536" />
+<property name="hardware_time_mlu" value="1273.26" />
+<property name="hardware_time_cv_mlu" value="0.0008133197284" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.4985" />
+<property name="io_efficiency_mlu" value="1.057249773e-06" />
+<property name="compute_efficiency_mlu" value="0.000566383807" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="480000" />
+<property name="theory_ios" value="1792" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;nms_rotated&quot;, 5)" status="run" time="0.13" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n32_clustered.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n32_clustered.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n32_clustered.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="768" />
+<property name="hardware_time_mlu" value="636.39" />
+<property name="hardware_time_cv_mlu" value="0.00142110693" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.30025" />
+<property name="io_efficiency_mlu" value="1.057648491e-06" />
+<property name="compute_efficiency_mlu" value="0.0005665974058" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="240000" />
+<property name="theory_ios" value="896" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;nms_rotated&quot;, 6)" status="run" time="0.312" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n128_clustered.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n128_clustered.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n128_clustered.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="3072" />
+<property name="hardware_time_mlu" value="2540.65" />
+<property name="hardware_time_cv_mlu" value="0.0003623472858" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.6035" />
+<property name="io_efficiency_mlu" value="1.059692477e-06" />
+<property name="compute_efficiency_mlu" value="0.0005676923985" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="960000" />
+<property name="theory_ios" value="3584" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;nms_rotated&quot;, 7)" status="run" time="0.255" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n32_disjoint.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n32_disjoint.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n32_disjoint.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="768" />
+<property name="hardware_time_mlu" value="1858.75" />
+<property name="hardware_time_cv_mlu" value="0.0004774240578" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.78975" />
+<property name="io_efficiency_mlu" value="3.621126688e-07" />
+<property name="compute_efficiency_mlu" value="0.001551911438" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1920000" />
+<property name="theory_ios" value="896" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;nms_rotated&quot;, 8)" status="run" time="1.054" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n512_clustered.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n512_clustered.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n512_clustered.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="12288" />
+<property name="hardware_time_mlu" value="10143.25" />
+<property name="hardware_time_cv_mlu" value="0.0001152886461" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.928" />
+<property name="io_efficiency_mlu" value="1.061714024e-06" />
+<property name="compute_efficiency_mlu" value="0.0005687753698" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="3840000" />
+<property name="theory_ios" value="14336" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;nms_rotated&quot;, 9)" status="run" time="0.426" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n64_disjoint.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n64_disjoint.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n64_disjoint.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="1536" />
+<property name="hardware_time_mlu" value="3720.6" />
+<property name="hardware_time_cv_mlu" value="0.0003762833952" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.714" />
+<property name="io_efficiency_mlu" value="3.618109569e-07" />
+<property name="compute_efficiency_mlu" value="0.001550618387" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="3840000" />
+<property name="theory_ios" value="1792" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;nms_rotated&quot;, 10)" status="run" time="2.121" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n1024_clustered.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n1024_clustered.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n1024_clustered.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="24576" />
+<property name="hardware_time_mlu" value="20281.23" />
+<property name="hardware_time_cv_mlu" value="8.788629416e-05" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="5.0205" />
+<property name="io_efficiency_mlu" value="1.061989906e-06" />
+<property name="compute_efficiency_mlu" value="0.0005689231639" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="7680000" />
+<property name="theory_ios" value="28672" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;nms_rotated&quot;, 11)" status="run" time="6.471" classname="nms_rotated/TestSuite">
+<properties>
+<property name="caseId" value="nms_rotated_n1024_disjoint.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="nms_rotated" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/nms_rotated/test_case/nms_rotated_n1024_disjoint.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="nms_rotated_n1024_disjoint.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="24576" />
+<property name="hardware_time_mlu" value="59480.96" />
+<property name="hardware_time_cv_mlu" value="0.0001821910732" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="5.4435" />
+<property name="io_efficiency_mlu" value="3.621068244e-07" />
+<property name="compute_efficiency_mlu" value="0.00155188639" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="61440000" />
+<property name="theory_ios" value="28672" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff3" value="0.000000e+00" />
+<property name="output2_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+  </testsuite>
+  <testsuite name="ms_deform_attn_forward/TestSuite" tests="11" failures="0" disabled="0" errors="0" time="6.25">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;ms_deform_attn_forward&quot;, 0)" status="run" time="0.288" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q128_p4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q128_p4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="586.83" />
+<property name="hardware_time_cv_mlu" value="0.003260569696" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.86425" />
+<property name="io_efficiency_mlu" value="0.01115779419" />
+<property name="compute_efficiency_mlu" value="0.0004614100008" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="180224" />
+<property name="theory_ios" value="8716336" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="5.406092e-08" />
+<property name="data_col_error_diff2" value="7.673513e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;ms_deform_attn_forward&quot;, 1)" status="run" time="0.534" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q128_p8.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p8.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q128_p8.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1161.32" />
+<property name="hardware_time_cv_mlu" value="0.002122824793" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.5925" />
+<property name="io_efficiency_mlu" value="0.01119153992" />
+<property name="compute_efficiency_mlu" value="0.0004663128694" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="360448" />
+<property name="theory_ios" value="17301552" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="7.454175e-08" />
+<property name="data_col_error_diff2" value="1.000966e-07" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;ms_deform_attn_forward&quot;, 2)" status="run" time="0.027" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q1_p4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q1_p4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q1_p4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="66.66" />
+<property name="hardware_time_cv_mlu" value="0.007106342204" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.76925" />
+<property name="io_efficiency_mlu" value="0.0007679253502" />
+<property name="compute_efficiency_mlu" value="3.173394263e-05" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1408" />
+<property name="theory_ios" value="68144" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="5.249564e-08" />
+<property name="data_col_error_diff2" value="7.571323e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;ms_deform_attn_forward&quot;, 3)" status="run" time="2.149" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q1024_p4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q1024_p4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q1024_p4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="4661.35" />
+<property name="hardware_time_cv_mlu" value="0.001231401051" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.9415" />
+<property name="io_efficiency_mlu" value="0.01123742575" />
+<property name="compute_efficiency_mlu" value="0.0004647052562" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1441792" />
+<property name="theory_ios" value="69730352" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="5.428880e-08" />
+<property name="data_col_error_diff2" value="7.707498e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;ms_deform_attn_forward&quot;, 4)" status="run" time="0.164" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q128_p2.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p2.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q128_p2.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="324.45" />
+<property name="hardware_time_cv_mlu" value="0.003124230996" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.81325" />
+<property name="io_efficiency_mlu" value="0.01024229613" />
+<property name="compute_efficiency_mlu" value="0.0004172742037" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="90112" />
+<property name="theory_ios" value="4423728" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="4.139607e-08" />
+<property name="data_col_error_diff2" value="6.313165e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;ms_deform_attn_forward&quot;, 5)" status="run" time="1.032" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q128_p16.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p16.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q128_p16.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2315.41" />
+<property name="hardware_time_cv_mlu" value="0.001885624398" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.79875" />
+<property name="io_efficiency_mlu" value="0.01118394611" />
+<property name="compute_efficiency_mlu" value="0.000467768958" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="720896" />
+<property name="theory_ios" value="34471984" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="1.051792e-07" />
+<property name="data_col_error_diff2" value="1.369042e-07" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;ms_deform_attn_forward&quot;, 6)" status="run" time="0.098" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q128_p1.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p1.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q128_p1.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="163.69" />
+<property name="hardware_time_cv_mlu" value="0.005578723517" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.62825" />
+<property name="io_efficiency_mlu" value="0.01045149544" />
+<property name="compute_efficiency_mlu" value="0.0004135396646" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="45056" />
+<property name="theory_ios" value="2277424" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="3.102123e-08" />
+<property name="data_col_error_diff2" value="5.395122e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;ms_deform_attn_forward&quot;, 7)" status="run" time="0.058" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q17_p4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q17_p4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q17_p4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="117.98" />
+<property name="hardware_time_cv_mlu" value="0.006671865962" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.68125" />
+<property name="io_efficiency_mlu" value="0.007371176829" />
+<property name="compute_efficiency_mlu" value="0.0003048104633" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="23936" />
+<property name="theory_ios" value="1157680" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="5.530287e-08" />
+<property name="data_col_error_diff2" value="7.737124e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;ms_deform_attn_forward&quot;, 8)" status="run" time="0.176" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q64_p4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q64_p4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q64_p4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="323.33" />
+<property name="hardware_time_cv_mlu" value="0.004033842339" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.46875" />
+<property name="io_efficiency_mlu" value="0.01012551329" />
+<property name="compute_efficiency_mlu" value="0.000418719622" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="90112" />
+<property name="theory_ios" value="4358192" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="5.430156e-08" />
+<property name="data_col_error_diff2" value="7.683519e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;ms_deform_attn_forward&quot;, 9)" status="run" time="0.639" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q300_p4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q300_p4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q300_p4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="1364.7" />
+<property name="hardware_time_cv_mlu" value="0.002063475905" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.6645" />
+<property name="io_efficiency_mlu" value="0.01124510142" />
+<property name="compute_efficiency_mlu" value="0.0004650218983" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="422400" />
+<property name="theory_ios" value="20428848" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="5.429881e-08" />
+<property name="data_col_error_diff2" value="7.696724e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;ms_deform_attn_forward&quot;, 10)" status="run" time="1.085" classname="ms_deform_attn_forward/TestSuite">
+<properties>
+<property name="caseId" value="ms_deform_attn_forward_q512_p4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="ms_deform_attn_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-benchmark-v1.8.1/cases/ms_deform_attn_forward/test_case/ms_deform_attn_forward_q512_p4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="ms_deform_attn_forward_q512_p4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2329.94" />
+<property name="hardware_time_cv_mlu" value="0.001704744183" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.3715" />
+<property name="io_efficiency_mlu" value="0.01124097843" />
+<property name="compute_efficiency_mlu" value="0.0004648518516" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="720896" />
+<property name="theory_ios" value="34865200" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="data_col_error_diff1" value="5.417556e-08" />
+<property name="data_col_error_diff2" value="7.696816e-08" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

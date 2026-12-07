@@ -1,0 +1,103 @@
+op_name: "ms_deform_attn_forward"
+input {
+  id: "data_value"
+  shape {
+    dims: 1
+    dims: 1360
+    dims: 8
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0
+    upper_bound: 0.01
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "data_spatial_shapes"
+  shape {
+    dims: 4
+    dims: 2
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_INT32
+  value_l: 32
+  value_l: 32
+  value_l: 16
+  value_l: 16
+  value_l: 8
+  value_l: 8
+  value_l: 4
+  value_l: 4
+}
+input {
+  id: "level_start_index"
+  shape {
+    dims: 4
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_INT32
+  value_l: 0
+  value_l: 1024
+  value_l: 1280
+  value_l: 1344
+}
+input {
+  id: "data_sampling_loc"
+  shape {
+    dims: 1
+    dims: 128
+    dims: 8
+    dims: 4
+    dims: 16
+    dims: 2
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 24
+    lower_bound: 0.05
+    upper_bound: 0.95
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "data_attn_weight"
+  shape {
+    dims: 1
+    dims: 128
+    dims: 8
+    dims: 4
+    dims: 16
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 25
+    lower_bound: 0.05
+    upper_bound: 1
+    distribution: UNIFORM
+  }
+}
+output {
+  id: "data_col"
+  shape {
+    dims: 1
+    dims: 128
+    dims: 8
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+ms_deform_attn_forward_param { im2col_step: 1 }
+test_param {
+  error_func: DIFF1
+  error_func: DIFF2
+  error_threshold: 0.003
+  error_threshold: 0.003
+  baseline_device: CPU
+}

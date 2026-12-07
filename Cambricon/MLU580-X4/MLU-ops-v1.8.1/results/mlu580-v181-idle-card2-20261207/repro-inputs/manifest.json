@@ -1,0 +1,211 @@
+[
+  {
+    "case_id": "abs_fp32_n262144",
+    "operator": "abs",
+    "case_path": "abs/test_case/abs_fp32_n262144.prototxt",
+    "layout": "ARRAY",
+    "tile": null,
+    "dtype": "fp32",
+    "sweep": "num_elements",
+    "num_elements": 262144,
+    "input_shapes": [
+      [
+        262144
+      ]
+    ],
+    "output_shapes": [
+      [
+        262144
+      ]
+    ],
+    "input_distribution": {
+      "uniform": [
+        -2,
+        2
+      ],
+      "seed": 23
+    }
+  },
+  {
+    "case_id": "sqrt_fp16_n4194304",
+    "operator": "sqrt",
+    "case_path": "sqrt/test_case/sqrt_fp16_n4194304.prototxt",
+    "layout": "ARRAY",
+    "tile": null,
+    "dtype": "fp16",
+    "sweep": "num_elements",
+    "num_elements": 4194304,
+    "input_shapes": [
+      [
+        4194304
+      ]
+    ],
+    "output_shapes": [
+      [
+        4194304
+      ]
+    ],
+    "input_distribution": {
+      "uniform": [
+        0.125,
+        2
+      ],
+      "seed": 23
+    }
+  },
+  {
+    "case_id": "nms_rotated_n32_clustered",
+    "operator": "nms_rotated",
+    "case_path": "nms_rotated/test_case/nms_rotated_n32_clustered.prototxt",
+    "layout": "ARRAY",
+    "tile": null,
+    "dtype": "fp32",
+    "sweep": "candidates_and_overlap",
+    "candidates": 32,
+    "overlap": "clustered",
+    "cluster_size": 8,
+    "expected_kept": 4,
+    "iou_threshold": 0.5,
+    "box_wh_angle_rad": [
+      20,
+      12,
+      0.2
+    ],
+    "score_distribution": {
+      "order": "descending_unique",
+      "range": [
+        0.03125,
+        1.0
+      ]
+    },
+    "input_shapes": [
+      [
+        32,
+        5
+      ],
+      [
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "input_dtypes": [
+      "fp32",
+      "fp32"
+    ],
+    "output_dtypes": [
+      "int32",
+      "int32"
+    ]
+  },
+  {
+    "case_id": "ms_deform_attn_forward_q128_p2",
+    "operator": "ms_deform_attn_forward",
+    "case_path": "ms_deform_attn_forward/test_case/ms_deform_attn_forward_q128_p2.prototxt",
+    "layout": "ARRAY",
+    "tile": null,
+    "dtype": "fp32",
+    "sweep": "sampling_points",
+    "queries": 128,
+    "points_per_level": 2,
+    "spatial_shapes_hw": [
+      [
+        32,
+        32
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "level_start_index": [
+      0,
+      1024,
+      1280,
+      1344
+    ],
+    "attention_heads": 8,
+    "channels_per_head": 32,
+    "batch_size": 1,
+    "im2col_step": 1,
+    "input_shapes": [
+      [
+        1,
+        1360,
+        8,
+        32
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4
+      ],
+      [
+        1,
+        128,
+        8,
+        4,
+        2,
+        2
+      ],
+      [
+        1,
+        128,
+        8,
+        4,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        128,
+        8,
+        32
+      ]
+    ],
+    "input_dtypes": [
+      "fp32",
+      "int32",
+      "int32",
+      "fp32",
+      "fp32"
+    ],
+    "output_dtypes": [
+      "fp32"
+    ],
+    "input_distribution": {
+      "value": [
+        23,
+        0,
+        0.01
+      ],
+      "locations": [
+        24,
+        0.05,
+        0.95
+      ],
+      "weights_unnormalized": [
+        25,
+        0.05,
+        1
+      ]
+    }
+  }
+]

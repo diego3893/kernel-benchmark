@@ -1,0 +1,51 @@
+commit=9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+Linux 5.15.0-124-generic x86_64
+PRETTY_NAME="Ubuntu 22.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.4 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+cncc 5.7.2 mlvm 1.4 clang version 11.1.0
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/bin
+2c53bea8886e2c9ad3f59f15d380025e93d102d11cc0eff5e40f29be975c6b66  mluop_gtest
+b9141354ede30431e3e0a89a65fd1175242464273eacb08bdf117fbdc5dc72ae  libmluops.so.1
+CMAKE_BUILD_TYPE:STRING=
+MLUOP_BUILD_GTEST:BOOL=ON
+MLUOP_BUILD_SPECIFIC_OP:UNINITIALIZED=abs;sqrt;nms_rotated;ms_deform_attn_forward
+MLUOP_MLU_ARCH_LIST:UNINITIALIZED=mtp_613
+CNNL_library=libcnnl.so.2.1.829.0.rc0
+#define CNNL_MAJOR 2
+#define CNNL_MINOR 1
+#define CNNL_PATCHLEVEL 829
+Mon Dec  7 15:02:09 2026
++------------------------------------------------------------------------------+
+| CNMON v6.5.47                                                 Driver v6.5.47 |
++-------------------------------+----------------------+-----------------------+
+| Card  VF  Name       Firmware |               Bus-Id | Util        Ecc-Error |
+| Module-Id Temp  Pwr:Usage/Cap |         Memory-Usage | Mode     Compute-Mode |
+|===============================+======================+=======================|
+| 0     /   MLU580-X4    v2.0.3 |         0000:08:00.0 | 0%                  0 |
+| /         35C     75 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 1     /   MLU580-X4    v2.0.3 |         0000:09:00.0 | 0%                  0 |
+| /         32C     72 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 2     /   MLU580-X4    v2.0.3 |         0000:0E:00.0 | 0%                  0 |
+| /         37C     72 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 3     /   MLU580-X4    v2.0.3 |         0000:11:00.0 | 0%                  0 |
+| /         35C     76 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 4     /   MLU580-X4    v2.0.3 |         0000:32:00.0 | 0%                  0 |
+| /         34C     79 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 5     /   MLU580-X4    v2.0.3 |         0000:38:00.0 | 0%                  0 |
+| /         33C     77 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 6     /   MLU580-X4    v2.0.3 |         0000:3B:00.0 | 0%                  0 |
+| /         35C     73 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 7     /   MLU580-X4    v2.0.3 |         0000:3C:00.0 | 0%                  0 |
+| /         33C     74 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
