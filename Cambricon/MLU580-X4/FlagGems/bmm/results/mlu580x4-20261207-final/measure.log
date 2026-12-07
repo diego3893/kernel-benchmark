@@ -1,0 +1,47 @@
+/home/i_kelei/zcx-kernel-benchmark/.venv-flaggems/lib/python3.10/site-packages/torch_mlu/utils/model_transfer/__init__.py:2: FutureWarning: `torch_mlu.utils.model_transfer` is deprecated. Please use `torch_mlu.utils.gpu_migration` instead.
+  warnings.warn("`torch_mlu.utils.model_transfer` is deprecated. "
+flaggems_bmm_f16_64x128x128_b2 start
+/home/i_kelei/zcx-kernel-benchmark/.venv-flaggems/lib/python3.10/site-packages/torch/library.py:365: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::bmm(Tensor self, Tensor mat2) -> Tensor
+    registered at /pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: PrivateUse1
+  previous kernel: registered at /pytorch/aten/src/ATen/LegacyBatchingRegistrations.cpp:1079
+       new kernel: registered at /dev/null:936 (Triggered internally at /pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:154.)
+  self.m.impl(
+flaggems_bmm_f16_64x128x128_b2 passed
+flaggems_bmm_f16_64x128x128_b8 start
+flaggems_bmm_f16_64x128x128_b8 passed
+flaggems_bmm_f16_64x128x128_b32 start
+flaggems_bmm_f16_64x128x128_b32 passed
+flaggems_bmm_f16_256x256x128_b2 start
+flaggems_bmm_f16_256x256x128_b2 passed
+flaggems_bmm_f16_256x256x128_b8 start
+flaggems_bmm_f16_256x256x128_b8 passed
+flaggems_bmm_f16_256x256x128_b32 start
+flaggems_bmm_f16_256x256x128_b32 passed
+flaggems_bmm_f16_128x512x256_b2 start
+flaggems_bmm_f16_128x512x256_b2 passed
+flaggems_bmm_f16_128x512x256_b8 start
+flaggems_bmm_f16_128x512x256_b8 passed
+flaggems_bmm_f16_128x512x256_b32 start
+flaggems_bmm_f16_128x512x256_b32 passed
+flaggems_bmm_bf16_64x128x128_b2 start
+flaggems_bmm_bf16_64x128x128_b2 passed
+flaggems_bmm_bf16_64x128x128_b8 start
+flaggems_bmm_bf16_64x128x128_b8 passed
+flaggems_bmm_bf16_64x128x128_b32 start
+flaggems_bmm_bf16_64x128x128_b32 passed
+flaggems_bmm_bf16_256x256x128_b2 start
+flaggems_bmm_bf16_256x256x128_b2 passed
+flaggems_bmm_bf16_256x256x128_b8 start
+flaggems_bmm_bf16_256x256x128_b8 passed
+flaggems_bmm_bf16_256x256x128_b32 start
+flaggems_bmm_bf16_256x256x128_b32 passed
+flaggems_bmm_bf16_128x512x256_b2 start
+flaggems_bmm_bf16_128x512x256_b2 passed
+flaggems_bmm_bf16_128x512x256_b8 start
+flaggems_bmm_bf16_128x512x256_b8 passed
+flaggems_bmm_bf16_128x512x256_b32 start
+flaggems_bmm_bf16_128x512x256_b32 passed
+traced cases 18

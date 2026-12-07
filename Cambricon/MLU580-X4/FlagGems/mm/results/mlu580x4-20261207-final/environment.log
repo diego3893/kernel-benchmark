@@ -1,0 +1,43 @@
+physical_card=4
+flag_gems_commit=2f40eaf6f323327cf53b94f30f3a6c343149dcfa
+neuware_home=/home/i_kelei/cambricon-profiling-research/20261026/sdkroot/usr/local/neuware
+Mon Dec  7 20:47:32 2026
++------------------------------------------------------------------------------+
+| CNMON v6.5.47                                                 Driver v6.5.47 |
+cncc 5.4.3 mlvm 1.1 clang version 11.1.0
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /home/i_kelei/cambricon-profiling-research/20261026/sdkroot/usr/local/neuware/bin
+Name: torch
+Version: 2.7.1+cpu
+Summary: Tensors and Dynamic neural networks in Python with strong GPU acceleration
+Home-page: https://pytorch.org/
+Author: PyTorch Team
+Author-email: packages@pytorch.org
+License: BSD-3-Clause
+Location: /home/i_kelei/zcx-kernel-benchmark/.venv-flaggems/lib/python3.10/site-packages
+Requires: filelock, fsspec, jinja2, networkx, sympy, typing-extensions
+Required-by: torch_mlu_ops
+---
+Name: torch_mlu
+Version: 1.29.2+torch2.7.1
+Summary: MLU bridge for PyTorch
+Home-page: 
+Author: 
+Author-email: 
+License: 
+Location: /home/i_kelei/zcx-kernel-benchmark/.venv-flaggems/lib/python3.10/site-packages
+Requires: pandas
+Required-by: torch_mlu_ops
+---
+Name: triton
+Version: 3.2.0+mlu1.7.2
+Summary: A language and compiler for custom Deep Learning operations on MLU backend
+Home-page: 
+Author: Triton MLU Team
+Author-email: triton@cambricon.com
+License: 
+Location: /home/i_kelei/zcx-kernel-benchmark/.venv-flaggems/lib/python3.10/site-packages
+Requires: 
+Required-by: 
+source_blob=8eba4c47122d31421ea7690430398867a61977d1

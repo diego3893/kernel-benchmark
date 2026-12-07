@@ -7,8 +7,10 @@
 | NVIDIA A100 80GB PCIe | [CUTLASS](cuda/A100/CUTLASS/README.md) GEMM、Batched GEMM | 60 |
 | NVIDIA A100 80GB PCIe | [FlagGems](cuda/A100/FlagGems/README.md) `mm`、`bmm` | 34 |
 | 寒武纪 MLU580-X4 | [MLU-OPS 1.8.1](Cambricon/MLU580-X4/MLU-ops-v1.8.1/README.md) `abs`、`sqrt`、`nms_rotated`、`ms_deform_attn_forward` | 216 |
-| 寒武纪 MLU580-X4 | [FlagGems](Cambricon/MLU580-X4/FlagGems/README.md) | 目录预留 |
+| 寒武纪 MLU580-X4 | [FlagGems](Cambricon/MLU580-X4/FlagGems/README.md) `mm` 、 `bmm` | 34 |
 
-A100正式数据来自物理1号卡，MLU580-X4正式数据来自物理4–7号卡。两边已采集共310条标签，每条由五批、每批100次测量汇总。设备侧延迟单位为µs，CUDA列名为 `latency_us` ，MLU列名为 `device_latency_us` 。
+A100正式数据来自物理1号卡，MLU-OPS使用物理4–7号卡，MLU FlagGems的 `mm` 和 `bmm` 分别使用物理4号卡和5号卡。两边共344条标签，每条由五批、每批100次测量汇总。设备侧延迟单位为µs，CUDA列名为 `latency_us` ，MLU列名为 `device_latency_us` 。
+
+MLU FlagGems的 `bmm` 因Triton参数兼容性使用上游提交 `b684fbc7` ，A100的 `bmm` 使用 `2f40eaf6` 。两边的用例清单相同。 [版本差异与复现说明](Cambricon/MLU580-X4/FlagGems/README.md)
 
 MLU-OPS的首轮数据、空闲对照、原始GTest记录和复现说明位于同一目录。 [MLU-OPS正式数据索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/official.json)
