@@ -1,0 +1,35 @@
+/home/i_kelei/zcx-cuda-benchmark/build/cutlass-sm80/tools/profiler/cutlass_profiler --operation=Gemm --providers=cutlass --device=0 --kernels=cutlass_tensorop_s16816gemm_bf16_256x128_32x3_tn_align8 --m=1024 --n=1024 --k=1024 --batch-count=1 --alpha=1 --beta=0 --A=bf16:row --B=bf16:column --C=f32:column --accumulator-type=f32 --verification-enabled=true --verification-providers=device,cublas --epsilon=0.05 --nonzero-floor=0.02 --dist=uniform,min:-1,max:1 --seed=23 --workspace-count=1 --warmup-iterations=50 --profiling-iterations=100 --use-cuda-graphs=true --output=/home/i_kelei/zcx-cuda-benchmark/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_bf16_1024x1024x1024_b1_tile256x128x32.repeat-05
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_bf16_256x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mON[0m
+     Disposition: [1;32mPassed[0m
+
+reference_device: Passed
+          cuBLAS: Not run
+
+       Arguments: --gemm_kind=universal --m=1024 --n=1024 --k=1024 --A=bf16:row --B=bf16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=1 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=256 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=4  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 8388608  bytes
+           FLOPs: 2149580800  flops
+           FLOPs/Byte: 256
+
+         Runtime: 0.0310989  ms
+          Memory: 251.215 GiB/s
+
+            Math: 69120.8 GFLOP/s
+
+Wrote results to '/home/i_kelei/zcx-cuda-benchmark/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_bf16_1024x1024x1024_b1_tile256x128x32.repeat-05.gemm.csv'

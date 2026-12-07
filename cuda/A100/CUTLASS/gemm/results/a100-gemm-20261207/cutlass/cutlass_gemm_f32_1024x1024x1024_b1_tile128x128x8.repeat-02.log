@@ -1,0 +1,35 @@
+/home/i_kelei/zcx-cuda-benchmark/build/cutlass-sm80/tools/profiler/cutlass_profiler --operation=Gemm --providers=cutlass --device=0 --kernels=cutlass_simt_sgemm_128x128_8x5_tn_align1 --m=1024 --n=1024 --k=1024 --batch-count=1 --alpha=1 --beta=0 --A=f32:row --B=f32:column --C=f32:column --accumulator-type=f32 --verification-enabled=true --verification-providers=device,cublas --epsilon=0.05 --nonzero-floor=0.02 --dist=uniform,min:-1,max:1 --seed=23 --workspace-count=1 --warmup-iterations=50 --profiling-iterations=100 --use-cuda-graphs=true --output=/home/i_kelei/zcx-cuda-benchmark/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_f32_1024x1024x1024_b1_tile128x128x8.repeat-02
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_simt_sgemm_128x128_8x5_tn_align1
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mON[0m
+     Disposition: [1;32mPassed[0m
+
+reference_device: Passed
+          cuBLAS: Not run
+
+       Arguments: --gemm_kind=universal --m=1024 --n=1024 --k=1024 --A=f32:row --B=f32:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=1 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=simt --accum=f32 --cta_m=128 --cta_n=128 --cta_k=8 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=5 --warps_m=4  \
+                  --warps_n=2 --warps_k=1 --inst_m=1 --inst_n=1 --inst_k=1 --min_cc=50 --max_cc=1024
+
+           Bytes: 12582912  bytes
+           FLOPs: 2149580800  flops
+           FLOPs/Byte: 170
+
+         Runtime: 0.205824  ms
+          Memory: 56.9358 GiB/s
+
+            Math: 10443.8 GFLOP/s
+
+Wrote results to '/home/i_kelei/zcx-cuda-benchmark/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_f32_1024x1024x1024_b1_tile128x128x8.repeat-02.gemm.csv'
