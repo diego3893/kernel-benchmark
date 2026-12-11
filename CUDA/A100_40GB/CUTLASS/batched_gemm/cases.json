@@ -1,0 +1,48 @@
+[
+  {
+    "case_id": "cutlass_batched_gemm_f16_64x128x128_b2_tile128x128x32",
+    "library": "cutlass",
+    "operation": "batched_gemm",
+    "dtype": "f16",
+    "m": 64,
+    "n": 128,
+    "k": 128,
+    "batch_count": 2,
+    "layout_a": "row",
+    "layout_b": "column",
+    "layout_out": "column",
+    "output_dtype": "f32",
+    "kernel_filter": "cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8",
+    "tile": [
+      128,
+      128,
+      32
+    ],
+    "alignment": 8,
+    "stages": 3,
+    "sweep": "batch"
+  },
+  {
+    "case_id": "cutlass_batched_gemm_f16_64x128x128_b32_tile128x128x32",
+    "library": "cutlass",
+    "operation": "batched_gemm",
+    "dtype": "f16",
+    "m": 64,
+    "n": 128,
+    "k": 128,
+    "batch_count": 32,
+    "layout_a": "row",
+    "layout_b": "column",
+    "layout_out": "column",
+    "output_dtype": "f32",
+    "kernel_filter": "cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8",
+    "tile": [
+      128,
+      128,
+      32
+    ],
+    "alignment": 8,
+    "stages": 3,
+    "sweep": "batch"
+  }
+]
