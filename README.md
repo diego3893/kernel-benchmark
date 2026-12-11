@@ -4,8 +4,8 @@
 
 | 平台 | 实现与算子 | 正式标签 |
 | --- | --- | ---: |
-| NVIDIA A100 80GB PCIe | [CUTLASS](cuda/A100/CUTLASS/README.md) GEMM、Batched GEMM | 60 |
-| NVIDIA A100 80GB PCIe | [FlagGems](cuda/A100/FlagGems/README.md) `mm`、`bmm` | 34 |
+| NVIDIA A100 80GB PCIe | [CUTLASS](CUDA/A100_80GB/CUTLASS/README.md) GEMM、Batched GEMM | 60 |
+| NVIDIA A100 80GB PCIe | [FlagGems](CUDA/A100_80GB/FlagGems/README.md) `mm`、`bmm` | 34 |
 | 寒武纪 MLU580-X4 | [MLU-OPS 1.8.1](Cambricon/MLU580-X4/MLU-ops-v1.8.1/README.md) `abs`、`sqrt`、`nms_rotated`、`ms_deform_attn_forward` | 216 |
 | 寒武纪 MLU580-X4 | [FlagGems](Cambricon/MLU580-X4/FlagGems/README.md) `mm` 、 `bmm` | 34 |
 
