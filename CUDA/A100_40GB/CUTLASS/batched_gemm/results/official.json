@@ -1,0 +1,22 @@
+{
+  "run_id": "a100-40gb-batched-gemm-20261211",
+  "date": "2026-12-11",
+  "operation": "batched_gemm",
+  "device": "NVIDIA A100-PCIE-40GB",
+  "physical_gpu": 0,
+  "cutlass_commit": "ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e",
+  "cases": 2,
+  "valid_labels": 2,
+  "batch_records": 20,
+  "timing_rounds": 2,
+  "warmup_calls_per_batch": 50,
+  "timed_calls_per_batch": 100,
+  "batch_records_per_label": 10,
+  "latency_aggregation": "median of the 10 mean per-call latencies across both timing rounds",
+  "profile_reports": 6,
+  "labels": "a100-40gb-batched-gemm-20261211/labels.csv",
+  "observations": "a100-40gb-batched-gemm-20261211/observations.csv",
+  "summary": "a100-40gb-batched-gemm-20261211/summary.json",
+  "profile_summary": "a100-40gb-batched-gemm-20261211/profile/summary.json",
+  "device_metadata": "a100-40gb-batched-gemm-20261211/device.csv"
+}

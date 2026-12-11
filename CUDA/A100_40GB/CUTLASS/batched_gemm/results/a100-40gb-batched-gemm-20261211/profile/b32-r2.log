@@ -1,0 +1,414 @@
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 420779 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 1
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.105472  ms
+          Memory: 23.1474 GiB/s
+
+            Math: 641.243 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.105472,23.1474,641.243
+==PROF== Disconnected from process 420779
+==PROF== Connected to process 420815 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 2
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.107008  ms
+          Memory: 22.8152 GiB/s
+
+            Math: 632.038 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.107008,22.8152,632.038
+==PROF== Disconnected from process 420815
+==PROF== Connected to process 420833 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 3
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.103296  ms
+          Memory: 23.6351 GiB/s
+
+            Math: 654.751 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.103296,23.6351,654.751
+==PROF== Disconnected from process 420833
+==PROF== Connected to process 420846 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 4
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.112224  ms
+          Memory: 21.7548 GiB/s
+
+            Math: 602.662 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.112224,21.7548,602.662
+==PROF== Disconnected from process 420846
+==PROF== Connected to process 420861 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 5
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.108768  ms
+          Memory: 22.446 GiB/s
+
+            Math: 621.811 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.108768,22.446,621.811
+==PROF== Disconnected from process 420861
+==PROF== Connected to process 420875 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 6
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.10464  ms
+          Memory: 23.3315 GiB/s
+
+            Math: 646.341 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.10464,23.3315,646.341
+==PROF== Disconnected from process 420875
+==PROF== Connected to process 420888 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 7
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.11024  ms
+          Memory: 22.1463 GiB/s
+
+            Math: 613.508 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.11024,22.1463,613.508
+==PROF== Disconnected from process 420888
+==PROF== Connected to process 420915 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 8
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.09792  ms
+          Memory: 24.9327 GiB/s
+
+            Math: 690.698 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.09792,24.9327,690.698
+==PROF== Disconnected from process 420915
+==PROF== Connected to process 420928 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 9
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.10352  ms
+          Memory: 23.5839 GiB/s
+
+            Math: 653.334 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.10352,23.5839,653.334
+==PROF== Disconnected from process 420928
+==PROF== Connected to process 420946 (/home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/build/tools/profiler/cutlass_profiler)
+==PROF== Profiling "void cutlass::Kernel2<cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8>(T1::Params)": Application replay pass 10
+
+
+
+=============================
+  Problem ID: 1
+
+        Provider: [1;37mCUTLASS[0m
+   OperationKind: [1;37mgemm[0m
+       Operation: cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8
+
+          Status: [1;37mSuccess[0m
+    Verification: [1;37mOFF[0m
+     Disposition: [0mNot verified[0m
+
+
+       Arguments: --gemm_kind=universal --m=64 --n=128 --k=128 --A=f16:row --B=f16:column --C=f32:column --D=f32:column  \
+                  --alpha=1 --beta=0 --split_k_mode=serial --split_k_slices=1 --batch_count=32 --raster_order=heuristic  \
+                  --runtime_input_datatype_a=invalid --runtime_input_datatype_b=invalid --use_pdl=false --enable_sm90_mixed_dtype_shuffle_test=false  \
+                  --swizzle_size=1 --op_class=tensorop --accum=f32 --cta_m=128 --cta_n=128 --cta_k=32 --cluster_m=1 --cluster_n=1  \
+                  --cluster_k=1 --cluster_m_fallback=0 --cluster_n_fallback=0 --cluster_k_fallback=0 --stages=3 --warps_m=2  \
+                  --warps_n=2 --warps_k=1 --inst_m=16 --inst_n=8 --inst_k=16 --min_cc=80 --max_cc=1024
+
+           Bytes: 2621440  bytes
+           FLOPs: 67633152  flops
+           FLOPs/Byte: 25
+
+         Runtime: 0.106208  ms
+          Memory: 22.987 GiB/s
+
+            Math: 636.799 GFLOP/s
+
+
+=============================
+
+CSV Results:
+
+Problem,Provider,OperationKind,Operation,Disposition,Status,gemm_kind,m,n,k,A,B,C,D,alpha,beta,split_k_mode,split_k_slices,batch_count,raster_order,runtime_input_datatype_a,runtime_input_datatype_b,use_pdl,enable_sm90_mixed_dtype_shuffle_test,swizzle_size,op_class,accum,cta_m,cta_n,cta_k,cluster_m,cluster_n,cluster_k,cluster_m_fallback,cluster_n_fallback,cluster_k_fallback,stages,warps_m,warps_n,warps_k,inst_m,inst_n,inst_k,min_cc,max_cc,Bytes,Flops,Flops/Byte,Runtime,GB/s,GFLOPs
+1,CUTLASS,gemm,cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8,not_verified,success,universal,64,128,128,f16:row,f16:column,f32:column,f32:column,1,0,serial,1,32,heuristic,invalid,invalid,false,false,1,tensorop,f32,128,128,32,1,1,1,0,0,0,3,2,2,1,16,8,16,80,1024,2621440,67633152,25,0.106208,22.987,636.799
+==PROF== Disconnected from process 420946
+==PROF== Creating report from application replay data: 0%............100%
+==PROF== Report: /home/i_kelei/cutlass-b2-b32-a10040-20261211.yOIry8/profile/b32-r2.ncu-rep
