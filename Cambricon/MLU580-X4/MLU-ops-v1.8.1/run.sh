@@ -71,6 +71,9 @@ awk -v b="$batches" -v r="$repeat" -v w="$warmup_repeat" -v t="$trace" '
 ' > "$run_dir/protocol.txt"
 printf 'devices=%s\ncommit=%s\n' "${device_ids[*]}" "$commit" >> "$run_dir/protocol.txt"
 printf 'require_idle=%s\n' "$require_idle" >> "$run_dir/protocol.txt"
+if [[ -n ${BENCH_MLU_POOL:-} ]]; then
+    printf 'parallel_card_pool=%s\n' "$BENCH_MLU_POOL" >> "$run_dir/protocol.txt"
+fi
 ldd "$runner" > "$run_dir/ldd.txt"
 if grep -q 'not found' "$run_dir/ldd.txt"; then
     cat "$run_dir/ldd.txt" >&2
@@ -188,7 +191,7 @@ for card in "${device_ids[@]}"; do
             failed=1
             break 2
         fi
-        echo "Physical card $card $label at $(date -u +%T) UTC"
+        echo "Physical card $card $label at $(date -u +%T) UTC operator=${operator:-combined}"
         run_gtest "$card_dir/$label" "$repeat" "$case_dir" || failed=1
     done
     if [[ "$trace" == 1 ]]; then

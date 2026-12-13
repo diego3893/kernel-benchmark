@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -176,10 +177,48 @@ def run_job(job, platform, run_id, devices, cases, env):
     record_index(job, output, cases, devices, batches, observations)
 
 
+def run_pending(pending, args, env):
+    def attempt(entry, devices):
+        job, cases = entry
+        cards = ",".join(map(str, devices))
+        print(f"START {args.platform} {job.key} cards={cards}", flush=True)
+        try:
+            run_job(job, args.platform, args.run_id, devices, cases, env.copy())
+        except (subprocess.CalledProcessError, OSError, ValueError) as error:
+            print(f"FAILED {job.key} cards={cards}: {error}", file=sys.stderr, flush=True)
+            return job.key
+        print(f"DONE {job.key} cards={cards}", flush=True)
+        return None
+
+    if args.platform != "mlu580-x4" or args.replicate_mlu or len(args.devices) == 1:
+        outcomes = [attempt(entry, args.devices if entry[0].backend == "mluops" else args.devices[:1])
+                    for entry in pending]
+        return sorted(outcome for outcome in outcomes if outcome)
+
+    env = dict(env, BENCH_MLU_POOL=" ".join(map(str, args.devices)))
+    remaining = iter(pending)
+    failed = []
+    with ThreadPoolExecutor(max_workers=len(args.devices)) as pool:
+        active = {pool.submit(attempt, entry, [card]): card for card, entry in zip(args.devices, remaining)}
+        while active:
+            finished, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in finished:
+                card = active.pop(future)
+                outcome = future.result()
+                if outcome:
+                    failed.append(outcome)
+                entry = next(remaining, None)
+                if entry is not None:
+                    active[pool.submit(attempt, entry, [card])] = card
+    return sorted(failed)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", choices=PLATFORMS, required=True)
-    parser.add_argument("--devices", type=int, nargs="+", help="Physical card IDs; MLU-OPS runs on each")
+    parser.add_argument("--devices", type=int, nargs="+", help="Physical card IDs; MLU jobs share these cards")
+    parser.add_argument("--replicate-mlu", action="store_true",
+                        help="Run every MLU-OPS operator on each specified card sequentially")
     parser.add_argument("--operator", action="append", help="Backend and operator, e.g. mluops/abs; repeatable")
     parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("batch-%Y%m%dT%H%M%S%fZ"))
     parser.add_argument("--workspace", type=Path, default=Path(os.environ.get("BENCH_WORKSPACE", ROOT.parent)))
@@ -187,6 +226,8 @@ def main():
     parser.add_argument("--all", action="store_true", help="Also rerun jobs with complete data")
     parser.add_argument("--dry-run", action="store_true", help="Show the job plan without using devices or writing files")
     args = parser.parse_args()
+    if args.replicate_mlu and args.platform != "mlu580-x4":
+        parser.error("--replicate-mlu requires --platform mlu580-x4")
     jobs = jobs_for(args.platform)
     if args.operator and (missing := set(args.operator) - {job.key for job in jobs}):
         parser.error(f"Unconfigured operators for {args.platform}: {', '.join(sorted(missing))}")
@@ -227,14 +268,7 @@ def main():
         if any(job.backend == "mluops" for job, _ in pending):
             compiled = ";".join(job.name for job in jobs if job.backend == "mluops")
             command("bash", MLUOPS / "build_upstream.sh", env=dict(env, MLUOPS_OPERATORS=compiled))
-    failed = []
-    for job, cases in pending:
-        devices = args.devices if job.backend == "mluops" else args.devices[:1]
-        try:
-            run_job(job, args.platform, args.run_id, devices, cases, env.copy())
-        except (subprocess.CalledProcessError, OSError, ValueError) as error:
-            failed.append(job.key)
-            print(f"FAILED {job.key}: {error}", file=sys.stderr, flush=True)
+    failed = run_pending(pending, args, env)
     if failed:
         print(f"Failed operators: {', '.join(failed)}", file=sys.stderr)
     return int(bool(failed))

@@ -29,11 +29,12 @@ python3 benchmark.py --platform mlu580-x4 --dry-run
 
 # 在各自的服务器上运行
 python3 benchmark.py --platform a100-80gb --devices 1 --workspace ~/zcx-cuda-benchmark
-python3 benchmark.py --platform mlu580-x4 --devices 4 5 6 7 --workspace ~/zcx-kernel-benchmark
+python3 benchmark.py --platform mlu580-x4 --devices 0 1 2 3 4 5 6 7 --workspace ~/zcx-kernel-benchmark
 ```
 
 - 默认运行有用例清单、且当前清单缺少完整结果的算子。新增或修改用例后会重跑该算子的整份清单，保证新一轮结果使用同一协议。 `--all` 包括已完成算子， `--operator mluops/abs` 可单独选一个算子。这两个选项可一起使用。
-- `a100-40gb` 也支持批量计时，其新运行取10批。历史40GB结果的两轮交替计时及Nsight Compute采样仍由该目录原有脚本复现。MLU-OPS会对所有指定卡分别测量。MLU FlagGems每个算子使用指定的第一张卡。
+- `a100-40gb` 也支持批量计时，其新运行取10批。历史40GB结果的两轮交替计时及Nsight Compute采样仍由该目录原有脚本复现。
+- MLU指定多张卡时，默认把待测算子分给各卡并行跑。每张卡同时只测一个算子，测完就领取下一个。每个算子的全部用例在分配到的卡上完成，卡号写入标签和运行索引。需要复现首轮逐卡重复测量时，加 `--replicate-mlu` ，并用 `--all` 重跑已完成算子。
 - 首次构建或更换内核集合时可加 `--build` 。CUDA的上游源码、FlagGems环境和MLU的CNToolkit/CNNL仍按各目录的复现说明准备。MLU FlagGems默认读取工作区的 `env-flaggems.sh` ， `bmm` 默认使用 `FlagGems-legacy-bmm` ，分别可用 `BENCH_FLAGGEMS_ENV` 和 `BENCH_FLAGGEMS_BMM` 指定其他路径。
 - 每个算子的 `results/<run-id>/` 保存该轮用例快照、逐批数据、标签和汇总。跑完校验后生成本轮 `index.json` ，首次成功的算子也会生成 `results/official.json` 。已有正式索引继续指向原结果。单个算子运行失败会保留日志并继续其他算子，整批以非零状态退出。
 
