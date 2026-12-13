@@ -89,6 +89,25 @@ DEVICES='0 1 2 3' REQUIRE_IDLE=1 TRACE_KERNELS=0 RUN_ID=reproduction bash run.sh
 
 已有的GTest XML和调度日志可以离线汇总。在运行目录的副本上执行 `python3 summarize.py <运行目录>` ，脚本会重新写出标签、逐批记录、排除表和摘要。
 
+### 4.1 批量准备剩余算子的用例
+
+[prepare_remaining_cases.py](prepare_remaining_cases.py) 可在本地运行。它读取锁定版本的GTest执行器和Protobuf定义，为首批四项之外的73个算子生成各自的 `cases.json` 和共享 `cases/<算子>/test_case/` 下的输入文件。脚本导入102份官方样例，并为没有公开样例的 `adam_w` 、 `indice_convolution_forward` 、 `indice_convolution_backward_filter` 、 `voxel_pooling_forward` 和 `voxelization` 各生成2份基础用例。覆盖范围以GTest执行器为准。 [v1.8.1 GTest源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo)
+
+从 benchmark 仓库根目录执行以下命令。已有 v1.8.1 源码时，可直接传入该目录，并确认其 schema 子模块已初始化。
+
+```bash
+git -c core.longpaths=true clone --depth 1 --branch v1.8.1 --recurse-submodules \
+  https://github.com/Cambricon/mlu-ops.git ../mlu-ops-v1.8.1
+python -m pip install grpcio-tools
+python Cambricon/MLU580-X4/MLU-ops-v1.8.1/prepare_remaining_cases.py ../mlu-ops-v1.8.1 --dry-run
+python Cambricon/MLU580-X4/MLU-ops-v1.8.1/prepare_remaining_cases.py ../mlu-ops-v1.8.1
+python benchmark.py --platform mlu580-x4 --dry-run
+```
+
+覆盖报告 `case_coverage.json` 按算子记录用例来源和跳过原因。默认跳过 `box_iou_rotated` 的零元素用例，因为它走提前返回路径。已有用例文件内容不同会报错。官方样例和补充用例构成本轮的初始覆盖，性能建模需要的尺寸和参数扫点可继续追加。用例准备会检查Protobuf结构，设备端正确性和计时结果须在MLU机器上验证。
+
+将生成的用例同步到服务器仓库后，使用 `benchmark.py --platform mlu580-x4 --devices <空闲物理卡号> --workspace <服务器工作区> --build` 编译并运行待测算子。
+
 ## 5 正式结果与历史归档
 
 2026-12-07在物理4–7号MLU580-X4上完成54个用例，共216条标签和1080条批次记录。全部通过正确性校验，标签均关联内核名。四张卡合计通过24次空闲检查。200组监控采样中，正在测试的卡最多观察到1个进程，显存峰值为160 MiB。
