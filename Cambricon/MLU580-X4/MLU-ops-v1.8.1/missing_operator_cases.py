@@ -31,8 +31,9 @@ def sparse_convolution_cases():
             features, filters, pairs, tensor("output", "features_out", [size, co], "FLOAT"),
             f"indice_convolution_forward_param {{ num_active_out: {size} indice_num: {size} }}",
         ]
+        # The GTest CPU reference reads H from the filter descriptor's layout.
         yield "indice_convolution_backward_filter", f"indice_convolution_backward_filter_n{size}_ci{ci}_co{co}", [
-            features, output_grad, pairs, tensor("output", "filters_grad", filter_shape, "FLOAT"),
+            features, output_grad, pairs, tensor("output", "filters_grad", [1, 1, ci, co], "FLOAT", layout="HWCN"),
             f"indice_convolution_backward_param {{ indice_num: {size} }}",
         ]
 

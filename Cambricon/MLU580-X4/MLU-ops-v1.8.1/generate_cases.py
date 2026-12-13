@@ -21,10 +21,10 @@ CPU_DIFF = """test_param {
 }"""
 
 
-def tensor(role, name, dims, dtype, *, random=None, values=None):
+def tensor(role, name, dims, dtype, *, layout="ARRAY", random=None, values=None):
     lines = [f'{role} {{', f'  id: "{name}"', '  shape {']
     lines.extend(f"    dims: {dim}" for dim in dims)
-    lines.extend(("  }", "  layout: LAYOUT_ARRAY", f"  dtype: DTYPE_{dtype}"))
+    lines.extend(("  }", f"  layout: LAYOUT_{layout}", f"  dtype: DTYPE_{dtype}"))
     if random is not None:
         seed, lo, hi = random
         lines.extend(("  random_data {", f"    seed: {seed}", f"    lower_bound: {lo}",
