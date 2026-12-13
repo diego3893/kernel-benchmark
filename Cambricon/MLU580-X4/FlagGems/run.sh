@@ -46,7 +46,9 @@ done
 
 {
     printf 'physical_card=%s\n' "$card"
-    printf 'flag_gems_commit=%s\n' "$(git -C "$source_dir" rev-parse HEAD)"
+    revision=$(git -C "$source_dir" rev-parse HEAD)
+    printf 'flag_gems_commit=%s\n' "$revision"
+    [[ -z "${BENCH_FLAGGEMS_COMMIT:-}" || "$revision" == "$BENCH_FLAGGEMS_COMMIT" ]]
     printf 'neuware_home=%s\n' "$NEUWARE_HOME"
     { cnmon || true; } | sed -n '1,3p'
     cncc --version || true

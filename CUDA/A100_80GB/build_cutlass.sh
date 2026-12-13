@@ -9,7 +9,8 @@ cuda_home=${ZCX_CUDA_HOME:-/usr/local/cuda-12.6}
 pin=ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e
 [[ $(git -C "$source_dir" rev-parse HEAD) == "$pin" ]]
 git -C "$source_dir" diff --quiet HEAD --
-filters=$(python3 -c 'import json,sys; print(",".join(dict.fromkeys(c["kernel_filter"] for case_file in sys.argv[1:] for c in json.load(open(case_file)) if c["kernel_filter"])))' "$root/CUTLASS/gemm/cases.json" "$root/CUTLASS/batched_gemm/cases.json")
+manifests=("${BENCH_CUDA_ROOT:-$root}"/CUTLASS/*/cases.json)
+filters=$(python3 -c 'import json,sys; print(",".join(dict.fromkeys(c["kernel_filter"] for case_file in sys.argv[1:] for c in json.load(open(case_file)) if c["kernel_filter"])))' "${manifests[@]}")
 export CUDA_VISIBLE_DEVICES=
 cmake -S "$source_dir" -B "$build_dir" -G Ninja \
     -DCMAKE_CUDA_COMPILER="$cuda_home/bin/nvcc" -DCUDAToolkit_ROOT="$cuda_home" -DCMAKE_BUILD_TYPE=Release \

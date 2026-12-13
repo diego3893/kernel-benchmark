@@ -86,7 +86,9 @@ def read_backend(run, backend):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    run = parser.parse_args().run
+    parser.add_argument("--batches", type=int, default=5)
+    args = parser.parse_args()
+    run = args.run
     cases = json.loads((run / "cases.json").read_text())
     by_backend = {backend: read_backend(run, backend) for backend in PINS}
     accepted, observations, excluded = [], [], []
@@ -101,7 +103,7 @@ def main():
         for row in records.get(identifier, []):
             state = status(row, monitor, active, row.get("pid", container_pid), benchmark_pids)
             batch = row.get("batch")
-            if state == "passed" and row.get("calls") == 100 and batch in range(1, 6) and batch not in valid:
+            if state == "passed" and row.get("calls") == 100 and batch in range(1, args.batches + 1) and batch not in valid:
                 valid[batch] = row["mean_us"]
                 kernels.update(row.get("kernel_names", ()))
             else:
@@ -112,15 +114,17 @@ def main():
                                  "status": state, "mean_us": row.get("mean_us"), "calls": row.get("calls"),
                                  "begin_epoch": row.get("begin"), "end_epoch": row.get("end"),
                                  "raw_csv": row.get("raw_csv"), "error": row.get("error")})
-        if len(valid) != 5 or failures or not kernels:
+        if len(valid) != args.batches or failures or not kernels:
             excluded.append({"case_id": identifier, "reason": ",".join(sorted(set(failures))) or "missing_batches_or_kernel",
                              "valid_batches": len(valid)})
             continue
         means = [value for _, value in sorted(valid.items())]
         median = statistics.median(means)
         flops = 2 * case["m"] * case["n"] * case["k"] * case["batch_count"]
+        model_path = run / backend / "device-name.txt"
+        model = model_path.read_text().strip() if model_path.exists() else "NVIDIA A100 80GB PCIe"
         accepted.append({**case, "tile": pack(case["tile"]) if case["tile"] else None,
-                         "physical_gpu": card, "device": "NVIDIA A100 80GB PCIe", "commit": PINS[backend],
+                         "physical_gpu": card, "device": model, "commit": PINS[backend],
                          "latency_us": median, "throughput_tflops": flops / (median * 1e6),
                          "batch_means_us": pack(means), "spread_fraction": (max(means) - min(means)) / median,
                          "correctness": "passed", "kernel_names": pack(sorted(kernels))})

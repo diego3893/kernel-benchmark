@@ -14,7 +14,7 @@ case "$backend:$operator" in
     flaggems:mm|flaggems:bmm) family=FlagGems ;;
     *) echo "Unsupported backend and operator: $backend/$operator" >&2; exit 2 ;;
 esac
-op_dir=$root/$family/$operator
+op_dir=${BENCH_CUDA_ROOT:-$root}/$family/$operator
 run_dir=$op_dir/results/$run_id
 out=$run_dir/$backend
 cuda_home=${ZCX_CUDA_HOME:-/usr/local/cuda-12.6}
@@ -22,8 +22,15 @@ cutlass=${CUTLASS_BUILD:-$workspace/build/cutlass-sm80}
 img=${FLAGGEMS_IMAGE:-pytorch/pytorch:2.9.0-cuda12.8-cudnn9-devel}
 gpu=$(nvidia-smi -i "$card" --query-gpu=uuid --format=csv,noheader)
 cc=$(nvidia-smi -i "$card" --query-gpu=compute_cap --format=csv,noheader)
-[[ "$cc" == 8.0 && "$gpu" == GPU-* ]]
-mkdir -p "$run_dir"
+model=$(nvidia-smi -i "$card" --query-gpu=name --format=csv,noheader)
+memory=$(nvidia-smi -i "$card" --query-gpu=memory.total --format=csv,noheader,nounits)
+[[ "$cc" == 8.0 && "$gpu" == GPU-* && "$model" == *A100* && "$memory" =~ ^[0-9]+$ ]]
+case "${BENCH_CUDA_ROOT:-$root}" in
+    */A100_40GB) (( memory >= 35000 && memory < 50000 )) ;;
+    *) (( memory >= 70000 )) ;;
+esac
+mkdir -p "$op_dir/results"
+mkdir -- "$run_dir"
 mkdir -- "$out"
 cp -- "$op_dir/cases.json" "$run_dir/cases.json"
 printf '%s\n' "$card" > "$out/physical-card.txt"
@@ -31,10 +38,20 @@ printf '%s\n' "$card" > "$out/physical-card.txt"
     date -u -Is
     nvidia-smi -i "$card" --query-gpu=index,name,pci.bus_id,uuid,driver_version,memory.total,memory.used,compute_cap --format=csv
     "$cuda_home/bin/nvcc" --version
-    git -C "$workspace/sources/cutlass" rev-parse HEAD
-    git -C "$workspace/sources/FlagGems" rev-parse HEAD
-    docker image inspect "$img" --format '{{.Id}} {{json .RepoDigests}}'
+    if [[ "$backend" == cutlass ]]; then
+        source_dir=${CUTLASS_SOURCE:-$workspace/sources/cutlass}
+        pin=ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e
+    else
+        source_dir=$workspace/sources/FlagGems
+        pin=2f40eaf6f323327cf53b94f30f3a6c343149dcfa
+        docker image inspect "$img" --format '{{.Id}} {{json .RepoDigests}}'
+    fi
+    revision=$(git -C "$source_dir" rev-parse HEAD)
+    printf '%s\n' "$revision"
+    [[ "$revision" == "$pin" ]]
+    git -C "$source_dir" diff --quiet HEAD --
 } > "$out/environment.txt"
+printf '%s\n' "$model" > "$out/device-name.txt"
 
 for sample in 1 2 3; do
     util=$(nvidia-smi -i "$card" --query-gpu=utilization.gpu,utilization.memory --format=csv,noheader,nounits)
@@ -59,6 +76,7 @@ if [[ "$backend" == cutlass ]]; then
         cp -- "$workspace/logs/cutlass-build.log" "$out/build.log"
     fi
     CUDA_VISIBLE_DEVICES="$gpu" python3 "$root/measure_cutlass.py" "$profiler" "$run_dir/cases.json" "$out" \
+        --batches "${BENCH_BATCHES:-5}" \
         > "$out/console.log" 2>&1 || status=$?
 else
     name=zcx-gemm-$run_id-$operator
