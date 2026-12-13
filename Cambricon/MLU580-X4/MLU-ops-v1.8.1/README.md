@@ -2,6 +2,8 @@
 
 本目录保存54个MLU-OPS算子用例、216条正式设备侧延迟标签和1080条批次记录。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。每条标签对应一个用例在一张卡上的设备侧延迟。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1)
 
+单独读取算子时，直接进入各算子的正式索引。四份逐算子数据来自同一正式空闲轮，可追溯到这里的原始XML。新测量可通过仓库根目录的批量入口按算子运行。 [abs](abs/results/official.json) · [sqrt](sqrt/results/official.json) · [nms_rotated](nms_rotated/results/official.json) · [ms_deform_attn_forward](ms_deform_attn_forward/results/official.json) · [批量入口](../../../README.md#批量运行)
+
 **正式数据** 来自确认空闲的物理4–7号卡。[延迟标签](results/mlu580-v181-idle-4567-20261207/labels.csv) · [逐批记录](results/mlu580-v181-idle-4567-20261207/observations.csv) · [用例清单](cases/manifest.json) · [空闲核验](results/mlu580-v181-idle-4567-20261207/idle-audit.json)
 
 读取已发布的标签只需要Python 3标准库。从 `Cambricon/MLU580-X4/MLU-ops-v1.8.1/` 运行以下代码。 [正式数据索引](results/official.json)

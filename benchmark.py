@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""Plan and run the configured device benchmarks using the original runners."""
+
+import argparse
+import csv
+import json
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+CUDA = ROOT / "CUDA" / "A100_80GB"
+MLU = ROOT / "Cambricon" / "MLU580-X4"
+MLUOPS = MLU / "MLU-ops-v1.8.1"
+PLATFORMS = {
+    "a100-80gb": CUDA, "a100-40gb": ROOT / "CUDA" / "A100_40GB", "mlu580-x4": MLU,
+}
+FLAGGEMS_PINS = {
+    "mm": "2f40eaf6f323327cf53b94f30f3a6c343149dcfa",
+    "bmm": "b684fbc78add740db16dd414cad75dd2d2105ae3",
+}
+
+
+@dataclass(frozen=True)
+class Job:
+    backend: str
+    path: Path
+
+    @property
+    def name(self):
+        return self.path.name
+
+    @property
+    def key(self):
+        return f"{self.backend}/{self.name}"
+
+    def cases(self):
+        rows = read_json(self.path / "cases.json")
+        if (not rows or len({row["case_id"] for row in rows}) != len(rows)
+                or any(row.get("operation", row.get("operator")) != self.name for row in rows)):
+            raise ValueError(f"Invalid manifest: {self.path / 'cases.json'}")
+        return rows
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def jobs_for(platform):
+    base = PLATFORMS[platform]
+    if platform == "mlu580-x4":
+        operators = [Job("mluops", path.parent) for path in sorted(MLUOPS.glob("*/cases.json"))]
+        return operators + [Job("flaggems", base / "FlagGems" / op) for op in FLAGGEMS_PINS]
+    operators = [Job("cutlass", base / "CUTLASS" / op) for op in ("gemm", "batched_gemm")]
+    if platform == "a100-80gb":
+        operators.extend(Job("flaggems", base / "FlagGems" / op) for op in FLAGGEMS_PINS)
+    return [job for job in operators if (job.path / "cases.json").is_file()]
+
+
+def complete(job, cases):
+    results = job.path / "results"
+    indexes = [results / "official.json", *sorted(results.glob("*/index.json"))]
+    for index in indexes:
+        if not index.is_file():
+            continue
+        archived = read_json(index)
+        labels_path = index.parent / archived["labels"]
+        observations = index.parent / archived["observations"]
+        manifest = index.parent / archived["manifest"] if "manifest" in archived else labels_path.with_name("cases.json")
+        if (not manifest.is_file() or not labels_path.is_file() or not observations.is_file()
+                or read_json(manifest) != cases):
+            continue
+        with labels_path.open(encoding="utf-8", newline="") as stream:
+            labels = list(csv.DictReader(stream))
+        cards = archived.get("physical_cards", [archived.get("physical_card", archived.get("physical_gpu"))])
+        expected = {(case["case_id"], str(card)) for case in cases for card in cards}
+        actual = {(row["case_id"], row.get("physical_gpu", row.get("physical_card")))
+                  for row in labels if row["correctness"] == "passed"}
+        if actual == expected and len(labels) == len(expected) == archived["valid_labels"]:
+            return True
+    return False
+
+
+def command(*args, env):
+    subprocess.run([str(arg) for arg in args], check=True, env=env)
+
+
+def record_index(job, output, cases, devices, batches, observations):
+    with (output / "labels.csv").open(encoding="utf-8", newline="") as stream:
+        labels = list(csv.DictReader(stream))
+    if not labels:
+        raise ValueError(f"No valid labels in {output}")
+    device_field = "physical_gpu" if "latency_us" in labels[0] else "physical_card"
+    expected = {(case["case_id"], str(device)) for case in cases for device in devices}
+    actual = {(row["case_id"], row[device_field]) for row in labels if row["correctness"] == "passed"}
+    if actual != expected or len(labels) != len(expected):
+        raise ValueError(f"Incomplete labels in {output}")
+    with (output / observations).open(encoding="utf-8", newline="") as stream:
+        rows = ([json.loads(line) for line in stream] if observations.endswith(".jsonl")
+                else list(csv.DictReader(stream)))
+    expected_batches = {(*key, batch) for key in expected for batch in range(1, batches + 1)}
+    recorded = {(row["case_id"], str(row.get(device_field, devices[0])), int(row["batch"]))
+                for row in rows if row.get("status", row.get("correctness")) == "passed"}
+    count = len(rows)
+    if recorded != expected_batches or count != len(expected_batches):
+        raise ValueError(f"Incomplete observations in {output}")
+    index = {
+        "run_id": output.name, "operation": job.name, "cases": len(cases), "physical_cards": devices,
+        "valid_labels": len(labels), "batch_records": count, "batch_records_per_label": batches,
+        "manifest": "cases.json", "labels": "labels.csv", "observations": observations,
+    }
+    summary = output / "summary.json"
+    if not summary.is_file():
+        data = {"cases": len(cases), "valid_labels": len(labels), "observations": count}
+        summary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    index["summary"] = "summary.json"
+    save_index(output / "index.json", index)
+    official = output.parent / "official.json"
+    official_index = dict(index)
+    for key in ("manifest", "labels", "observations", "summary"):
+        if key in index:
+            official_index[key] = f"{output.name}/{index[key]}"
+    save_index(official, official_index, exclusive=True, staging=output / ".official.json")
+
+
+def save_index(path, index, *, exclusive=False, staging=None):
+    staged = staging or path.with_suffix(".tmp")
+    staged.write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+    if not exclusive:
+        staged.replace(path)
+        return
+    try:
+        if os.name == "nt":
+            staged.rename(path)
+        else:
+            os.link(staged, path)
+    except FileExistsError:
+        pass
+    finally:
+        staged.unlink(missing_ok=True)
+
+
+def run_job(job, platform, run_id, devices, cases, env):
+    output = job.path / "results" / run_id
+    if platform.startswith("a100"):
+        batches = 10 if platform == "a100-40gb" else 5
+        env = dict(env, DEVICE_INDEX=str(devices[0]), BENCH_BATCHES=str(batches))
+        command("bash", CUDA / "run.sh", run_id, job.backend, job.name, env=env)
+        command("python3", CUDA / "summarize.py", output, "--batches", batches, env=env)
+    elif job.backend == "mluops":
+        batches = 5
+        known_trace = job.name in {"abs", "sqrt", "nms_rotated", "ms_deform_attn_forward"}
+        env = dict(env, OPERATOR=job.name, RUN_ID=run_id, REQUIRE_IDLE="1", BATCHES="5", REPEAT="100",
+                   WARMUP_REPEAT="50", TRACE_KERNELS="0" if known_trace else "1",
+                   DEVICES=" ".join(map(str, devices)))
+        command("bash", MLUOPS / "run.sh", env=env)
+        if known_trace:
+            for card in devices:
+                command("bash", MLUOPS / "trace_dispatch.sh", output, env=dict(env, TRACE_CARD=str(card)))
+            command("python3", MLUOPS / "summarize.py", output, env=env)
+    else:
+        batches = 5
+        env["BENCH_ENV"] = env.get("BENCH_FLAGGEMS_ENV", str(Path(env["BENCH_WORKSPACE"]) / "env-flaggems.sh"))
+        env["BENCH_FLAGGEMS_COMMIT"] = FLAGGEMS_PINS[job.name]
+        if job.name == "bmm":
+            env["BENCH_FLAGGEMS"] = env.get("BENCH_FLAGGEMS_BMM", str(Path(env["BENCH_WORKSPACE"]) / "FlagGems-legacy-bmm"))
+        command("bash", MLU / "FlagGems" / "run.sh", run_id, job.name, devices[0], env=env)
+        command("python3", MLU / "FlagGems" / "summarize.py", output, env=env)
+    observations = ("observations.jsonl" if platform == "mlu580-x4" and job.backend == "flaggems"
+                    else "observations.csv")
+    record_index(job, output, cases, devices, batches, observations)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--platform", choices=PLATFORMS, required=True)
+    parser.add_argument("--devices", type=int, nargs="+", help="Physical card IDs; MLU-OPS runs on each")
+    parser.add_argument("--operator", action="append", help="Backend and operator, e.g. mluops/abs; repeatable")
+    parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("batch-%Y%m%dT%H%M%S%fZ"))
+    parser.add_argument("--workspace", type=Path, default=Path(os.environ.get("BENCH_WORKSPACE", ROOT.parent)))
+    parser.add_argument("--build", action="store_true", help="Build CUTLASS and/or MLU-OPS before timing")
+    parser.add_argument("--all", action="store_true", help="Also rerun jobs with complete data")
+    parser.add_argument("--dry-run", action="store_true", help="Show the job plan without using devices or writing files")
+    args = parser.parse_args()
+    jobs = jobs_for(args.platform)
+    if args.operator and (missing := set(args.operator) - {job.key for job in jobs}):
+        parser.error(f"Unconfigured operators for {args.platform}: {', '.join(sorted(missing))}")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run_id):
+        parser.error("Use letters, digits, underscores or hyphens in --run-id")
+    if args.devices and (len(set(args.devices)) != len(args.devices) or any(card < 0 for card in args.devices)):
+        parser.error("Supply distinct, nonnegative physical card IDs")
+
+    pending = []
+    for job in jobs:
+        if args.operator and job.key not in args.operator:
+            continue
+        cases = job.cases()
+        planned = args.all or not complete(job, cases)
+        print(f"{'RUN' if planned else 'SKIP'} {args.platform} {job.key} ({len(cases)} cases)", flush=True)
+        if planned:
+            pending.append((job, cases))
+    if args.dry_run:
+        return 0
+    if not pending:
+        print("No remaining configured operators. Add a case manifest or use --all to rerun.")
+        return 0
+    if not args.devices or (args.platform.startswith("a100") and len(args.devices) != 1):
+        parser.error("Supply --devices (exactly one physical card for A100)")
+    if args.platform == "mlu580-x4" and any(card > 7 for card in args.devices):
+        parser.error("MLU580-X4 physical card IDs must be within 0–7")
+    for job, _ in pending:
+        if (job.path / "results" / args.run_id).exists():
+            parser.error(f"Run already exists for {job.key}. Choose a new --run-id.")
+    env = dict(os.environ, BENCH_WORKSPACE=str(args.workspace.resolve()))
+    if args.platform.startswith("a100"):
+        env["BENCH_CUDA_ROOT"] = str(PLATFORMS[args.platform])
+        if args.platform == "a100-40gb":
+            env.setdefault("CUTLASS_BUILD", str(args.workspace.resolve() / "build" / "cutlass-sm80-40gb"))
+    if args.build:
+        if any(job.backend == "cutlass" for job, _ in pending):
+            command("bash", CUDA / "build_cutlass.sh", env=env)
+        if any(job.backend == "mluops" for job, _ in pending):
+            compiled = ";".join(job.name for job in jobs if job.backend == "mluops")
+            command("bash", MLUOPS / "build_upstream.sh", env=dict(env, MLUOPS_OPERATORS=compiled))
+    failed = []
+    for job, cases in pending:
+        devices = args.devices if job.backend == "mluops" else args.devices[:1]
+        try:
+            run_job(job, args.platform, args.run_id, devices, cases, env.copy())
+        except (subprocess.CalledProcessError, OSError, ValueError) as error:
+            failed.append(job.key)
+            print(f"FAILED {job.key}: {error}", file=sys.stderr, flush=True)
+    if failed:
+        print(f"Failed operators: {', '.join(failed)}", file=sys.stderr)
+    return int(bool(failed))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
