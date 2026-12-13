@@ -132,7 +132,7 @@ def main():
                 trace_source = "separate_dispatch_log"
                 trace_value = packed(dispatch[name])
             median = statistics.median(latency_values)
-            api, source = SOURCES[op]
+            api, source = SOURCES.get(op, (case.get("api", ""), case.get("source_dir", "")))
             labels.append({"case_id": name, "operator": op, "dtype": case["dtype"], "layout": case["layout"],
                            "physical_card": card, "device": DEVICE, "mlu_ops_commit": protocol["commit"],
                            "api": api, "source_dir": source, "kernel_trace": trace_value,

@@ -17,10 +17,21 @@ if [[ -f "$env_file" ]]; then
     set -u
 fi
 build=$(realpath -- "${MLUOPS_BUILD:-$workspace/.checks/mlu-ops-v1.8.1-configure}")
-case_dir=$(realpath -- "${CASE_DIR:-$root/cases}")
+if [[ -d "$run_dir/cases" ]]; then
+    case_dir=$run_dir/cases
+else
+    case_dir=$(realpath -- "${CASE_DIR:-$root/cases}")
+fi
 export MLU_VISIBLE_DEVICES=$card
 export LD_LIBRARY_PATH="$build/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export MLUOP_CPP_VMODULE='abs=5,sqrt=5,nms_rotated=5,ms_deform_attn_forward=5'
+operator=${OPERATOR:-}
+[[ -z "$operator" || "$operator" =~ ^[A-Za-z0-9_]+$ ]]
+export MLUOP_CPP_VMODULE="abs=5,sqrt=5,nms_rotated=5,ms_deform_attn_forward=5"
+filter='abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*'
+if [[ -n "$operator" ]]; then
+    MLUOP_CPP_VMODULE="$operator=5"
+    filter="$operator/*"
+fi
 cd "$run_dir/.gtest/build/test"
 dest=$run_dir/card-$card
 test ! -e "$dest/dispatch.log"
@@ -28,7 +39,7 @@ if [[ ${REQUIRE_IDLE:-0} == 1 ]]; then
     {
         date -Is
         cnmon | awk -v card="$card" '
-            $1 == "|" && $2 == card {
+            $1 == "|" && $2 == card && /MLU580-X4/ {
                 util = $0
                 print
                 if (getline > 0) {
@@ -41,7 +52,7 @@ if [[ ${REQUIRE_IDLE:-0} == 1 ]]; then
         '
     } >> "$dest/dispatch-idle-gate.log" || { echo "Physical card $card is occupied" >&2; exit 3; }
 fi
-"$build/test/mluop_gtest" --cases_dir="$case_dir" --gtest_filter='abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*' \
+"$build/test/mluop_gtest" --cases_dir="$case_dir" --gtest_filter="$filter" \
     --perf_repeat=1 --gtest_output="xml:$dest/dispatch.xml" > "$dest/dispatch.log" 2>&1
 
 python3 - "$dest" "$card" <<'PY'

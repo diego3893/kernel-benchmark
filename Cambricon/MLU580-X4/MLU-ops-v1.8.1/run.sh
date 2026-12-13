@@ -12,9 +12,11 @@ warmup_repeat=${WARMUP_REPEAT:-50}
 trace=${TRACE_KERNELS:-1}
 require_idle=${REQUIRE_IDLE:-0}
 case_dir=${CASE_DIR:-$root/cases}
+operator=${OPERATOR:-}
 run_id=${RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}
 env_file=${BENCH_ENV:-$workspace/env.sh}
 [[ "$run_id" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]
+[[ -z "$operator" || "$operator" =~ ^[A-Za-z0-9_]+$ ]]
 for count in "$batches" "$repeat" "$warmup_repeat"; do
     [[ "$count" =~ ^[1-9][0-9]*$ ]] || { echo "Invalid repetition count: $count" >&2; exit 2; }
 done
@@ -52,9 +54,17 @@ unset MLUOP_GTEST_EXCLUSIVE MLUOP_GTEST_INTERNAL_PERF MLUOP_GTEST_MONITOR_MLU_HA
 if [[ ! -d "$case_dir" ]]; then
     python3 "$root/generate_cases.py" "$case_dir"
 fi
-run_dir=$root/results/$run_id
-mkdir -p "$root/results"
+results=$root${operator:+/$operator}/results
+run_dir=$results/$run_id
+mkdir -p "$results"
 mkdir -- "$run_dir"
+filter='abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*'
+if [[ -n "$operator" ]]; then
+    python3 "$root/stage_cases.py" "$case_dir" "$root/$operator/cases.json" "$run_dir/cases" "$operator"
+    case_dir=$run_dir/cases
+    filter="$operator/*"
+    cp -- "$case_dir/manifest.json" "$run_dir/cases.json"
+fi
 cp -- "$case_dir/manifest.json" "$run_dir/manifest.json"
 awk -v b="$batches" -v r="$repeat" -v w="$warmup_repeat" -v t="$trace" '
     BEGIN { printf "batches=%s\nrepeat=%s\nwarmup_repeat=%s\ntrace=%s\n", b, r, w, t }
@@ -73,7 +83,7 @@ snapshot_devices() {
 
 idle_snapshot() {
     cnmon | awk -v card="$1" '
-        $1 == "|" && $2 == card {
+        $1 == "|" && $2 == card && /MLU580-X4/ {
             util = $0
             print
             if (getline > 0) {
@@ -128,7 +138,6 @@ monitor_devices() {
     snapshot_devices
 } > "$run_dir/environment.txt"
 
-filter='abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*'
 # v1.8.1 opens ../../test/.../gtest_config relative to the process cwd.
 # Preserve the upstream list and enable real input copies for both unary ops, too.
 harness=$run_dir/.gtest
@@ -136,6 +145,9 @@ config_rel=test/mlu_op_gtest/pb_gtest/gtest_config
 mkdir -p "$harness/build/test" "$harness/$config_rel"
 cp -- "$source_tree/$config_rel/"{test_list,internal_test_list} "$harness/$config_rel/"
 printf '\nabs\nsqrt\n' >> "$harness/$config_rel/test_list"
+if [[ -n "$operator" ]] && ! grep -Fxq -- "$operator" "$harness/$config_rel/test_list"; then
+    printf '%s\n' "$operator" >> "$harness/$config_rel/test_list"
+fi
 cd "$harness/build/test"
 failed=0
 if [[ "$require_idle" == 1 ]]; then

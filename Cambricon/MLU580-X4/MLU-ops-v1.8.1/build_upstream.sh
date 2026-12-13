@@ -26,7 +26,7 @@ args=(
     '-DBUILD_VERSION=1.8.1'
     '-DMAJOR_VERSION=1'
     '-DMLUOP_MLU_ARCH_LIST=mtp_613'
-    '-DMLUOP_BUILD_SPECIFIC_OP=abs;sqrt;nms_rotated;ms_deform_attn_forward'
+    "-DMLUOP_BUILD_SPECIFIC_OP=${MLUOPS_OPERATORS:-abs;sqrt;nms_rotated;ms_deform_attn_forward}"
     '-DMLUOP_SYMBOL_VIS_FILE=symbol_visibility.map'
     '-DMLUOP_BUILD_GTEST=ON'
 )
