@@ -1,0 +1,125 @@
+[
+  {
+    "case_id": "case_hi_16",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        16,
+        16,
+        300
+      ],
+      [
+        1,
+        16,
+        16,
+        36
+      ],
+      [
+        1,
+        16,
+        16,
+        18
+      ],
+      [
+        1,
+        16,
+        16,
+        300
+      ]
+    ],
+    "output_shapes": [
+      [
+        300,
+        3,
+        3,
+        100
+      ],
+      [
+        300
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          300
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          36
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          300
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          300,
+          3,
+          3,
+          100
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          300
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "case_sha256": "ecaf6e1ebaae2ad737bad2b8d351e8f8b3155603c7dc749367e196aba70e0c53"
+  }
+]

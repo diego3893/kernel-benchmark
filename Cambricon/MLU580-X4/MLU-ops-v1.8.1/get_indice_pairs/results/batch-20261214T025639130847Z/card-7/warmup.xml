@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="12" disabled="0" errors="0" timestamp="2026-12-14T10:57:41" time="0.102" date="2026_12_14_10_57_41" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="commit c1be9400555e7b10d0bc0191768ab4667e655cac" mluop_branch="* main" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="50" name="AllTests">
+  <testsuite name="get_indice_pairs/TestSuite" tests="12" failures="12" disabled="0" errors="0" time="0.082">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;get_indice_pairs&quot;, 0)" status="run" time="0.015" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_00_8925b73d.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_00_8925b73d.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 27.68 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0183361&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_00_8925b73d.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 27.68 (us)
+[MLU Hardware Time CV          ]: 0.0183361
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_00_8925b73d.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_00_8925b73d.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_00_8925b73d.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_00_8925b73d.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="27.68" />
+<property name="hardware_time_cv_mlu" value="0.01833609471" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;get_indice_pairs&quot;, 1)" status="run" time="0.009" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_11_109f8ecd.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_11_109f8ecd.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 36.52 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0147356&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_11_109f8ecd.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 36.52 (us)
+[MLU Hardware Time CV          ]: 0.0147356
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_11_109f8ecd.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_11_109f8ecd.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_11_109f8ecd.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_11_109f8ecd.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="36.52" />
+<property name="hardware_time_cv_mlu" value="0.01473562327" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;get_indice_pairs&quot;, 2)" status="run" time="0.006" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_04_735ebdb3.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_04_735ebdb3.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 29.68 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0157169&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_04_735ebdb3.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 29.68 (us)
+[MLU Hardware Time CV          ]: 0.0157169
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_04_735ebdb3.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_04_735ebdb3.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_04_735ebdb3.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_04_735ebdb3.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="29.68" />
+<property name="hardware_time_cv_mlu" value="0.01571685147" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;get_indice_pairs&quot;, 3)" status="run" time="0.005" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_01_f9bc0a20.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_01_f9bc0a20.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 27.92 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0200573&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_01_f9bc0a20.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 27.92 (us)
+[MLU Hardware Time CV          ]: 0.0200573
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_01_f9bc0a20.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_01_f9bc0a20.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_01_f9bc0a20.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_01_f9bc0a20.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="27.92" />
+<property name="hardware_time_cv_mlu" value="0.02005730659" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;get_indice_pairs&quot;, 4)" status="run" time="0.005" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_07_fff04c1e.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_07_fff04c1e.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 30.98 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0164464&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_07_fff04c1e.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 30.98 (us)
+[MLU Hardware Time CV          ]: 0.0164464
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_07_fff04c1e.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_07_fff04c1e.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_07_fff04c1e.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_07_fff04c1e.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="30.98" />
+<property name="hardware_time_cv_mlu" value="0.0164464031" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;get_indice_pairs&quot;, 5)" status="run" time="0.007" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_09_a4487132.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_09_a4487132.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 35.96 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0146729&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_09_a4487132.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 35.96 (us)
+[MLU Hardware Time CV          ]: 0.0146729
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_09_a4487132.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_09_a4487132.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_09_a4487132.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_09_a4487132.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="35.96" />
+<property name="hardware_time_cv_mlu" value="0.01467286536" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;get_indice_pairs&quot;, 6)" status="run" time="0.006" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_08_c3c6d0ea.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_08_c3c6d0ea.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 34.78 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0165568&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_08_c3c6d0ea.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 34.78 (us)
+[MLU Hardware Time CV          ]: 0.0165568
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_08_c3c6d0ea.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_08_c3c6d0ea.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_08_c3c6d0ea.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_08_c3c6d0ea.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="34.78" />
+<property name="hardware_time_cv_mlu" value="0.01655684882" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;get_indice_pairs&quot;, 7)" status="run" time="0.006" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_06_7240ce27.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_06_7240ce27.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 30.24 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0169395&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_06_7240ce27.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 30.24 (us)
+[MLU Hardware Time CV          ]: 0.0169395
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_06_7240ce27.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_06_7240ce27.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_06_7240ce27.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_06_7240ce27.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="30.24" />
+<property name="hardware_time_cv_mlu" value="0.01693948211" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;get_indice_pairs&quot;, 8)" status="run" time="0.008" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_10_0fbf0f1a.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_10_0fbf0f1a.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 35.22 (us)&#x0A;[MLU Hardware Time CV          ]: 0.01635&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_10_0fbf0f1a.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 35.22 (us)
+[MLU Hardware Time CV          ]: 0.01635
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_10_0fbf0f1a.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_10_0fbf0f1a.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_10_0fbf0f1a.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_10_0fbf0f1a.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="35.22" />
+<property name="hardware_time_cv_mlu" value="0.01635000573" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;get_indice_pairs&quot;, 9)" status="run" time="0.005" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_03_3bd74f2d.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_03_3bd74f2d.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 29.46 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0182291&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_03_3bd74f2d.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 29.46 (us)
+[MLU Hardware Time CV          ]: 0.0182291
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_03_3bd74f2d.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_03_3bd74f2d.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_03_3bd74f2d.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_03_3bd74f2d.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="29.46" />
+<property name="hardware_time_cv_mlu" value="0.01822908565" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;get_indice_pairs&quot;, 10)" status="run" time="0.005" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_02_56180882.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_02_56180882.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 27.32 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0170745&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_02_56180882.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 27.32 (us)
+[MLU Hardware Time CV          ]: 0.0170745
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_02_56180882.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_02_56180882.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_02_56180882.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_02_56180882.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="27.32" />
+<property name="hardware_time_cv_mlu" value="0.01707452971" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;get_indice_pairs&quot;, 11)" status="run" time="0.005" classname="get_indice_pairs/TestSuite">
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953&#x0A;Failed&#x0A;Check failed: test_param-&gt;error_func_size() != 0. " type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp:953
+Failed
+Check failed: test_param->error_func_size() != 0. ]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138&#x0A;Failed&#x0A;MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_05_0010e4eb.prototxt)" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:138
+Failed
+MLUOPGTEST: catched /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/parser.cpp +953 in single thread mode. (of /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_05_0010e4eb.prototxt)]]></failure>
+      <failure message="/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688&#x0A;Failed&#x0A;MLUOPGTEST: Errors found during test&#x0A;[Average MLU Hardware Time     ]: 29.44 (us)&#x0A;[MLU Hardware Time CV          ]: 0.0181781&#x0A;[Average MLU Interface Time    ]: -1 (us)&#x0A;[Average MLU IO Efficiency     ]: -1&#x0A;[Average MLU Compute Efficiency]: -1&#x0A;[Average MLU Workspace Size    ]: -1 (Bytes)&#x0A;[MLU Kernel Name(s)     ]: {}&#x0A;[MLU TheoryOps          ]: -1 (Ops)&#x0A;[MLU TheoryIOs          ]: -1 (Bytes)&#x0A;[MLU ComputeForce       ]: -1 (op/s)&#x0A;[MLU IoBandWidth        ]: -1 (GB/s)&#x0A;[GPU Hardware Time      ]: -1 (us)&#x0A;[GPU IO Efficiency      ]: -1&#x0A;[GPU Compute Efficiency ]: -1&#x0A;[GPU Workspace Size     ]: -1 (Bytes)&#x0A;Unknown error: maybe exception raised, other info is lost.&#x0A;[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_05_0010e4eb.prototxt" type=""><![CDATA[/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/mlu_op_gtest.cpp:688
+Failed
+MLUOPGTEST: Errors found during test
+[Average MLU Hardware Time     ]: 29.44 (us)
+[MLU Hardware Time CV          ]: 0.0181781
+[Average MLU Interface Time    ]: -1 (us)
+[Average MLU IO Efficiency     ]: -1
+[Average MLU Compute Efficiency]: -1
+[Average MLU Workspace Size    ]: -1 (Bytes)
+[MLU Kernel Name(s)     ]: {}
+[MLU TheoryOps          ]: -1 (Ops)
+[MLU TheoryIOs          ]: -1 (Bytes)
+[MLU ComputeForce       ]: -1 (op/s)
+[MLU IoBandWidth        ]: -1 (GB/s)
+[GPU Hardware Time      ]: -1 (us)
+[GPU IO Efficiency      ]: -1
+[GPU Compute Efficiency ]: -1
+[GPU Workspace Size     ]: -1 (Bytes)
+Unknown error: maybe exception raised, other info is lost.
+[^  FAILED ] /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_05_0010e4eb.prototxt]]></failure>
+<properties>
+<property name="caseId" value="prediction_get_indice_pairs_05_0010e4eb.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="get_indice_pairs" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/get_indice_pairs/results/batch-20261214T025639130847Z/cases/get_indice_pairs/test_case/prediction_get_indice_pairs_05_0010e4eb.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_get_indice_pairs_05_0010e4eb.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="29.44" />
+<property name="hardware_time_cv_mlu" value="0.01817810891" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="-1" />
+<property name="io_efficiency_mlu" value="-1" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="-1" />
+<property name="compute_force" value="-1" />
+<property name="io_bandwidth" value="-1" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

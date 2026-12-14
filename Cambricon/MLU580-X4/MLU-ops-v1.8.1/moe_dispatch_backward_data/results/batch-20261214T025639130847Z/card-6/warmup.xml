@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="0" disabled="0" errors="0" timestamp="2026-12-14T10:57:57" time="0.08" date="2026_12_14_10_57_57" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="commit c1be9400555e7b10d0bc0191768ab4667e655cac" mluop_branch="* main" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="50" name="AllTests">
+  <testsuite name="moe_dispatch_backward_data/TestSuite" tests="12" failures="0" disabled="0" errors="0" time="0.058">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;moe_dispatch_backward_data&quot;, 0)" status="run" time="0.009" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_03_8bc4d47a.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_03_8bc4d47a.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_03_8bc4d47a.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.18" />
+<property name="hardware_time_cv_mlu" value="0.1208136649" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.66425" />
+<property name="io_efficiency_mlu" value="0.0005442670537" />
+<property name="compute_efficiency_mlu" value="0.00269109821" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="5696" />
+<property name="theory_ios" value="2304" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;moe_dispatch_backward_data&quot;, 1)" status="run" time="0.004" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_05_297de8f4.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_05_297de8f4.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_05_297de8f4.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="4.1" />
+<property name="hardware_time_cv_mlu" value="0.07317073171" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="7.337" />
+<property name="io_efficiency_mlu" value="0.0008442776735" />
+<property name="compute_efficiency_mlu" value="0.004174484053" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="11392" />
+<property name="theory_ios" value="4608" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;moe_dispatch_backward_data&quot;, 2)" status="run" time="0.006" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_11_7a6a2b01.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_11_7a6a2b01.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_11_7a6a2b01.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="12.04" />
+<property name="hardware_time_cv_mlu" value="0.01627567935" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="7.5005" />
+<property name="io_efficiency_mlu" value="0.002300025556" />
+<property name="compute_efficiency_mlu" value="0.01137234858" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="91136" />
+<property name="theory_ios" value="36864" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;moe_dispatch_backward_data&quot;, 3)" status="run" time="0.004" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_02_c43bd746.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_02_c43bd746.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_02_c43bd746.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.32" />
+<property name="hardware_time_cv_mlu" value="0.1405048649" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="11.02475" />
+<property name="io_efficiency_mlu" value="0.0002896200185" />
+<property name="compute_efficiency_mlu" value="0.001303290083" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="2880" />
+<property name="theory_ios" value="1280" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;moe_dispatch_backward_data&quot;, 4)" status="run" time="0.004" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_01_807b00b2.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_01_807b00b2.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_01_807b00b2.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.22" />
+<property name="hardware_time_cv_mlu" value="0.1286479204" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="6.96175" />
+<property name="io_efficiency_mlu" value="0.0002687529861" />
+<property name="compute_efficiency_mlu" value="0.001328834209" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="2848" />
+<property name="theory_ios" value="1152" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;moe_dispatch_backward_data&quot;, 5)" status="run" time="0.004" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_04_bd957481.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_04_bd957481.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_04_bd957481.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="4.06" />
+<property name="hardware_time_cv_mlu" value="0.058494296" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="6.98425" />
+<property name="io_efficiency_mlu" value="0.0004736642668" />
+<property name="compute_efficiency_mlu" value="0.0021314892" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="5760" />
+<property name="theory_ios" value="2560" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;moe_dispatch_backward_data&quot;, 6)" status="run" time="0.004" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_06_dbab6c8e.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_06_dbab6c8e.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_06_dbab6c8e.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="5.16" />
+<property name="hardware_time_cv_mlu" value="0.07104768519" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="6.84625" />
+<property name="io_efficiency_mlu" value="0.0007453786524" />
+<property name="compute_efficiency_mlu" value="0.003354203936" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="11520" />
+<property name="theory_ios" value="5120" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;moe_dispatch_backward_data&quot;, 7)" status="run" time="0.005" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_08_8306fae8.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_08_8306fae8.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_08_8306fae8.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="7.98" />
+<property name="hardware_time_cv_mlu" value="0.01754385965" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="8.9855" />
+<property name="io_efficiency_mlu" value="0.0009639483324" />
+<property name="compute_efficiency_mlu" value="0.004337767496" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="23040" />
+<property name="theory_ios" value="10240" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;moe_dispatch_backward_data&quot;, 8)" status="run" time="0.005" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_09_ab2f46e5.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_09_ab2f46e5.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_09_ab2f46e5.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="7.9" />
+<property name="hardware_time_cv_mlu" value="0.03797468354" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="11.2895" />
+<property name="io_efficiency_mlu" value="0.001752677702" />
+<property name="compute_efficiency_mlu" value="0.008666017527" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="45568" />
+<property name="theory_ios" value="18432" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;moe_dispatch_backward_data&quot;, 9)" status="run" time="0.004" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_00_806fac30.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_00_806fac30.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_00_806fac30.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.26" />
+<property name="hardware_time_cv_mlu" value="0.1345503816" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="7.688" />
+<property name="io_efficiency_mlu" value="0.0001474752242" />
+<property name="compute_efficiency_mlu" value="0.0006636385087" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1440" />
+<property name="theory_ios" value="640" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;moe_dispatch_backward_data&quot;, 10)" status="run" time="0.005" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_10_0b2ab615.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_10_0b2ab615.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_10_0b2ab615.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="12.08" />
+<property name="hardware_time_cv_mlu" value="0.0224580463" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="6.8715" />
+<property name="io_efficiency_mlu" value="0.001273560876" />
+<property name="compute_efficiency_mlu" value="0.005731023943" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="46080" />
+<property name="theory_ios" value="20480" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;moe_dispatch_backward_data&quot;, 11)" status="run" time="0.004" classname="moe_dispatch_backward_data/TestSuite">
+<properties>
+<property name="caseId" value="prediction_moe_dispatch_backward_data_07_3b0c1411.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="moe_dispatch_backward_data" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/moe_dispatch_backward_data/results/batch-20261214T025639130847Z/cases/moe_dispatch_backward_data/test_case/prediction_moe_dispatch_backward_data_07_3b0c1411.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_moe_dispatch_backward_data_07_3b0c1411.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="5.6" />
+<property name="hardware_time_cv_mlu" value="0.08748177653" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="7.46675" />
+<property name="io_efficiency_mlu" value="0.001236263736" />
+<property name="compute_efficiency_mlu" value="0.006112637363" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="22784" />
+<property name="theory_ios" value="9216" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="grad_input_error_diff3" value="0.000000e+00" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

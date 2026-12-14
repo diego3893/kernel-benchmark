@@ -1,0 +1,1310 @@
+[
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_00_12b55582",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_00_12b55582.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "12b55582ad09616d1d7a8a56da39225b1daa9502a0b47a87fcb3cd4f161a9a58",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 4,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_01_7fd6cd13",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_01_7fd6cd13.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        12
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        12
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        12
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          12
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          12
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          12
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7fd6cd13dc282fd90d34f635e3ed4e0e1771ea9a246401641b229c4dc917467a",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 12,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_02_901ea224",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_02_901ea224.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        8
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "901ea2245306a6a7bcc048b43710c2d54d5214b8bee4b19111c304ff38e0b7b8",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 8,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_03_7e8e0a1e",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_03_7e8e0a1e.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        24
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        24
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        24
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          24
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          24
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          24
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7e8e0a1e67d63324cb415d1e8fb7345798638fc55e94960c6098d12059f2ba82",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 24,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_04_f01b8d23",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_04_f01b8d23.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        16
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f01b8d2390c7203d9b290fd55592ce981a90e40a247ce9e8e9fdd582b2c803f0",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 16,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_05_2f951b38",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_05_2f951b38.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        48
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        48
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        48
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          48
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          48
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          48
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2f951b38e0e7ad934f69cfcf0f96f54b70f1e51bc7d09f70fd6812c0960ac36b",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 48,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_06_cde8308b",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_06_cde8308b.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        32
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "cde8308bc0098b3ab50d1f5be8d72893d4d4961728e14888ac3b65327c0f30b8",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 32,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_07_4062aebf",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_07_4062aebf.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        96
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        96
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        96
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          96
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          96
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          96
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4062aebf64cc5d07bb8ecaa2bbaba133f84bc5a01a5d79a634048855043fb692",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 96,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_08_1dfaaece",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_08_1dfaaece.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        64
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1dfaaece7837cc43626f9e500d8053fbee7a1fc2c3b61a73a6c727f261d39869",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 64,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_09_deb3175e",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_09_deb3175e.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        192
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        192
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        192
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          192
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          192
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          192
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "deb3175e86f48172d312ef6395d99cede7f6cc63ae9c3cf9117f31850b27e8f9",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 192,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_10_85f92507",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_10_85f92507.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        128
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "85f925071f0f43540818365267fbfd2a51ce5cb4552ccef042aac4eebb3e953d",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 128,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roiaware_pool3d_backward_11_c5a15827",
+    "operator": "roiaware_pool3d_backward",
+    "case_path": "roiaware_pool3d_backward/test_case/prediction_roiaware_pool3d_backward_11_c5a15827.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        2,
+        2,
+        2,
+        10
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        384
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        384
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          384
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          2,
+          2,
+          2,
+          384
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAwarePool3dBackward",
+    "source_dir": "kernels/roiaware_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c5a15827e65b3851c817e331ff69df9ab45471e110e02e33bf773dc4ab7fb7bb",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+    "parameters": {
+      "roiaware_pool3d_backward_param": {
+        "pool_method": 1,
+        "boxes_num": 2,
+        "out_x": 2,
+        "out_y": 2,
+        "out_z": 2,
+        "channels": 384,
+        "max_pts_each_voxel": 10
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "case_id": "voxel_pooling_forward_p32_c8",
+    "operator": "voxel_pooling_forward",
+    "case_path": "voxel_pooling_forward/test_case/voxel_pooling_forward_p32_c8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        32,
+        3
+      ],
+      [
+        1,
+        32,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        16,
+        16,
+        8
+      ],
+      [
+        1,
+        32,
+        3
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "geom_xyz",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          16,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "pos_memo",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelPoolingForward",
+    "source_dir": "kernels/voxel_pooling_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "b3a35aca1a44bc763f161ccee4783d25a6df7d433544406963d42695f91739a8"
+  },
+  {
+    "case_id": "voxel_pooling_forward_p128_c8",
+    "operator": "voxel_pooling_forward",
+    "case_path": "voxel_pooling_forward/test_case/voxel_pooling_forward_p128_c8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        128,
+        3
+      ],
+      [
+        1,
+        128,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        16,
+        16,
+        8
+      ],
+      [
+        1,
+        128,
+        3
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "geom_xyz",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          16,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "pos_memo",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelPoolingForward",
+    "source_dir": "kernels/voxel_pooling_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "74c67464f38458b2edac74e97301ba7b89642472e18e6b85bd4ff155537f328d"
+  }
+]

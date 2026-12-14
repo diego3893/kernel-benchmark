@@ -1,0 +1,121 @@
+device: CPU
+op_name: "adam_w"
+input {
+  id: "param"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "param_h"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_BFLOAT16
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "momentum"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "velocity"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "grad"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_BFLOAT16
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+output {
+  id: "param"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "param_h"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_BFLOAT16
+}
+output {
+  id: "momentum"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "velocity"
+  shape {
+    dims: 4096
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+test_param {
+  error_func: DIFF1
+  error_func: DIFF2
+  error_threshold: 0.003
+  error_threshold: 0.003
+  baseline_device: CPU
+}
+adamw_param {
+  lr: 0.01
+  beta1: 0.9
+  beta2: 0.999
+  bias1: 0.1
+  bias2: 0.001
+  epsilon: 1e-08
+  weight_decay: 0.01
+  scale: 1.0
+}

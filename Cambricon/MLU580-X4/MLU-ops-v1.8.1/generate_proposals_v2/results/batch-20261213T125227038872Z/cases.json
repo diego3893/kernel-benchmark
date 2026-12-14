@@ -1,0 +1,320 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "generate_proposals_v2",
+    "case_path": "generate_proposals_v2/test_case/case_0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        3,
+        2
+      ],
+      [
+        1,
+        5,
+        3,
+        8
+      ],
+      [
+        5,
+        3,
+        2,
+        4
+      ],
+      [
+        5,
+        3,
+        2,
+        4
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1000,
+        4
+      ],
+      [
+        1000,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          3,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          5,
+          3,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          5,
+          3,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input5",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1000,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1000,
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGenerateProposalsV2",
+    "source_dir": "kernels/generate_proposals_v2",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/generate_proposals_v2/test_case/case_0.prototxt",
+    "case_sha256": "51a26d4f4b13948347543c2fc9b2d43f6fe256509d5d4894dfc972fd3a7821d1"
+  },
+  {
+    "case_id": "case_1",
+    "operator": "generate_proposals_v2",
+    "case_path": "generate_proposals_v2/test_case/case_1.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        15,
+        13,
+        2
+      ],
+      [
+        1,
+        15,
+        13,
+        8
+      ],
+      [
+        15,
+        13,
+        2,
+        4
+      ],
+      [
+        15,
+        13,
+        2,
+        4
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        100,
+        4
+      ],
+      [
+        100,
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          15,
+          13,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          15,
+          13,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          15,
+          13,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          15,
+          13,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input5",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          100,
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGenerateProposalsV2",
+    "source_dir": "kernels/generate_proposals_v2",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/generate_proposals_v2/test_case/case_1.prototxt",
+    "case_sha256": "0ac203dfbe65ad642384cdbbf445e287f31b50241be30d0b2d1356f6289f73cb"
+  }
+]

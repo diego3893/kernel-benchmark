@@ -1,0 +1,950 @@
+[
+  {
+    "case_id": "prediction_roi_crop_backward_00_d28f3818",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_00_d28f3818.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        4
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d28f381825abae5e0c4b158303f7079fb7f076c088b8138920d0dc1468970f88",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_01_0b229c92",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_01_0b229c92.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        12
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        12
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          12
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          12
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "0b229c926cb20e0e24042ceb6972dc2d0dedf65c0fa104dfb1835af9c3c94e47",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_02_b3af0a7b",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_02_b3af0a7b.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        8
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "b3af0a7b6df999f0d34c4b256bec91f132b654185cdc19f18eaa8f5177fcea32",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_03_a13734c4",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_03_a13734c4.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        24
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        24
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          24
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          24
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a13734c4af901a3365a83d1c5eff49ed589c36f9cbf677334fc303a6e894c2bf",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_04_741787d2",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_04_741787d2.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        16
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "741787d26d9e9c8f4a443d36b4188144840a119a39da8680f5328c61922d6e6a",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_05_aff49559",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_05_aff49559.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        48
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        48
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          48
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          48
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "aff4955997c5cd0de0b1310868c4c998b39169e42420f3d06c74a81d382fd3d4",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_06_719bbcd1",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_06_719bbcd1.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        32
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "719bbcd1915ea3f691f502631c924742cbfbd1792453fa0d270f31fe2ca4be8f",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_07_3c98ec7f",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_07_3c98ec7f.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        96
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        96
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          96
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          96
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3c98ec7fbf398eea8ed7c3a2588e58de66240fbae239cc5d81fb8c407a3e5881",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_08_a0845189",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_08_a0845189.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        64
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a0845189de83bd09f41c129991f2f752d2d9205e2fdea771dc8a07b5ac465eff",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_09_a48e8f85",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_09_a48e8f85.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        192
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        192
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          192
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          192
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a48e8f85de8d39afeacf059b1e11ee8ec812e21a59a70ababa351753432945f0",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_10_c9db40c6",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_10_c9db40c6.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        128
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c9db40c66ef21c8851f3e0c8496d951c5c04d51d5f30960f44a6c5f24cf9337f",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_crop_backward_11_a2d0ccbf",
+    "operator": "roi_crop_backward",
+    "case_path": "roi_crop_backward/test_case/prediction_roi_crop_backward_11_a2d0ccbf.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        5,
+        5,
+        384
+      ],
+      [
+        1,
+        5,
+        5,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        32,
+        384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          5,
+          5,
+          384
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5,
+          5,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          32,
+          32,
+          384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiCropBackward",
+    "source_dir": "kernels/roi_crop",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a2d0ccbf6583eb4d36ca7922646dbd22bc453da5eec6f080410d09a808249757",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

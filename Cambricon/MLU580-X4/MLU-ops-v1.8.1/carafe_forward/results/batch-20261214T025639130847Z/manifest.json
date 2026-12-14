@@ -1,0 +1,1034 @@
+[
+  {
+    "case_id": "prediction_carafe_forward_00_65f2b523",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_00_65f2b523.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "65f2b523bbc0ef2a444a4d61c3476209d585d873608b0f357a7466380f502a18",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_01_af449401",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_01_af449401.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        12,
+        12,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        12,
+        12,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "af449401c4246d0c7df881c566864928cc65dcb2102f186b4a77778db52e1204",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 3
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_02_0f05afc8",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_02_0f05afc8.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        8
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "0f05afc85da051845ce70cd09d1bfe01edeebda5fc70380eda164e03f6d20127",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_03_c89c9dcd",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_03_c89c9dcd.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        8
+      ],
+      [
+        1,
+        12,
+        12,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        12,
+        12,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c89c9dcdca5623649063daeacee97523e4fba0aa510cee58f6552e9bdbc48b5a",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 3
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_04_82dfaa60",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_04_82dfaa60.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        16
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "82dfaa60f67e229666f912469a5772315046272af985dc4c1841c09d8c1ed01f",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_05_2357398d",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_05_2357398d.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        16
+      ],
+      [
+        1,
+        12,
+        12,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        12,
+        12,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2357398d9b3d301c14a63887e1f8ff3603abb20af7ea2eba9278140f1d45ebe9",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 3
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_06_97534f50",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_06_97534f50.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        32
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "97534f5056f20822834eba66d8eca7f0ccb6387db89ad0cc18215c9093b5bfe7",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_07_32083228",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_07_32083228.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        32
+      ],
+      [
+        1,
+        12,
+        12,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        12,
+        12,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3208322885ed3cc6722645bc98e56262fbb78be7493edb03417892408208e89a",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 3
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_08_3acf8a60",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_08_3acf8a60.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        64
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3acf8a60358d24db981d814e9704bf96f2472cb8c25cadf018fa39a3ccd92e9f",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_09_ab349feb",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_09_ab349feb.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        64
+      ],
+      [
+        1,
+        12,
+        12,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        12,
+        12,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ab349febd6b3850f78d6cad95f944c29c3bcc37afb7b51c8ece510a7cc90fb49",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 3
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_10_df2803fc",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_10_df2803fc.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        128
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "df2803fc012033c60e6294246dbd1ca5c08a8fcd359c8dc076fa14fe465d5cc0",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_carafe_forward_11_4e04d28c",
+    "operator": "carafe_forward",
+    "case_path": "carafe_forward/test_case/prediction_carafe_forward_11_4e04d28c.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        128
+      ],
+      [
+        1,
+        12,
+        12,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        12,
+        12,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          12,
+          12,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpCarafeForward",
+    "source_dir": "kernels/carafe",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4e04d28c32c83d995987e4f1c995be6c894d65a5f2d920b32b668e9898adc213",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "carafe_param": {
+        "dimnb": 4,
+        "kernel_size": 3,
+        "group_size": 1,
+        "scale_factor": 3
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

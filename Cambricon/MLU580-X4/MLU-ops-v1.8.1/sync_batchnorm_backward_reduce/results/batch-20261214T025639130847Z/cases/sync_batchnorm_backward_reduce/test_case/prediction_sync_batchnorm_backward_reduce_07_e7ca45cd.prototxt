@@ -1,0 +1,122 @@
+device: CPU
+op_name: "sync_batchnorm_backward_reduce"
+input {
+  id: "dz"
+  shape {
+    dims: 2
+    dims: 8
+    dims: 8
+    dims: 32
+  }
+  layout: LAYOUT_NHWC
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "x"
+  shape {
+    dims: 2
+    dims: 8
+    dims: 8
+    dims: 32
+  }
+  layout: LAYOUT_NHWC
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "mean"
+  shape {
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "invstd"
+  shape {
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+input {
+  id: "weight"
+  shape {
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+output {
+  id: "sum_dy"
+  shape {
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "sum_dy_xmu"
+  shape {
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "dweight"
+  shape {
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "dbias"
+  shape {
+    dims: 32
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+test_param {
+  error_func: DIFF1
+  error_func: DIFF2
+  error_threshold: 0.003
+  error_threshold: 0.003
+  baseline_device: CPU
+}
+sync_batchnorm_backward_reduce_param {
+  needs_input_grad0: true
+  needs_input_grad1: true
+  needs_input_grad2: true
+}

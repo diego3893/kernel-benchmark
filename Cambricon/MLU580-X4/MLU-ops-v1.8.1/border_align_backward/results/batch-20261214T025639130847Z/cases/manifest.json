@@ -1,0 +1,1190 @@
+[
+  {
+    "case_id": "prediction_border_align_backward_00_d49a71f7",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_00_d49a71f7.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        4
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d49a71f7b9964936b263fefd6bf650f6db1928281ebbbf96e744673fdc7b99e9",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 4
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_01_7f9fce70",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_01_7f9fce70.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        4
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7f9fce7079d49759b5f43ac366829ed04e5da025171de0e03f70e6b0884aa6fb",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_02_eee0a174",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_02_eee0a174.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        8
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "eee0a1741345547935bf39634b8a81cf1beb93119a57b21d3b3305692fa3497a",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 4
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_03_baac729d",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_03_baac729d.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        8
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "baac729d77596c1d05bb3a0d0fe94675ea70853dd6d3ba548ff6f3410c6190d7",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_04_521fabd3",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_04_521fabd3.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        16
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "521fabd3817f567b51061aca4819b5a3cedd615f14148c783b6c6f6c777b02a7",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 4
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_05_298edb19",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_05_298edb19.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        16
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "298edb195aea94678e5717cf4c10e771d0984d653816d330b15d792cbc2170d0",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_06_c00a48e8",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_06_c00a48e8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        32
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c00a48e8d6aa03d7b476c31c485502315805d533f3353b81fa4f926a38c867cc",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 4
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_07_189d5c47",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_07_189d5c47.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        32
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "189d5c47850bd46bf8fdbecefb14cfe042d6bce930de7b30a85f55210b427d39",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_08_f4a72c52",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_08_f4a72c52.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        64
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        256
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f4a72c52f5e401cc97e1ef2f22edc55537654fea1fc1be16620224e7638c3b9d",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 4
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_09_126f6167",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_09_126f6167.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        64
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        256
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "126f616715a68db1f3f73a61337450f3d20396379a8947826e712f0e811a5de3",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_10_19a981cb",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_10_19a981cb.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        128
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        512
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          512
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "19a981cb385d3e6c8816ea85603ef9347c8a7fe8502766b209f0609ec8e78f8a",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 4
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_border_align_backward_11_203ce405",
+    "operator": "border_align_backward",
+    "case_path": "border_align_backward/test_case/prediction_border_align_backward_11_203ce405.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        70,
+        4,
+        128
+      ],
+      [
+        1,
+        70,
+        4
+      ],
+      [
+        1,
+        70,
+        4,
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        7,
+        512
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          70,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_idx",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          70,
+          4,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          7,
+          512
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBorderAlignBackward",
+    "source_dir": "kernels/border_align/border_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "203ce40520d01b728a1b13d40bc9919dacce8155c90ac6323d74c45478c99702",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+    "parameters": {
+      "border_align_param": {
+        "pool_size": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

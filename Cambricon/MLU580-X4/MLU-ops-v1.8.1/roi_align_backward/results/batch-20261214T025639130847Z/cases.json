@@ -1,0 +1,974 @@
+[
+  {
+    "case_id": "prediction_roi_align_backward_00_4b3ccc7e",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_00_4b3ccc7e.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        4
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4b3ccc7e5ecd8bc363cf2df5b8aba8fad9d35926be0f45983d263af4b88ffc3b",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 0.5,
+        "sampling_ratio": 1,
+        "aligned": false
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_01_c138d95e",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_01_c138d95e.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        4
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c138d95e74025cd86f8cb5555bdf71e0cc6ee51dfc23a0da8d23383adb4a5bce",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 1.0,
+        "sampling_ratio": 2,
+        "aligned": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_02_f398370e",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_02_f398370e.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        8
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f398370e080a798c768fd4d39a8e909d21a99963ce04c3e9c94a33ce59ee1f9f",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 0.5,
+        "sampling_ratio": 1,
+        "aligned": false
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_03_4e4bbaaf",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_03_4e4bbaaf.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        8
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4e4bbaaf9f36131aa23f46a267857205343e2f3488d12c99cb80b19d6ce3c346",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 1.0,
+        "sampling_ratio": 2,
+        "aligned": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_04_8cd736f7",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_04_8cd736f7.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        16
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "8cd736f7e915e7fcf1a9fa496b5ae1208db750c96a76d2281b2cec44e79405e9",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 0.5,
+        "sampling_ratio": 1,
+        "aligned": false
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_05_7da2ca77",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_05_7da2ca77.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        16
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7da2ca77d290b1dc82e4b00e684b0f48712f43cdebdb6225bba128252afb4156",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 1.0,
+        "sampling_ratio": 2,
+        "aligned": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_06_7b7eaafc",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_06_7b7eaafc.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        32
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7b7eaafcd9f181111e3a7b3514d1b17a9a8a87f45c83d6b02f0e635541581314",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 0.5,
+        "sampling_ratio": 1,
+        "aligned": false
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_07_6d9980b4",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_07_6d9980b4.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        32
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "6d9980b401d04236e9ab29eda8db5a112948d920af8270e0e9904cb16ab8c9ae",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 1.0,
+        "sampling_ratio": 2,
+        "aligned": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_08_6f9bc7b1",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_08_6f9bc7b1.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        64
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "6f9bc7b1f3e41fc22644a48b149444274206aabecb45e29ba46dc24073ba6935",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 0.5,
+        "sampling_ratio": 1,
+        "aligned": false
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_09_46edaca2",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_09_46edaca2.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        64
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "46edaca270ac6344412b7bf15771b8032fb610856803f3cb2d276b4efbbff877",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 1.0,
+        "sampling_ratio": 2,
+        "aligned": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_10_36bde435",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_10_36bde435.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        128
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "36bde4350942a0b78c3a199cd3fea88eaeefa7fe8db745945deb5c6b22d83513",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 0.5,
+        "sampling_ratio": 1,
+        "aligned": false
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roi_align_backward_11_d1c20ed9",
+    "operator": "roi_align_backward",
+    "case_path": "roi_align_backward/test_case/prediction_roi_align_backward_11_d1c20ed9.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        6,
+        6,
+        128
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        10,
+        10,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          6,
+          6,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          10,
+          10,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignBackward_v2",
+    "source_dir": "kernels/roi_align/roi_align_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d1c20ed9e35f5115536c027b12972ab9a7138635a578de3debb856d92ea42df4",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "roi_align_backward_param": {
+        "spatial_scale": 1.0,
+        "sampling_ratio": 2,
+        "aligned": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

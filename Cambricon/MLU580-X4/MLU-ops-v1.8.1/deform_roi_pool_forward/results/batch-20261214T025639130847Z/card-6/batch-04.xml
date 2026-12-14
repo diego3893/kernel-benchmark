@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="0" disabled="0" errors="0" timestamp="2026-12-14T10:57:28" time="0.111" date="2026_12_14_10_57_28" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="commit c1be9400555e7b10d0bc0191768ab4667e655cac" mluop_branch="* main" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="100" name="AllTests">
+  <testsuite name="deform_roi_pool_forward/TestSuite" tests="12" failures="0" disabled="0" errors="0" time="0.086">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;deform_roi_pool_forward&quot;, 0)" status="run" time="0.011" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_09_ab852c76.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_09_ab852c76.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_09_ab852c76.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="15.03" />
+<property name="hardware_time_cv_mlu" value="0.02893255476" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.285" />
+<property name="io_efficiency_mlu" value="0.001466418125" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="29340" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;deform_roi_pool_forward&quot;, 1)" status="run" time="0.007" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_01_098353ee.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_01_098353ee.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_01_098353ee.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="12.14" />
+<property name="hardware_time_cv_mlu" value="0.0285821278" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.718" />
+<property name="io_efficiency_mlu" value="0.0001373697092" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="2220" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;deform_roi_pool_forward&quot;, 2)" status="run" time="0.007" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_03_ce16af42.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_03_ce16af42.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_03_ce16af42.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="13.41" />
+<property name="hardware_time_cv_mlu" value="0.03667660739" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.59125" />
+<property name="io_efficiency_mlu" value="0.0002256406671" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="4028" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;deform_roi_pool_forward&quot;, 3)" status="run" time="0.006" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_04_7d54f738.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_04_7d54f738.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_04_7d54f738.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="10.76" />
+<property name="hardware_time_cv_mlu" value="0.03969174071" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.57575" />
+<property name="io_efficiency_mlu" value="0.0005336605483" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="7644" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;deform_roi_pool_forward&quot;, 4)" status="run" time="0.008" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_11_0538aff5.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_11_0538aff5.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_11_0538aff5.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="14.89" />
+<property name="hardware_time_cv_mlu" value="0.03275687951" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.564" />
+<property name="io_efficiency_mlu" value="0.002939626169" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="58268" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;deform_roi_pool_forward&quot;, 5)" status="run" time="0.007" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_06_b4429fa5.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_06_b4429fa5.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_06_b4429fa5.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="10.03" />
+<property name="hardware_time_cv_mlu" value="0.01700769901" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.69225" />
+<property name="io_efficiency_mlu" value="0.001114145544" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="14876" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;deform_roi_pool_forward&quot;, 6)" status="run" time="0.007" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_05_bb4baf41.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_05_bb4baf41.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_05_bb4baf41.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="13.94" />
+<property name="hardware_time_cv_mlu" value="0.0170363588" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.89575" />
+<property name="io_efficiency_mlu" value="0.0004119216284" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="7644" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;deform_roi_pool_forward&quot;, 7)" status="run" time="0.006" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_00_72f4a4cb.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_00_72f4a4cb.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_00_72f4a4cb.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="10.06" />
+<property name="hardware_time_cv_mlu" value="0.02360704192" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.55725" />
+<property name="io_efficiency_mlu" value="0.0001657721938" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="2220" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;deform_roi_pool_forward&quot;, 8)" status="run" time="0.007" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_07_33f5f019.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_07_33f5f019.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_07_33f5f019.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="13.31" />
+<property name="hardware_time_cv_mlu" value="0.03474780189" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.53375" />
+<property name="io_efficiency_mlu" value="0.0008395852598" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="14876" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;deform_roi_pool_forward&quot;, 9)" status="run" time="0.006" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_02_4e000b0b.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_02_4e000b0b.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_02_4e000b0b.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="10.66" />
+<property name="hardware_time_cv_mlu" value="0.04443797104" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.56475" />
+<property name="io_efficiency_mlu" value="0.0002838500325" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="4028" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;deform_roi_pool_forward&quot;, 10)" status="run" time="0.007" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_08_669e804e.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_08_669e804e.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_08_669e804e.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="11.62" />
+<property name="hardware_time_cv_mlu" value="0.0417716389" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.60075" />
+<property name="io_efficiency_mlu" value="0.001896752532" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="29340" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;deform_roi_pool_forward&quot;, 11)" status="run" time="0.007" classname="deform_roi_pool_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_deform_roi_pool_forward_10_fc561702.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="deform_roi_pool_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/deform_roi_pool_forward/results/batch-20261214T025639130847Z/cases/deform_roi_pool_forward/test_case/prediction_deform_roi_pool_forward_10_fc561702.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_deform_roi_pool_forward_10_fc561702.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="11.07" />
+<property name="hardware_time_cv_mlu" value="0.02304851097" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.77475" />
+<property name="io_efficiency_mlu" value="0.003954022914" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="58268" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="0.000000e+00" />
+<property name="output1_error_diff2" value="0.000000e+00" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

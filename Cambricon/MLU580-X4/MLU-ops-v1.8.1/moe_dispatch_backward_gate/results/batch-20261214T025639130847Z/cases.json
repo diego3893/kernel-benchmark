@@ -1,0 +1,1154 @@
+[
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_00_0b2cca79",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_00_0b2cca79.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "0b2cca79e4714ed5c766e55c200589c313c6571017276ef2dbf9e5ef79ec15d8",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 8,
+        "capacity": 8,
+        "hidden": 16,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_01_c6e7fa01",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_01_c6e7fa01.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8,
+        32
+      ],
+      [
+        16,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c6e7fa016c914027dccf8f5f18bacccd4da900ce5c89364cb523a99af17cc8f8",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 8,
+        "capacity": 8,
+        "hidden": 32,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_02_239576f0",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_02_239576f0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        32,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "239576f0430975ebcd31205779b0bb9c6b5a5c8d4f8f1f260dea753b661ebdc0",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 16,
+        "capacity": 16,
+        "hidden": 16,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_03_eaf0f3b7",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_03_eaf0f3b7.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        32,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "eaf0f3b765d9e127f8ea64f2f31c29a4bdc6034156eb8a5ee6886c5f7a5fc378",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 16,
+        "capacity": 16,
+        "hidden": 32,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_04_81a643a2",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_04_81a643a2.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32,
+        16
+      ],
+      [
+        64,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "81a643a2cbcadfa67f08e5141518c5443b836596df61a1db09319bfe2798de12",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 32,
+        "capacity": 32,
+        "hidden": 16,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_05_fc3a23d2",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_05_fc3a23d2.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        64,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "fc3a23d25cc594c6cdacf296948bf1aa1e32499ec2fcb535241bcb923696acb7",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 32,
+        "capacity": 32,
+        "hidden": 32,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_06_15b1ad44",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_06_15b1ad44.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64,
+        16
+      ],
+      [
+        128,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "15b1ad443aaffe165a13713218ee481796374741e3cbbaa583b39a37c39fd219",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 64,
+        "capacity": 64,
+        "hidden": 16,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_07_01df64ed",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_07_01df64ed.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        128,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "01df64ed9c8d8190cf9284a1a7bc5574e6c678230d1fd30b498c6352fa7cd118",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 64,
+        "capacity": 64,
+        "hidden": 32,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_08_1757ed75",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_08_1757ed75.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128,
+        16
+      ],
+      [
+        256,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1757ed75ca31a1cb85580dbe104dff3f5532246dfe4a1cfe4e6fdc2ab2c80155",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 128,
+        "capacity": 128,
+        "hidden": 16,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_09_a4d5c89f",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_09_a4d5c89f.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128,
+        32
+      ],
+      [
+        256,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a4d5c89f48416165530352b71519e9ce7c77f47a70c2b66c69ba7624553060bd",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 128,
+        "capacity": 128,
+        "hidden": 32,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_10_8c1d0cb8",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_10_8c1d0cb8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        256
+      ],
+      [
+        256
+      ],
+      [
+        256,
+        16
+      ],
+      [
+        512,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        256
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "8c1d0cb80e9805fc1d349f1a7f7d5e87fd3f3cc09b11feab09b65c3463ea3f27",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 256,
+        "capacity": 256,
+        "hidden": 16,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_moe_dispatch_backward_gate_11_13ad6b59",
+    "operator": "moe_dispatch_backward_gate",
+    "case_path": "moe_dispatch_backward_gate/test_case/prediction_moe_dispatch_backward_gate_11_13ad6b59.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        256
+      ],
+      [
+        256
+      ],
+      [
+        256,
+        32
+      ],
+      [
+        512,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        256
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "indices",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "locations",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "dispatch",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_gates",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMoeDispatchBackwardGate",
+    "source_dir": "kernels/moe_dispatch/moe_dispatch_backward_gate",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "13ad6b591005e7061c07330ddb4e9d0d4558375268ad60baea2f410498e77f28",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+    "parameters": {
+      "moe_dispatch_backward_gate_param": {
+        "samples": 256,
+        "capacity": 256,
+        "hidden": 32,
+        "num_experts": 2
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

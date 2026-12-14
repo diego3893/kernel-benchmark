@@ -1,0 +1,73 @@
+[
+  {
+    "case_id": "case0",
+    "operator": "tin_shift_backward",
+    "case_path": "tin_shift_backward/test_case/case0.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        262144
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        262144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftBackward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_backward/test_case/case0.prototxt",
+    "case_sha256": "b1440b48a0f37cb69ac0f09aae6041732c2a824d046e621bcc9bcba21c3e8e95"
+  }
+]

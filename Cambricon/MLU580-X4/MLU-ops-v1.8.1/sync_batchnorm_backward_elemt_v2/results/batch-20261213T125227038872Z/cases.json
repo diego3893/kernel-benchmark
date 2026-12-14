@@ -1,0 +1,149 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "sync_batchnorm_backward_elemt_v2",
+    "case_path": "sync_batchnorm_backward_elemt_v2/test_case/case_0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        10,
+        128,
+        128
+      ],
+      [
+        1,
+        10,
+        128,
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        10,
+        128,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "diff_y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          128,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          128,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "sum_dy",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "sum_dy_xmu",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "count",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "diff_x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          128,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormBackwardElemtV2",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_backward_elemt_v2",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_backward_elemt_v2/test_case/case_0.prototxt",
+    "case_sha256": "1720376202e77bfc0391024a75209c1eaec8a75a4e3db711e74abbce1b456464"
+  }
+]

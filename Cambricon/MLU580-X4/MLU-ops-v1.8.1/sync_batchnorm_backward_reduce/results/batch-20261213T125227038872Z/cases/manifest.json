@@ -1,0 +1,143 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "sync_batchnorm_backward_reduce",
+    "case_path": "sync_batchnorm_backward_reduce/test_case/case_0.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        55,
+        14,
+        14,
+        2000
+      ],
+      [
+        55,
+        14,
+        14,
+        2000
+      ],
+      [
+        2000
+      ],
+      [
+        2000
+      ],
+      [
+        2000
+      ]
+    ],
+    "output_shapes": [
+      [
+        2000
+      ],
+      [
+        2000
+      ],
+      [
+        2000
+      ],
+      [
+        2000
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "dz",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          55,
+          14,
+          14,
+          2000
+        ],
+        "stride": []
+      },
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          55,
+          14,
+          14,
+          2000
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2000
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2000
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2000
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "sum_dy",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2000
+        ],
+        "stride": []
+      },
+      {
+        "id": "sum_dy_xmu",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2000
+        ],
+        "stride": []
+      },
+      {
+        "id": "dweight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2000
+        ],
+        "stride": []
+      },
+      {
+        "id": "dbias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2000
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormBackwardReduce_v2",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_backward_reduce",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_backward_reduce/test_case/case_0.prototxt",
+    "case_sha256": "e75536b104600d4c0a2ecccf61ce95af3c6a6a25003623a1faa83c361fa2a935"
+  }
+]

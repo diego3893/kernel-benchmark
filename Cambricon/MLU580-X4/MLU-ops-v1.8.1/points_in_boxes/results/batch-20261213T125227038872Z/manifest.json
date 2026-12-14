@@ -1,0 +1,136 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "points_in_boxes",
+    "case_path": "points_in_boxes/test_case/case_0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        100,
+        3
+      ],
+      [
+        1,
+        20,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        100
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          100,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          20,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          100
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPointsInBoxes",
+    "source_dir": "kernels/points_in_boxes",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/points_in_boxes/test_case/case_0.prototxt",
+    "case_sha256": "20f15b8fff4179700c99278072dbe1e05e3f72d9491b1508c9b3267f56b1f14c"
+  },
+  {
+    "case_id": "case_1_with_many_batch",
+    "operator": "points_in_boxes",
+    "case_path": "points_in_boxes/test_case/case_1_with_many_batch.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        7,
+        100,
+        3
+      ],
+      [
+        7,
+        20,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        7,
+        100
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          7,
+          100,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          7,
+          20,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          7,
+          100
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPointsInBoxes",
+    "source_dir": "kernels/points_in_boxes",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/points_in_boxes/test_case/case_1_with_many_batch.prototxt",
+    "case_sha256": "d1ac59b3710c9dff01052d3f828ae07a396e47a26c89ef4955be5d4a7508a441"
+  }
+]

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="0" disabled="0" errors="0" timestamp="2026-12-13T17:14:39" time="0.044" date="2026_12_13_17_14_39" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="commit 68c1321ac99eb26681746b7916fecf6c1d4ede20" mluop_branch="* main" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="100" name="AllTests">
+  <testsuite name="adam_w/TestSuite" tests="2" failures="0" disabled="0" errors="0" time="0.022">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;adam_w&quot;, 0)" status="run" time="0.014" classname="adam_w/TestSuite">
+<properties>
+<property name="caseId" value="adam_w_fp32_bf16_n512.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="adam_w" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/adam_w/results/batch-20261213T091100698311Z/cases/adam_w/test_case/adam_w_fp32_bf16_n512.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="adam_w_fp32_bf16_n512.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.07" />
+<property name="hardware_time_cv_mlu" value="0.1232594282" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="5.0825" />
+<property name="io_efficiency_mlu" value="0.005574136009" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="15360" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="param_error_diff1" value="2.417746e-08" />
+<property name="param_error_diff2" value="4.328880e-08" />
+<property name="param_h_error_diff1" value="0.000000e+00" />
+<property name="param_h_error_diff2" value="0.000000e+00" />
+<property name="momentum_error_diff1" value="1.824119e-08" />
+<property name="momentum_error_diff2" value="3.728328e-08" />
+<property name="velocity_error_diff1" value="2.193651e-08" />
+<property name="velocity_error_diff2" value="4.133280e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;adam_w&quot;, 1)" status="run" time="0.008" classname="adam_w/TestSuite">
+<properties>
+<property name="caseId" value="adam_w_fp32_bf16_n2048.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="adam_w" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/adam_w/results/batch-20261213T091100698311Z/cases/adam_w/test_case/adam_w_fp32_bf16_n2048.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="adam_w_fp32_bf16_n2048.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="2.37" />
+<property name="hardware_time_cv_mlu" value="0.203714898" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.7545" />
+<property name="io_efficiency_mlu" value="0.01947419669" />
+<property name="compute_efficiency_mlu" value="-1" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="-1" />
+<property name="theory_ios" value="61440" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="param_error_diff1" value="2.352342e-08" />
+<property name="param_error_diff2" value="4.266209e-08" />
+<property name="param_h_error_diff1" value="0.000000e+00" />
+<property name="param_h_error_diff2" value="0.000000e+00" />
+<property name="momentum_error_diff1" value="1.959423e-08" />
+<property name="momentum_error_diff2" value="3.863505e-08" />
+<property name="velocity_error_diff1" value="2.029963e-08" />
+<property name="velocity_error_diff2" value="3.963626e-08" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

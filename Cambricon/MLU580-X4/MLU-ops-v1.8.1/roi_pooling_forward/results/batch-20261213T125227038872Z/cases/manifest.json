@@ -1,0 +1,91 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "roi_pooling_forward",
+    "case_path": "roi_pooling_forward/test_case/case_0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        64,
+        64,
+        68
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        1,
+        1,
+        68
+      ],
+      [
+        10,
+        1,
+        1,
+        68
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          64,
+          64,
+          68
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          1,
+          1,
+          68
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          1,
+          1,
+          68
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPoolingForward",
+    "source_dir": "kernels/roi_pooling/roi_pooling_forward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_pooling_forward/test_case/case_0.prototxt",
+    "case_sha256": "0ce99a708e4d2c80a84c8c3b6f9634c9c36bd01bff2e1240dbfcebafa5f06efc"
+  }
+]

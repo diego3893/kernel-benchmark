@@ -1,0 +1,590 @@
+[
+  {
+    "case_id": "prediction_lgamma_00_37d7724c",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_00_37d7724c.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        257
+      ]
+    ],
+    "output_shapes": [
+      [
+        257
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "37d7724c1f94e6d9d23596837f4f5f6a52bfbd488286610e9752649bb6eeb7af",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_01_126d341b",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_01_126d341b.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        257
+      ]
+    ],
+    "output_shapes": [
+      [
+        257
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "126d341b1b73d49ff8568a8ac5ad6ce0b54b07f29d0fd48fbf4940c2e88eeb4d",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_02_06a9e61c",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_02_06a9e61c.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        4096
+      ]
+    ],
+    "output_shapes": [
+      [
+        4096
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "06a9e61c7733412ab460aebe775c4666e0b5fe04640b04e7ca98fc72647c4ef2",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_03_c3ebf2aa",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_03_c3ebf2aa.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        4096
+      ]
+    ],
+    "output_shapes": [
+      [
+        4096
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c3ebf2aaa70aa526cf2e982aedf92649bcade9333def95a330b1dd453d7fe41f",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_04_9fcddb3c",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_04_9fcddb3c.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16384
+      ]
+    ],
+    "output_shapes": [
+      [
+        16384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "9fcddb3cb645a15072b727901f6101dc5c18085a9ca21f60252af28790d2c5ec",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_05_2c107c87",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_05_2c107c87.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16384
+      ]
+    ],
+    "output_shapes": [
+      [
+        16384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2c107c876e0183e2d38f71970d29aae6bbda5f5d1213e244555258a8ebaf99ef",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_06_d354a746",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_06_d354a746.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        65536
+      ]
+    ],
+    "output_shapes": [
+      [
+        65536
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d354a74677d897ddea13a51288a1a8a5177aceaee6b5c77fe970b755cebb7e75",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_07_a3e02579",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_07_a3e02579.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        65536
+      ]
+    ],
+    "output_shapes": [
+      [
+        65536
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a3e02579629e0518685d2c813a2ff27ccd4fbdac3df6aee597be6078c44ddd9e",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_08_76548f91",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_08_76548f91.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        262144
+      ]
+    ],
+    "output_shapes": [
+      [
+        262144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "76548f91da23cb92d73c299f1a2ad44862622bad52eba9e086086cffc94f19f0",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_09_1f16d634",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_09_1f16d634.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        262144
+      ]
+    ],
+    "output_shapes": [
+      [
+        262144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1f16d63461172d6515651cb793261acce637d47555a49e0335546d9703525295",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_10_552d00b5",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_10_552d00b5.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1048576
+      ]
+    ],
+    "output_shapes": [
+      [
+        1048576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "552d00b54ecf1db4688a8e20ae852790e7a597802f46568a0720e6f7b960b4ce",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_lgamma_11_898354fc",
+    "operator": "lgamma",
+    "case_path": "lgamma/test_case/prediction_lgamma_11_898354fc.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1048576
+      ]
+    ],
+    "output_shapes": [
+      [
+        1048576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpLgamma",
+    "source_dir": "kernels/lgamma",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "898354fc809c86869ba260c8c5bea12c60870c8e13a8f52c5da643662118c8c8",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

@@ -1,0 +1,1646 @@
+[
+  {
+    "case_id": "prediction_deform_roi_pool_backward_00_90f3eade",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_00_90f3eade.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        4
+      ],
+      [
+        1,
+        8,
+        8,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        4
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "90f3eade3244c3751cfe6dc6d36501d6213424522e1b9525d01a0b0fc211c10b",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 1,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_01_dfb481d3",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_01_dfb481d3.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        4
+      ],
+      [
+        1,
+        8,
+        8,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        4
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "dfb481d3f44c8f9492c4ed33a79bbab6dc940e45d4d72cfb59981a76d46e99f8",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 2,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_02_910c5b15",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_02_910c5b15.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        8
+      ],
+      [
+        1,
+        8,
+        8,
+        8
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        8
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "910c5b15e9f2227e159f9ac25ee9092cfcbd4e3667d44d157fa95890c79600cf",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 1,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_03_e47478c5",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_03_e47478c5.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        8
+      ],
+      [
+        1,
+        8,
+        8,
+        8
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        8
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "e47478c51094a4639bb44acb655a2fb90736b60892c96beed63d7a7db3dea2ac",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 2,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_04_f24ef2f3",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_04_f24ef2f3.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        16
+      ],
+      [
+        1,
+        8,
+        8,
+        16
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        16
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f24ef2f3d485b852be18421ece5b61bea31a77b001c514ff19d4b50fb7e192a0",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 1,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_05_4ba3f506",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_05_4ba3f506.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        16
+      ],
+      [
+        1,
+        8,
+        8,
+        16
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        16
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4ba3f506de8f36795c7d5ef839ee4b660c6e6766675f40fdaf8da5a7efc9092c",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 2,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_06_19665860",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_06_19665860.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        32
+      ],
+      [
+        1,
+        8,
+        8,
+        32
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        32
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1966586029575498ff89db94d79bd2a37bc9a5ee0061568ce3b5d79619cd7385",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 1,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_07_229367e6",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_07_229367e6.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        32
+      ],
+      [
+        1,
+        8,
+        8,
+        32
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        32
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "229367e6660d54d3c28fac17eeea26ae630ac825f0a47a7cac5f492377ef6a9b",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 2,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_08_f136e89b",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_08_f136e89b.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        64
+      ],
+      [
+        1,
+        8,
+        8,
+        64
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        64
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f136e89b396d54fba009a613a4adc41d17d6eab61ddedc456c746a7d897ce3a2",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 1,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_09_bc88ee52",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_09_bc88ee52.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        64
+      ],
+      [
+        1,
+        8,
+        8,
+        64
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        64
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "bc88ee520f7c3cc1d73ea6e5b360731aa097d4569455cf7a8aa20580b876d374",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 2,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_10_7290a62b",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_10_7290a62b.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        128
+      ],
+      [
+        1,
+        8,
+        8,
+        128
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        128
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7290a62bd773f06d06a4443e79249f7cc83800d55f89832f6d5765275648b775",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 1,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_deform_roi_pool_backward_11_4239d18c",
+    "operator": "deform_roi_pool_backward",
+    "case_path": "deform_roi_pool_backward/test_case/prediction_deform_roi_pool_backward_11_4239d18c.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        1,
+        128
+      ],
+      [
+        1,
+        8,
+        8,
+        128
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8,
+        128
+      ],
+      [
+        1,
+        2,
+        4,
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          1,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          2,
+          4,
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDeformRoiPoolBackward",
+    "source_dir": "kernels/deform_roi_pool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4239d18c022afb454f4379b8a3660741aac610fc3e713a0c05d4637ef05d457b",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+    "parameters": {
+      "deform_roi_pool_backward_param": {
+        "sampling_ratio": 2,
+        "spatial_scale": 1.0,
+        "gamma": 0.635011,
+        "pooled_height": 4,
+        "pooled_width": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

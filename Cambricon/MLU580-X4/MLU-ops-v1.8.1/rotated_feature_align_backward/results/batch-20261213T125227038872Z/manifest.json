@@ -1,0 +1,77 @@
+[
+  {
+    "case_id": "case0",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/case0.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        1000
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        1000
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          1000
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          1000
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "case_sha256": "6af6ad2de760037c69e870e261d0c0ef334bedc50137493856799efbde189388"
+  }
+]

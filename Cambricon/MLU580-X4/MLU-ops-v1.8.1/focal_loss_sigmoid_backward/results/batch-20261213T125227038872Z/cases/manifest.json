@@ -1,0 +1,75 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "focal_loss_sigmoid_backward",
+    "case_path": "focal_loss_sigmoid_backward/test_case/case_0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1280,
+        330
+      ],
+      [
+        1280
+      ],
+      [
+        330
+      ]
+    ],
+    "output_shapes": [
+      [
+        1280,
+        330
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1280,
+          330
+        ],
+        "stride": []
+      },
+      {
+        "id": "target",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1280
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          330
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1280,
+          330
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpFocalLossSigmoidBackward",
+    "source_dir": "kernels/focal_loss_sigmoid",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/focal_loss_sigmoid_backward/test_case/case_0.prototxt",
+    "case_sha256": "be64415f89711ebe7850347cd1ae4aad2700ce19748b47d5ea7c00b96b965f42"
+  }
+]

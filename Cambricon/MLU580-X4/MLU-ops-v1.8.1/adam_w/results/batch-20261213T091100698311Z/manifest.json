@@ -1,0 +1,260 @@
+[
+  {
+    "case_id": "adam_w_fp32_bf16_n512",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/adam_w_fp32_bf16_n512.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        512
+      ],
+      [
+        512
+      ],
+      [
+        512
+      ],
+      [
+        512
+      ],
+      [
+        512
+      ]
+    ],
+    "output_shapes": [
+      [
+        512
+      ],
+      [
+        512
+      ],
+      [
+        512
+      ],
+      [
+        512
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          512
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "aca0922f4bb6c56ce82d58d72c2776dbcaf24722c96d5d12da0b4d12595aefd6"
+  },
+  {
+    "case_id": "adam_w_fp32_bf16_n2048",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/adam_w_fp32_bf16_n2048.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ]
+    ],
+    "output_shapes": [
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4f2590d40607ff43e32ebc9c492d675e7fab8eb9e6a36b0896a6987e990b4a38"
+  }
+]

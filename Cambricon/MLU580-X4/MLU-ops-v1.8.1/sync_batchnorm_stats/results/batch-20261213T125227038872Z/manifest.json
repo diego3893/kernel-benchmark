@@ -1,0 +1,65 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "sync_batchnorm_stats",
+    "case_path": "sync_batchnorm_stats/test_case/case_0.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        4,
+        35,
+        35,
+        960
+      ]
+    ],
+    "output_shapes": [
+      [
+        960
+      ],
+      [
+        960
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          4,
+          35,
+          35,
+          960
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          960
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          960
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormStats_v2",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_stats",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_stats/test_case/case_0.prototxt",
+    "case_sha256": "d8ca1d26f83c9bfaf1b68ed93dd0d4b9ae404b7e1c1bf8d99551a0e3873d0e00"
+  }
+]

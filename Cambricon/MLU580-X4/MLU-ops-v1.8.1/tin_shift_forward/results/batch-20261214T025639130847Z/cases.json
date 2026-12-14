@@ -1,0 +1,902 @@
+[
+  {
+    "case_id": "prediction_tin_shift_forward_00_c8332c64",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_00_c8332c64.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        8
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c8332c64b13f3055f0b680aadbd79c6582f315c4ec9308039a2722507921cf88",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_01_c14d37a6",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_01_c14d37a6.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        12
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        12
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          12
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          12
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c14d37a6eedd59e0252c444021b56613c6bd20215adfec8573fce3100e72c8d3",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_02_208a3d4f",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_02_208a3d4f.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        16
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "208a3d4f359db24ca22ff3f4b955ce5a6574db94a082ec72fddd5c3578b1d110",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_03_133a34fa",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_03_133a34fa.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        20
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        20
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          20
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          20
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "133a34fafa079c3c26fa8d3dbca7743bfaae50c91cad2ac594746acd167e4b20",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_04_25b0415e",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_04_25b0415e.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        32
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "25b0415e5f3229a5adbd4839ca4fc4d3dbe5ee390cbfa530badcb750c8bf16d1",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_05_5391ef12",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_05_5391ef12.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        36
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        36
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          36
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          36
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "5391ef1230f4181fa2a92da0509ff6d3d11600f98a31e32c9f9190260a218ef7",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_06_25066fbd",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_06_25066fbd.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        64
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "25066fbde0f4b990a35c0f39209be510e8ae3270cdd51f81e2dce5d421e06e35",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_07_3df00012",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_07_3df00012.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        68
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        68
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          68
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          68
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3df0001278328edec8cd939c7980ff9673876518b118a3d2108327af8ab6e1f9",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_08_3b015ed3",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_08_3b015ed3.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        128
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3b015ed3e29a7146cd0ff2fa64c1bf063fc2ef048b4c284a4ac2c90ba2da6fab",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_09_451fa9b9",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_09_451fa9b9.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        132
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        132
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          132
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          132
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "451fa9b99aa27e27c4062b7adceddd444c4a6ae17b8011d4f75cd37bed9a7769",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_10_30baf3d3",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_10_30baf3d3.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        256
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        256
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "30baf3d36f03294ad59b637eba5eeffb349c06def849e26ec2a2fe86977763c0",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_tin_shift_forward_11_f3bc856d",
+    "operator": "tin_shift_forward",
+    "case_path": "tin_shift_forward/test_case/prediction_tin_shift_forward_11_f3bc856d.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        15,
+        16,
+        260
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        15,
+        16,
+        260
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          260
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          15,
+          16,
+          260
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpTinShiftForward",
+    "source_dir": "kernels/tin_shift",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f3bc856d1f949eb6955b51543b9e161dbaaeba4924e3d00e0969c40075529c3c",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

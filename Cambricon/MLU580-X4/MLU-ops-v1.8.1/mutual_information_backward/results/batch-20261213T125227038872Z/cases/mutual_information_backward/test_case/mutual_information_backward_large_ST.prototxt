@@ -1,0 +1,117 @@
+device: CPU
+op_name: "mutual_information_backward"
+input {
+  id: "px"
+  shape {
+    dims: 2
+    dims: 380
+    dims: 381
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    distribution: UNIFORM
+    lower_bound_double: -1.5
+    upper_bound_double: 1.5
+  }
+}
+input {
+  id: "py"
+  shape {
+    dims: 2
+    dims: 381
+    dims: 380
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    distribution: UNIFORM
+    lower_bound_double: -1.5
+    upper_bound_double: 1.5
+  }
+}
+input {
+  id: "opt_boundary"
+  shape {
+    dims: 2
+    dims: 4
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_INT64
+  value_l: 5
+  value_l: 2
+  value_l: 380
+  value_l: 380
+  value_l: 5
+  value_l: 2
+  value_l: 3
+  value_l: 1
+}
+input {
+  id: "p"
+  shape {
+    dims: 2
+    dims: 381
+    dims: 381
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    distribution: UNIFORM
+    lower_bound_double: -1.5
+    upper_bound_double: 1.5
+  }
+}
+input {
+  id: "ans_grad"
+  shape {
+    dims: 2
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  random_data {
+    distribution: UNIFORM
+    lower_bound_double: -2.5
+    upper_bound_double: 2.5
+  }
+}
+output {
+  id: "ans_grad"
+  shape {
+    dims: 2
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "px_grad"
+  shape {
+    dims: 2
+    dims: 380
+    dims: 381
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "py_grad"
+  shape {
+    dims: 2
+    dims: 381
+    dims: 380
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+evaluation_criterion: DIFF1
+evaluation_criterion: DIFF2
+evaluation_threshold: 0.003
+evaluation_threshold: 0.003
+supported_mlu_platform: MLU370
+supported_mlu_platform: MLU590
+handle_param {
+  round_mode: ROUND_OFF_ZERO
+}
+mutual_information_backward_param {
+  overwrite_ans_grad: true
+}

@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="0" disabled="0" errors="0" timestamp="2026-12-14T10:57:38" time="0.09" date="2026_12_14_10_57_38" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="commit c1be9400555e7b10d0bc0191768ab4667e655cac" mluop_branch="* main" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="100" name="AllTests">
+  <testsuite name="focal_loss_sigmoid_forward/TestSuite" tests="12" failures="0" disabled="0" errors="0" time="0.067">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 0)" status="run" time="0.01" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_07_b21a5980.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_07_b21a5980.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_07_b21a5980.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.88" />
+<property name="hardware_time_cv_mlu" value="0.08375297324" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="4.51525" />
+<property name="io_efficiency_mlu" value="0.001635606661" />
+<property name="compute_efficiency_mlu" value="0.00418814433" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="10816" />
+<property name="theory_ios" value="8448" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="6.596012e-08" />
+<property name="output_error_diff2" value="8.541346e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 1)" status="run" time="0.005" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_06_40d0f3f8.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_06_40d0f3f8.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_06_40d0f3f8.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.64" />
+<property name="hardware_time_cv_mlu" value="0.1318681319" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.6615" />
+<property name="io_efficiency_mlu" value="0.0008981403212" />
+<property name="compute_efficiency_mlu" value="0.00235101437" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="5696" />
+<property name="theory_ios" value="4352" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="6.783518e-08" />
+<property name="output_error_diff2" value="8.633799e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 2)" status="run" time="0.006" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_10_ad9d1f8b.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_10_ad9d1f8b.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_10_ad9d1f8b.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="5.38" />
+<property name="hardware_time_cv_mlu" value="0.09022052862" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.515" />
+<property name="io_efficiency_mlu" value="0.002430654847" />
+<property name="compute_efficiency_mlu" value="0.006362596511" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="22784" />
+<property name="theory_ios" value="17408" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="6.441660e-08" />
+<property name="output_error_diff2" value="8.486119e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 3)" status="run" time="0.005" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_02_dcf9525c.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_02_dcf9525c.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_02_dcf9525c.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.35" />
+<property name="hardware_time_cv_mlu" value="0.1423789853" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.9755" />
+<property name="io_efficiency_mlu" value="0.0002439724455" />
+<property name="compute_efficiency_mlu" value="0.0006386337543" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1424" />
+<property name="theory_ios" value="1088" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="7.366814e-08" />
+<property name="output_error_diff2" value="9.352390e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 4)" status="run" time="0.006" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_11_89d73e11.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_11_89d73e11.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_11_89d73e11.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="5.63" />
+<property name="hardware_time_cv_mlu" value="0.08575564977" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="2.55425" />
+<property name="io_efficiency_mlu" value="0.004508812679" />
+<property name="compute_efficiency_mlu" value="0.01154529307" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="43264" />
+<property name="theory_ios" value="33792" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="6.539646e-08" />
+<property name="output_error_diff2" value="8.592620e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 5)" status="run" time="0.005" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_03_df640c26.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_03_df640c26.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_03_df640c26.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.29" />
+<property name="hardware_time_cv_mlu" value="0.1379215964" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.29925" />
+<property name="io_efficiency_mlu" value="0.0004822305354" />
+<property name="compute_efficiency_mlu" value="0.001234802432" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="2704" />
+<property name="theory_ios" value="2112" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="7.354178e-08" />
+<property name="output_error_diff2" value="9.375532e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 6)" status="run" time="0.005" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_04_99fa3b5f.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_04_99fa3b5f.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_04_99fa3b5f.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.55" />
+<property name="hardware_time_cv_mlu" value="0.1401390756" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.21225" />
+<property name="io_efficiency_mlu" value="0.0004604550379" />
+<property name="compute_efficiency_mlu" value="0.001205308776" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="2848" />
+<property name="theory_ios" value="2176" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="7.251329e-08" />
+<property name="output_error_diff2" value="9.090965e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 7)" status="run" time="0.005" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_08_077e6280.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_08_077e6280.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_08_077e6280.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="4.35" />
+<property name="hardware_time_cv_mlu" value="0.1096481841" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.21775" />
+<property name="io_efficiency_mlu" value="0.001503094607" />
+<property name="compute_efficiency_mlu" value="0.003934571176" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="11392" />
+<property name="theory_ios" value="8704" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="6.690485e-08" />
+<property name="output_error_diff2" value="8.554859e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 8)" status="run" time="0.006" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_09_6ecefcc9.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_09_6ecefcc9.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_09_6ecefcc9.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="4.41" />
+<property name="hardware_time_cv_mlu" value="0.1115268266" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.204" />
+<property name="io_efficiency_mlu" value="0.002878074307" />
+<property name="compute_efficiency_mlu" value="0.007369614512" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="21632" />
+<property name="theory_ios" value="16896" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="6.437731e-08" />
+<property name="output_error_diff2" value="8.530443e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 9)" status="run" time="0.004" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_00_15c80331.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_00_15c80331.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_00_15c80331.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.2" />
+<property name="hardware_time_cv_mlu" value="0.125" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.11775" />
+<property name="io_efficiency_mlu" value="0.0001277043269" />
+<property name="compute_efficiency_mlu" value="0.0003342848558" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="712" />
+<property name="theory_ios" value="544" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="7.166984e-08" />
+<property name="output_error_diff2" value="9.048580e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 10)" status="run" time="0.005" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_01_4df2e72b.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_01_4df2e72b.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_01_4df2e72b.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.27" />
+<property name="hardware_time_cv_mlu" value="0.1357674182" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.3175" />
+<property name="io_efficiency_mlu" value="0.0002425899788" />
+<property name="compute_efficiency_mlu" value="0.00062117737" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1352" />
+<property name="theory_ios" value="1056" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="7.338900e-08" />
+<property name="output_error_diff2" value="9.460993e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;focal_loss_sigmoid_forward&quot;, 11)" status="run" time="0.005" classname="focal_loss_sigmoid_forward/TestSuite">
+<properties>
+<property name="caseId" value="prediction_focal_loss_sigmoid_forward_05_9a6e50b6.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="focal_loss_sigmoid_forward" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/cases/focal_loss_sigmoid_forward/test_case/prediction_focal_loss_sigmoid_forward_05_9a6e50b6.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_focal_loss_sigmoid_forward_05_9a6e50b6.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="3.48" />
+<property name="hardware_time_cv_mlu" value="0.1435631724" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="3.261" />
+<property name="io_efficiency_mlu" value="0.0009118037135" />
+<property name="compute_efficiency_mlu" value="0.002334770115" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="5408" />
+<property name="theory_ios" value="4224" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="6.705288e-08" />
+<property name="output_error_diff2" value="8.673003e-08" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

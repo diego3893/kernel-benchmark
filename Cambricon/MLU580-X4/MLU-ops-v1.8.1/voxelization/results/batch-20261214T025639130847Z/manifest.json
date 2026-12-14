@@ -1,0 +1,1490 @@
+[
+  {
+    "case_id": "prediction_voxelization_00_93bb3094",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_00_93bb3094.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        8,
+        2,
+        4
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "93bb309490589b4cdbbcd4dccd21ddda8e5bd60c0d6e6232b63f35861d1a0162",
+    "prediction_variant": 0,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 2,
+        "max_voxels": 8,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_01_7778de08",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_01_7778de08.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        8,
+        4,
+        4
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7778de0802143c764e647ec20da920afa588d0e1e44a163c41724e01b35132d4",
+    "prediction_variant": 1,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 4,
+        "max_voxels": 8,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_02_6c9473dd",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_02_6c9473dd.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        2,
+        4
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "6c9473dd5f785ee20e21f74d6017ef862e051ef0de1d759f4875b8b0e8c217cb",
+    "prediction_variant": 2,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 2,
+        "max_voxels": 16,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_03_3c807820",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_03_3c807820.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        4,
+        4
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3c807820126d447ffb8508e03ed0b9419de8958619f148306b086cb1394e0ceb",
+    "prediction_variant": 3,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 4,
+        "max_voxels": 16,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_04_2bab1b5b",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_04_2bab1b5b.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        32,
+        2,
+        4
+      ],
+      [
+        32,
+        3
+      ],
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2bab1b5b1571f40e8425d4683c36dd57983754007388b3ab5d7266a858305e25",
+    "prediction_variant": 4,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 2,
+        "max_voxels": 32,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_05_8e3d90d0",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_05_8e3d90d0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        32,
+        4,
+        4
+      ],
+      [
+        32,
+        3
+      ],
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "8e3d90d0c1d1bff33eff9cc8029b1c4177962435b42026ba7331b3ff89b74352",
+    "prediction_variant": 5,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 4,
+        "max_voxels": 32,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_06_625baaba",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_06_625baaba.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        64,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        2,
+        4
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "625baabac9df9f96ef7c63caa758ad57a0a2e6b926e7f5a847f47f4b51e838f0",
+    "prediction_variant": 6,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 2,
+        "max_voxels": 64,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_07_c29cce5d",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_07_c29cce5d.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        64,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        4,
+        4
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c29cce5d0d1e58173708cd62a3aa4c2a1a34ac8ef15e16ae57e71731e041425f",
+    "prediction_variant": 7,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 4,
+        "max_voxels": 64,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_08_e80a0b53",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_08_e80a0b53.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        2,
+        4
+      ],
+      [
+        128,
+        3
+      ],
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "e80a0b539128f038d5ec1b7f4b8c9ffcbb063aaebff082d66940432541b3061b",
+    "prediction_variant": 8,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 2,
+        "max_voxels": 128,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_09_4650fb96",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_09_4650fb96.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        4,
+        4
+      ],
+      [
+        128,
+        3
+      ],
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4650fb96f68860f297c163123a82e0b6c87165f1a4735b886b29942e4483c9b9",
+    "prediction_variant": 9,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 4,
+        "max_voxels": 128,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_10_3cd7f80d",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_10_3cd7f80d.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        256,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        256,
+        2,
+        4
+      ],
+      [
+        256,
+        3
+      ],
+      [
+        256
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          2,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3cd7f80df1d7e63cbfb61f22d6acb69872a0a4dc888a2486f8c0d18877360b41",
+    "prediction_variant": 10,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 2,
+        "max_voxels": 256,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_voxelization_11_a489c012",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/prediction_voxelization_11_a489c012.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        256,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        256,
+        4,
+        4
+      ],
+      [
+        256,
+        3
+      ],
+      [
+        256
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a489c012a29e35c5bbb273b5bcc627d1b65707aca749c8010e1237604d401c32",
+    "prediction_variant": 11,
+    "template_upstream_case": null,
+    "parameters": {
+      "voxelization_param": {
+        "max_points": 4,
+        "max_voxels": 256,
+        "ndim": 3,
+        "deterministic": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

@@ -1,0 +1,57 @@
+device: GPU
+op_name: "fft"
+input {
+  id: "input1"
+  shape {
+    dims: 1
+    dims: 8
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  value_f: 0.42486525
+  value_f: 0.44860578
+  value_f: 0.39243335
+  value_f: -0.4164493
+  value_f: 0.092027225
+  value_f: -0.076252595
+  value_f: 0.03008801
+  value_f: -0.36969706
+  onchip_dtype: DTYPE_FLOAT
+}
+output {
+  id: "output1"
+  shape {
+    dims: 1
+    dims: 5
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_COMPLEX_FLOAT
+  value_f: 0.52562064
+  value_f: 0.0
+  value_f: 0.73702776
+  value_f: -0.7004174
+  value_f: 0.09437112
+  value_f: -1.1584996
+  value_f: -0.07135172
+  value_f: 0.024273252
+  value_f: 1.353207
+  value_f: 0.0
+  thresholds {
+    evaluation_threshold: 1e-05
+    evaluation_threshold: 1e-05
+    evaluation_threshold_imag: 1e-05
+    evaluation_threshold_imag: 1e-05
+  }
+}
+evaluation_criterion: DIFF1
+evaluation_criterion: DIFF2
+supported_mlu_platform: MLU370
+handle_param {
+  round_mode: ROUND_OFF_ZERO
+}
+fft_param {
+  rank: 1
+  n: 8
+  direction: 0
+  scale_factor: 1.0
+}

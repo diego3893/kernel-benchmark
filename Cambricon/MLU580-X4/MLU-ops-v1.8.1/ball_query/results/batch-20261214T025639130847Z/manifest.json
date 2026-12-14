@@ -1,0 +1,950 @@
+[
+  {
+    "case_id": "prediction_ball_query_00_3b455392",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_00_3b455392.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        3
+      ],
+      [
+        1,
+        16,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          8,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          8,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3b45539289914705c1d58b0dc5ef9126c16d43b8712539eb61f08c252e9d7d6c",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_01_9028a9b0",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_01_9028a9b0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8,
+        3
+      ],
+      [
+        2,
+        16,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        8,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          8,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          16,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          8,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "9028a9b08820e259eb54b97207b25ad64443ffaf0de8ccf8c8bfd2f406400043",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 8
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_02_c3a1fbf3",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_02_c3a1fbf3.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        16,
+        3
+      ],
+      [
+        1,
+        32,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c3a1fbf3454c85b7dc039442e7cb388167c78e303a88bd83a35a6306f445a102",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_03_f7a6e806",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_03_f7a6e806.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        16,
+        3
+      ],
+      [
+        2,
+        32,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        16,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          16,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          32,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f7a6e806b0aeccc6feab9dc0fc217b567cac6a7cc11ab0350ea5463a11d00d87",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_04_2ee742b1",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_04_2ee742b1.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        32,
+        3
+      ],
+      [
+        1,
+        64,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2ee742b1c412c6aba5b7f90f75437704aedd03c72968eb47fe0c6d5ae74d1d8d",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_05_a0c87dab",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_05_a0c87dab.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        32,
+        3
+      ],
+      [
+        2,
+        64,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        32,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          64,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          32,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a0c87dab9a0850d7e45d1407a8b75f3f15b55620022808e7fd278a9097bdcc18",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_06_3762def4",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_06_3762def4.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        64,
+        3
+      ],
+      [
+        1,
+        128,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        64,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3762def4962a457ef85c058424158cd66bec92fb0669ec48bdb2d4e15d77cc19",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_07_1915f43d",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_07_1915f43d.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        64,
+        3
+      ],
+      [
+        2,
+        128,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        64,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          128,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          64,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1915f43d9e2de19abd15e029ec1a1f35aa462ecf62c03fcf29607e794180fa19",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_08_07b599d9",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_08_07b599d9.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        128,
+        3
+      ],
+      [
+        1,
+        256,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        128,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "07b599d983158f7b28486b16fc71e87b63cab98be96f93c14278f4b70d7166e8",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_09_39fe06d3",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_09_39fe06d3.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        128,
+        3
+      ],
+      [
+        2,
+        256,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        128,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          256,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          128,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "39fe06d3329e2a1e4db14adf8258698a5733110baef23890083dc904a2f45033",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_10_290e631c",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_10_290e631c.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        256,
+        3
+      ],
+      [
+        1,
+        512,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        256,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          512,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "290e631ca82eacc5fa7807e6e3a638b776b552afe297c28c350b28c75580912d",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_ball_query_11_1e49ad25",
+    "operator": "ball_query",
+    "case_path": "ball_query/test_case/prediction_ball_query_11_1e49ad25.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        256,
+        3
+      ],
+      [
+        2,
+        512,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        256,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          512,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          256,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpBallQuery",
+    "source_dir": "kernels/ball_query",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1e49ad250cb56e75597b3c032db6cd34a220312aff07d5af2034809c545ee8d2",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+    "parameters": {
+      "ball_query_param": {
+        "min_radius": 0.0,
+        "max_radius": 0.8,
+        "nsample": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

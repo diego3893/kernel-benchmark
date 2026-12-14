@@ -1,0 +1,120 @@
+[
+  {
+    "case_id": "case_0_ccw_convex_part_intersect",
+    "operator": "poly_nms",
+    "case_path": "poly_nms/test_case/case_0_ccw_convex_part_intersect.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPolyNms",
+    "source_dir": "kernels/poly_nms",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/poly_nms/test_case/case_0_ccw_convex_part_intersect.prototxt",
+    "case_sha256": "405af314acdbc8f9154c4cc10e54e52c97594fd5f0ce9a228efe862c6ec29d07"
+  },
+  {
+    "case_id": "case_1_ccw_convex_one_part_intersect",
+    "operator": "poly_nms",
+    "case_path": "poly_nms/test_case/case_1_ccw_convex_one_part_intersect.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        9
+      ]
+    ],
+    "output_shapes": [
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPolyNms",
+    "source_dir": "kernels/poly_nms",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/poly_nms/test_case/case_1_ccw_convex_one_part_intersect.prototxt",
+    "case_sha256": "fc47bc54f371d935f3eccacaa59b048e392eee1d6588e9880f2138e433bcc970"
+  }
+]

@@ -1,0 +1,228 @@
+[
+  {
+    "case_id": "voxelization_p32_v16",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/voxelization_p32_v16.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        4,
+        4
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f3565a0e0ad04c6de56d0ae4ca90dc0e2ae8b272211f2b66b2959cdad1a674b7"
+  },
+  {
+    "case_id": "voxelization_p128_v64",
+    "operator": "voxelization",
+    "case_path": "voxelization/test_case/voxelization_p128_v64.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        4
+      ],
+      [
+        3
+      ],
+      [
+        6
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        4,
+        4
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_size",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors_range",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          6
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "voxels",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "coors",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "num_points_per_voxel",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "voxel_num",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpVoxelization",
+    "source_dir": "kernels/voxelization",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d882da4bd00cd12859ea34d86817ef1f5117adabb710be8637c11666d3aedbeb"
+  }
+]

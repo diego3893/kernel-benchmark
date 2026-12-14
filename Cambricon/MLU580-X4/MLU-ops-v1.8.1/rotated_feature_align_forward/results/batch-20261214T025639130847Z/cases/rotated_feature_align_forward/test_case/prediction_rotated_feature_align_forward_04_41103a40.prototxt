@@ -1,0 +1,59 @@
+device: CPU
+op_name: "rotated_feature_align_forward"
+input {
+  id: "input1"
+  shape {
+    dims: 2
+    dims: 40
+    dims: 4
+    dims: 16
+  }
+  layout: LAYOUT_NHWC
+  dtype: DTYPE_HALF
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+    lower_bound_double: -10.0
+    upper_bound_double: 10.0
+  }
+}
+input {
+  id: "input2"
+  shape {
+    dims: 2
+    dims: 40
+    dims: 4
+    dims: 5
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_HALF
+  random_data {
+    distribution: UNIFORM
+    lower_bound_double: 0.0
+    upper_bound_double: 10.0
+  }
+}
+output {
+  id: "output1"
+  shape {
+    dims: 2
+    dims: 40
+    dims: 4
+    dims: 16
+  }
+  layout: LAYOUT_NHWC
+  dtype: DTYPE_HALF
+}
+test_param {
+  baseline_device: CPU
+}
+evaluation_criterion: DIFF1
+evaluation_criterion: DIFF2
+evaluation_threshold: 0.003
+evaluation_threshold: 0.003
+rotated_feature_align_forward_param {
+  spatial_scale: 0.5
+  points: 1
+}

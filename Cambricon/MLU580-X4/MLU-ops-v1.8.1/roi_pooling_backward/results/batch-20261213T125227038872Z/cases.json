@@ -1,0 +1,91 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "roi_pooling_backward",
+    "case_path": "roi_pooling_backward/test_case/case_0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        6,
+        6,
+        2
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grads",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "rois",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grads_image",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          6,
+          6,
+          2
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPoolingBackward",
+    "source_dir": "kernels/roi_pooling/roi_pooling_backward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_pooling_backward/test_case/case_0.prototxt",
+    "case_sha256": "89960d6e32f69d83993d5f8b34b29974fcc77ee68f6ddc214b7df6096421b4bc"
+  }
+]

@@ -1,0 +1,1406 @@
+[
+  {
+    "case_id": "prediction_get_indice_pairs_00_ff5c7f9e",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_00_ff5c7f9e.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        8,
+        4
+      ],
+      [
+        27,
+        2,
+        8
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ff5c7f9eab67908e31644a52283988d9a693569eaea05c43590412a455c4909b",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          10
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          10
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_01_8d5decd5",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_01_8d5decd5.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        12,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        12,
+        4
+      ],
+      [
+        27,
+        2,
+        12
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          12,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          12,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          12
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "8d5decd57c3aa1444da7805f42e80e94580a1b31754e6925b8e3c5145757c59d",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          14
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          14
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_02_a8619dfe",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_02_a8619dfe.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        4
+      ],
+      [
+        27,
+        2,
+        16
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a8619dfe3f9a4a4fa64e2d644460de378a11462b58a3ed2f3f63c611572d0b9d",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          18
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          18
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_03_2eb5b3d2",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_03_2eb5b3d2.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        20,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        20,
+        4
+      ],
+      [
+        27,
+        2,
+        20
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          20,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          20,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          20
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2eb5b3d213f796b78a807cefff1fdf530aa7c881a1395356e0a08fa0b6e8636a",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          22
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          22
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_04_d438b5e1",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_04_d438b5e1.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        32,
+        4
+      ],
+      [
+        27,
+        2,
+        32
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d438b5e15d84c634bf34546ac7633e5daea1c6fd36b2bfc234a82807e5614967",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          34
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          34
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_05_b696719a",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_05_b696719a.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        36,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        36,
+        4
+      ],
+      [
+        27,
+        2,
+        36
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          36,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          36,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          36
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "b696719a0af4afbfa62aae49e9a53b8f1df62c8d7ab2ac38fb64e4b3f40c781b",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          38
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          38
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_06_30308faf",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_06_30308faf.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        64,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        4
+      ],
+      [
+        27,
+        2,
+        64
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "30308faf47ee78a38180ed1d4470518cfc0ae9b354c8f7dc90b274c35caaac3e",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          66
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          66
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_07_434e7e3b",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_07_434e7e3b.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        68,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        68,
+        4
+      ],
+      [
+        27,
+        2,
+        68
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          68,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          68,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          68
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "434e7e3bd80fae843ad30091ff5ee4f78188deb32a88606ba33928cb7935ee6d",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          70
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          70
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_08_2947973c",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_08_2947973c.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        4
+      ],
+      [
+        27,
+        2,
+        128
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2947973c71f8050c73fbd96b54a7dbffc9e8a6bf5401353fee31dd55ccf9b210",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          130
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          130
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_09_01c90c9c",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_09_01c90c9c.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        132,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        132,
+        4
+      ],
+      [
+        27,
+        2,
+        132
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          132,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          132,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          132
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "01c90c9c04473be34c620662ac60f9d6a6ef97d7515c39c03fbf96b75ac95943",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          134
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          134
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_10_9787027e",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_10_9787027e.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        256,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        256,
+        4
+      ],
+      [
+        27,
+        2,
+        256
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "9787027ebcea29f04acaa1ced6d6c524ad6b3b259f08b53b3badc7074d5710ac",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          258
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          258
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_get_indice_pairs_11_96e2b916",
+    "operator": "get_indice_pairs",
+    "case_path": "get_indice_pairs/test_case/prediction_get_indice_pairs_11_96e2b916.prototxt",
+    "dtype": "int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        260,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        260,
+        4
+      ],
+      [
+        27,
+        2,
+        260
+      ],
+      [
+        27
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          260,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          260,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27,
+          2,
+          260
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          27
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpGetIndicePairs",
+    "source_dir": "kernels/sparse_conv/get_indice_pairs",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "96e2b9168c5c27beaee3c476344c6e8292f5c5a6521a8be386043de96b188f00",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+    "parameters": {
+      "get_indice_pairs_param": {
+        "dimnb": 5,
+        "batch": 1,
+        "pad": [
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1,
+          1
+        ],
+        "input_space": [
+          4,
+          4,
+          262
+        ],
+        "filter_space": [
+          3,
+          3,
+          3
+        ],
+        "output_space": [
+          4,
+          4,
+          262
+        ],
+        "sub_m": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

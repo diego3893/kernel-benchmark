@@ -1,0 +1,59 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "psamask_forward",
+    "case_path": "psamask_forward/test_case/case_0.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        123,
+        3,
+        12,
+        638
+      ]
+    ],
+    "output_shapes": [
+      [
+        123,
+        3,
+        12,
+        36
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          123,
+          3,
+          12,
+          638
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          123,
+          3,
+          12,
+          36
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskForward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_forward/test_case/case_0.prototxt",
+    "case_sha256": "e3b61328597ce9b5ecff78c78096f0b31c76a54c050e525a6d255b9ba98f7ec9"
+  }
+]

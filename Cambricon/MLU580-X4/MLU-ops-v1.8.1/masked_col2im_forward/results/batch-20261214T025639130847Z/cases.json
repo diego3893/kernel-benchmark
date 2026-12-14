@@ -1,0 +1,974 @@
+[
+  {
+    "case_id": "prediction_masked_col2im_forward_00_4440fb7b",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_00_4440fb7b.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        4,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          4,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4440fb7b5f792f6f628836c24104f6c527e2ca29e03f19a0a98b71dc17dd3d8c",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_01_53aab7e0",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_01_53aab7e0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        12,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        12,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          12,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          12,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "53aab7e0a44d7a9fdda9a787c335bede6b6e3e8cbe02043a3d7af0dee7705a1f",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_02_ed33de07",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_02_ed33de07.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        8,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          8,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ed33de079299f4987ed6b78dcdbb907089c3ccac8ca399e57e9f06c9df3aba29",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_03_07bc85f8",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_03_07bc85f8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        24,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        24,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          24,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          24,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "07bc85f898b0c83a10a56c32c4aa07433b50a1d03fe040b175b18a690db56cff",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_04_23ce60f7",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_04_23ce60f7.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        16,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          16,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "23ce60f7e25ded6253855ac9d87e0aff33ea82fc3dae60aa39760225f4e218cc",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_05_7c3c98f2",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_05_7c3c98f2.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        48,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        48,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          48,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          48,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7c3c98f262eeec2bc0fb80352e26c8b6900cda1d4f98bb338937d038a392504a",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_06_dc0dfc84",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_06_dc0dfc84.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        32,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        32,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          32,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "dc0dfc84f05e7d783712797a3b60ad5481a52e5d8d649b1a6772c210c2d980c5",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_07_cce15d08",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_07_cce15d08.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        96,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        96,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          96,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          96,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "cce15d0806f207c8f36d82e38dd4bd0d3000e7415bb3c90fc6eaadee3090106c",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_08_72e86b82",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_08_72e86b82.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        64,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        64,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          64,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "72e86b82b9f25a972a5ba0727db2988b712877a4f0fa5eda2f1d937ebfc39570",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_09_ae9251f7",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_09_ae9251f7.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        192,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        192,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          192,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          192,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ae9251f7e95916a38f286995fa8693f2d7adcdb2567c19a389d82c352d0b8a33",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_10_8e7a894a",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_10_8e7a894a.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        128,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          128,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "8e7a894abdc3d03bc33275218670ad02f74a19d352096fb66c9f938ce941ac51",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_masked_col2im_forward_11_d88ca6d9",
+    "operator": "masked_col2im_forward",
+    "case_path": "masked_col2im_forward/test_case/prediction_masked_col2im_forward_11_d88ca6d9.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NCHW",
+    "tile": null,
+    "input_shapes": [
+      [
+        384,
+        10
+      ],
+      [
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        384,
+        11,
+        10
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          384,
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_h_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask_w_idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NCHW",
+        "shape": [
+          1,
+          384,
+          11,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMaskedCol2imForward",
+    "source_dir": "kernels/masked_im2col/masked_col2im_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d88ca6d984f66a6445448d66ef6cb02316ec1989ac3ca40383955edc77172aca",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

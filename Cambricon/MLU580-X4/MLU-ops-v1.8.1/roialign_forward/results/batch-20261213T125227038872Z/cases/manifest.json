@@ -1,0 +1,393 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "roialign_forward",
+    "case_path": "roialign_forward/test_case/case_0.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        4,
+        4,
+        4
+      ],
+      [
+        9,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        9,
+        3,
+        3,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input0",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          8,
+          4,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          9,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output0",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          9,
+          3,
+          3,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignForward_v2",
+    "source_dir": "kernels/roi_align/roialign_forward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roialign_forward/test_case/case_0.prototxt",
+    "case_sha256": "25975742216cf8afd8579ac535f5d8be9b3aa9903add8aa0837de71d511a786d"
+  },
+  {
+    "case_id": "case_1",
+    "operator": "roialign_forward",
+    "case_path": "roialign_forward/test_case/case_1.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        18,
+        250,
+        250,
+        50
+      ],
+      [
+        9,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        9,
+        15,
+        15,
+        50
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input0",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          18,
+          250,
+          250,
+          50
+        ],
+        "stride": []
+      },
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          9,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output0",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          9,
+          15,
+          15,
+          50
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignForward_v2",
+    "source_dir": "kernels/roi_align/roialign_forward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roialign_forward/test_case/case_1.prototxt",
+    "case_sha256": "df73d22e1c320dd279b18a80e39436cb64771e94d81c9d2515fe8a1f40b52c9d"
+  },
+  {
+    "case_id": "case_2",
+    "operator": "roialign_forward",
+    "case_path": "roialign_forward/test_case/case_2.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        10,
+        12,
+        13
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        13
+      ],
+      [
+        2,
+        5,
+        5,
+        13
+      ],
+      [
+        2,
+        5,
+        5,
+        13
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          12,
+          13
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          13
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          13
+        ],
+        "stride": []
+      },
+      {
+        "id": "argmax_y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          13
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignForward_v2",
+    "source_dir": "kernels/roi_align/roialign_forward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roialign_forward/test_case/case_2.prototxt",
+    "case_sha256": "eb01fbbd039ea2320a8b079663357f51fccb44b9c4ffd11efcd68539f6ce2d2e"
+  },
+  {
+    "case_id": "case_3",
+    "operator": "roialign_forward",
+    "case_path": "roialign_forward/test_case/case_3.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        10,
+        12,
+        13
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        13
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          10,
+          12,
+          13
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          13
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignForward_v2",
+    "source_dir": "kernels/roi_align/roialign_forward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roialign_forward/test_case/case_3.prototxt",
+    "case_sha256": "3ec04554a8a228fc329192783899f69f5e80f94594a7ebe1d5d9235b7d3aeb91"
+  },
+  {
+    "case_id": "case_4",
+    "operator": "roialign_forward",
+    "case_path": "roialign_forward/test_case/case_4.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        80,
+        80,
+        2048
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        1,
+        1,
+        2048
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input0",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          80,
+          80,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output0",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          1,
+          1,
+          2048
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiAlignForward_v2",
+    "source_dir": "kernels/roi_align/roialign_forward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roialign_forward/test_case/case_4.prototxt",
+    "case_sha256": "b1b7298157316b2d892b4bb059cb63e770b9338d2b13616cf90d396acd8864c7"
+  }
+]

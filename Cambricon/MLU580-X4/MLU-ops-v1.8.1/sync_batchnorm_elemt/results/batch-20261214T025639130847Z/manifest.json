@@ -1,0 +1,1310 @@
+[
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_00_faf9f621",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_00_faf9f621.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "faf9f6217f2aae95706aeae6143dce6ea201d7e1153b4ec2851963501d5a947a",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_01_f8cd7dac",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_01_f8cd7dac.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8,
+        8,
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ],
+      [
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        8,
+        8,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f8cd7dac88a3fe692a62d1c135476414f655b3f81945c737bffb685860ce405b",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_02_19ecc9af",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_02_19ecc9af.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "19ecc9af92ea6712af0cabba3a26e79b0f9da3513d72ce3e4c0d6683d2d76d99",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_03_19d0aa78",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_03_19d0aa78.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8,
+        8,
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        8,
+        8,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "19d0aa7897856306658e1e25a0763fde236137d6712e58e4d74497890a9bc1b9",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_04_a9abe447",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_04_a9abe447.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a9abe447c8e1eead5ef315776d50e9e4e29bb914d6145b6ce5c5dcd502a77b54",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_05_3b5f67f0",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_05_3b5f67f0.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8,
+        8,
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        8,
+        8,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3b5f67f0951bbac3bb463581f80a39584901d301603feddbc1040b574dba2006",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_06_52f1362a",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_06_52f1362a.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "52f1362a14bd90e5d304ac8ebbdea53ba81c0c6eb7b00472c4c9d5d24e56e6b6",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_07_7b0cda62",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_07_7b0cda62.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8,
+        8,
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        8,
+        8,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7b0cda62df44a1446c817ad18141959620de38b07ebd62fcf8db2a81c0196b2b",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_08_8aae0672",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_08_8aae0672.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "8aae0672b6cf3a7527a820bbcd685fbe2e83ab6e45c7451ca5a25ba356041661",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_09_b273ec09",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_09_b273ec09.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8,
+        8,
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        8,
+        8,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "b273ec09773ef13e873faf733f974f98d2bc493314b0df1d04d438f7dd8fb95f",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_10_304d6838",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_10_304d6838.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "304d6838540fc1ed9d3efd6d8cdcbf36ed75990ca49ca2415ae7c1a28a981633",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sync_batchnorm_elemt_11_87e0312b",
+    "operator": "sync_batchnorm_elemt",
+    "case_path": "sync_batchnorm_elemt/test_case/prediction_sync_batchnorm_elemt_11_87e0312b.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8,
+        8,
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        8,
+        8,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "x",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "y",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormElemt",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_elemt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "87e0312bdf2b7d1e67a3a8e70f8ea39bdc80bc884aa1838a1a905ed364ee7b27",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

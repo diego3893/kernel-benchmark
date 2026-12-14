@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="12" failures="0" disabled="0" errors="0" timestamp="2026-12-14T10:59:49" time="0.153" date="2026_12_14_10_59_49" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="commit c1be9400555e7b10d0bc0191768ab4667e655cac" mluop_branch="* main" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="100" name="AllTests">
+  <testsuite name="yolo_box/TestSuite" tests="12" failures="0" disabled="0" errors="0" time="0.129">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;yolo_box&quot;, 0)" status="run" time="0.016" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_06_99006ffd.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_06_99006ffd.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_06_99006ffd.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="38.09" />
+<property name="hardware_time_cv_mlu" value="0.009889634131" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="14.0275" />
+<property name="io_efficiency_mlu" value="0.0003858365561" />
+<property name="compute_efficiency_mlu" value="0.00310617755" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="78750" />
+<property name="theory_ios" value="19564" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="2.618378e-08" />
+<property name="output1_error_diff2" value="4.744478e-08" />
+<property name="output2_error_diff1" value="3.665053e-08" />
+<property name="output2_error_diff2" value="6.542880e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/1" value_param="(&quot;yolo_box&quot;, 1)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_00_c5395813.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_00_c5395813.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_00_c5395813.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="36.55" />
+<property name="hardware_time_cv_mlu" value="0.01612835311" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.822" />
+<property name="io_efficiency_mlu" value="6.54398611e-05" />
+<property name="compute_efficiency_mlu" value="0.0005179285489" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="12600" />
+<property name="theory_ios" value="3184" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="1.433003e-08" />
+<property name="output1_error_diff2" value="3.357058e-08" />
+<property name="output2_error_diff1" value="3.382076e-08" />
+<property name="output2_error_diff2" value="6.083985e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/2" value_param="(&quot;yolo_box&quot;, 2)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_02_924c78dc.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_02_924c78dc.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_02_924c78dc.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.13" />
+<property name="hardware_time_cv_mlu" value="0.01407459481" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.66025" />
+<property name="io_efficiency_mlu" value="0.0001433211533" />
+<property name="compute_efficiency_mlu" value="0.001147135713" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="28350" />
+<property name="theory_ios" value="7084" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="3.970595e-08" />
+<property name="output1_error_diff2" value="6.288275e-08" />
+<property name="output2_error_diff1" value="3.467787e-08" />
+<property name="output2_error_diff2" value="6.367807e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/3" value_param="(&quot;yolo_box&quot;, 3)" status="run" time="0.012" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_10_cfd667b8.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_10_cfd667b8.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_10_cfd667b8.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.6" />
+<property name="hardware_time_cv_mlu" value="0.01356122211" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.499" />
+<property name="io_efficiency_mlu" value="0.0007648674049" />
+<property name="compute_efficiency_mlu" value="0.006167447704" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="154350" />
+<property name="theory_ios" value="38284" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="4.530701e-08" />
+<property name="output1_error_diff2" value="6.266289e-08" />
+<property name="output2_error_diff1" value="3.923367e-08" />
+<property name="output2_error_diff2" value="6.764762e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/4" value_param="(&quot;yolo_box&quot;, 4)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_01_0d0c2119.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_01_0d0c2119.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_01_0d0c2119.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="36.54" />
+<property name="hardware_time_cv_mlu" value="0.01568314043" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="10.586" />
+<property name="io_efficiency_mlu" value="6.54577702e-05" />
+<property name="compute_efficiency_mlu" value="0.0005180702918" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="12600" />
+<property name="theory_ios" value="3184" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="1.433003e-08" />
+<property name="output1_error_diff2" value="3.357058e-08" />
+<property name="output2_error_diff1" value="3.382076e-08" />
+<property name="output2_error_diff2" value="6.083985e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/5" value_param="(&quot;yolo_box&quot;, 5)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_09_7265ee46.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_09_7265ee46.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_09_7265ee46.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.02" />
+<property name="hardware_time_cv_mlu" value="0.008524977762" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.67525" />
+<property name="io_efficiency_mlu" value="0.0005710920293" />
+<property name="compute_efficiency_mlu" value="0.004602177098" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="113400" />
+<property name="theory_ios" value="28144" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="3.132579e-08" />
+<property name="output1_error_diff2" value="5.325822e-08" />
+<property name="output2_error_diff1" value="3.898837e-08" />
+<property name="output2_error_diff2" value="6.683933e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/6" value_param="(&quot;yolo_box&quot;, 6)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_07_f42759ed.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_07_f42759ed.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_07_f42759ed.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="38.11" />
+<property name="hardware_time_cv_mlu" value="0.01167303932" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="10.1765" />
+<property name="io_efficiency_mlu" value="0.0003856340704" />
+<property name="compute_efficiency_mlu" value="0.003104547439" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="78750" />
+<property name="theory_ios" value="19564" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="2.618378e-08" />
+<property name="output1_error_diff2" value="4.744478e-08" />
+<property name="output2_error_diff1" value="3.665053e-08" />
+<property name="output2_error_diff2" value="6.542880e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/7" value_param="(&quot;yolo_box&quot;, 7)" status="run" time="0.011" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_03_dba97734.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_03_dba97734.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_03_dba97734.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.25" />
+<property name="hardware_time_cv_mlu" value="0.01335553607" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.7555" />
+<property name="io_efficiency_mlu" value="0.0001428594476" />
+<property name="compute_efficiency_mlu" value="0.001143440243" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="28350" />
+<property name="theory_ios" value="7084" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="3.970595e-08" />
+<property name="output1_error_diff2" value="6.288275e-08" />
+<property name="output2_error_diff1" value="3.467787e-08" />
+<property name="output2_error_diff2" value="6.367807e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/8" value_param="(&quot;yolo_box&quot;, 8)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_05_90804979.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_05_90804979.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_05_90804979.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.27" />
+<property name="hardware_time_cv_mlu" value="0.01360478383" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.79425" />
+<property name="io_efficiency_mlu" value="0.0002528327589" />
+<property name="compute_efficiency_mlu" value="0.002031691812" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="50400" />
+<property name="theory_ios" value="12544" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="1.014877e-08" />
+<property name="output1_error_diff2" value="2.956298e-08" />
+<property name="output2_error_diff1" value="4.169489e-08" />
+<property name="output2_error_diff2" value="7.174125e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/9" value_param="(&quot;yolo_box&quot;, 9)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_08_fd5c2299.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_08_fd5c2299.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_08_fd5c2299.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.07" />
+<property name="hardware_time_cv_mlu" value="0.009541267431" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="9.59675" />
+<property name="io_efficiency_mlu" value="0.0005703217406" />
+<property name="compute_efficiency_mlu" value="0.004595969683" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="113400" />
+<property name="theory_ios" value="28144" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="3.132579e-08" />
+<property name="output1_error_diff2" value="5.325822e-08" />
+<property name="output2_error_diff1" value="3.898837e-08" />
+<property name="output2_error_diff2" value="6.683933e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/10" value_param="(&quot;yolo_box&quot;, 10)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_11_ac6a2761.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_11_ac6a2761.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_11_ac6a2761.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.62" />
+<property name="hardware_time_cv_mlu" value="0.01343883536" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="10.26375" />
+<property name="io_efficiency_mlu" value="0.0007644607768" />
+<property name="compute_efficiency_mlu" value="0.00616416889" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="154350" />
+<property name="theory_ios" value="38284" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="4.530701e-08" />
+<property name="output1_error_diff2" value="6.266289e-08" />
+<property name="output2_error_diff1" value="3.923367e-08" />
+<property name="output2_error_diff2" value="6.764762e-08" />
+</properties>
+    </testcase>
+    <testcase name="mluOp/11" value_param="(&quot;yolo_box&quot;, 11)" status="run" time="0.01" classname="yolo_box/TestSuite">
+<properties>
+<property name="caseId" value="prediction_yolo_box_04_76747e65.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="yolo_box" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/yolo_box/results/batch-20261214T025639130847Z/cases/yolo_box/test_case/prediction_yolo_box_04_76747e65.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="prediction_yolo_box_04_76747e65.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="37.28" />
+<property name="hardware_time_cv_mlu" value="0.01262725568" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="10.20075" />
+<property name="io_efficiency_mlu" value="0.0002527649389" />
+<property name="compute_efficiency_mlu" value="0.002031146831" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="50400" />
+<property name="theory_ios" value="12544" />
+<property name="compute_force" value="6.656e+11" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output1_error_diff1" value="1.014877e-08" />
+<property name="output1_error_diff2" value="2.956298e-08" />
+<property name="output2_error_diff1" value="4.169489e-08" />
+<property name="output2_error_diff2" value="7.174125e-08" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

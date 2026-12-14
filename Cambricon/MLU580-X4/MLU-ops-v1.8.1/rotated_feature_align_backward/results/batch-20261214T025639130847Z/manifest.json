@@ -1,0 +1,1010 @@
+[
+  {
+    "case_id": "prediction_rotated_feature_align_backward_00_615668d5",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_00_615668d5.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        4
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "615668d593efdf33483532fa1b6cd3cbb935071109d5e920488e54f66f986cba",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_01_f3d9eda8",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_01_f3d9eda8.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        4
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f3d9eda81141d8c2c0f2e9be87b5f55557774180ec325f1f5bbe76d3a9414866",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_02_187b3463",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_02_187b3463.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        8
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "187b3463e85b89985dc226e10252f2a44a45f8bb521570a0ac340e80a9acb4d3",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_03_45d63afc",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_03_45d63afc.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        8
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "45d63afc0f55b86bdba24dda38940c8ab095c88dc923f67070a5922932ea7978",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_04_db33ddb3",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_04_db33ddb3.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        16
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "db33ddb3d4dbc912a93d52d6da0e13014dcf4efb9fbf3e14a0f6f5856936bc96",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_05_605372eb",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_05_605372eb.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        16
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "605372eb827b81a2c7a3c9c6b8c9ddc15f90bb9b6f6397492ffd6084c11a88c0",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_06_9967935c",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_06_9967935c.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        32
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "9967935ce19a9566f586533565c0efc4fbec3591d0582224cb1f01724e3f6ee4",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_07_46228d4a",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_07_46228d4a.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        32
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "46228d4a4e107087c650e5a0f936fac337c8a299b460361922bf9687a2df0947",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_08_5a9f2864",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_08_5a9f2864.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        64
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "5a9f286470ea330e1a9ca4fff053bf8b5873670c12c86b7d7b9bbd21af7fae8e",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_09_1a570e5c",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_09_1a570e5c.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        64
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1a570e5c5a13c8e78f0f7ddfa2c3e524ffb8c6ce40bd5b04b74df0f896875cbd",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_10_85ce56ec",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_10_85ce56ec.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        128
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "85ce56ec254b5b32eec2ab2fd78f926d7a8f1fb4192a01cf8fed2cf5dafad791",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_rotated_feature_align_backward_11_bff331ad",
+    "operator": "rotated_feature_align_backward",
+    "case_path": "rotated_feature_align_backward/test_case/prediction_rotated_feature_align_backward_11_bff331ad.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        30,
+        20,
+        128
+      ],
+      [
+        10,
+        30,
+        20,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        30,
+        20,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          30,
+          20,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          10,
+          30,
+          20,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRotatedFeatureAlignBackward",
+    "source_dir": "kernels/rotated_feature_align",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "bff331aded4c472a4690cd76ee5f7afd75c09a8507b35a2688f83e01f076458f",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+    "parameters": {
+      "rotated_feature_align_backward_param": {
+        "spatial_scale": 0.5,
+        "points": 5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

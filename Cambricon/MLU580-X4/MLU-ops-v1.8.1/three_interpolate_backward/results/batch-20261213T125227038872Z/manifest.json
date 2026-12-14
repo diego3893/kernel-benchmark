@@ -1,0 +1,172 @@
+[
+  {
+    "case_id": "case_1",
+    "operator": "three_interpolate_backward",
+    "case_path": "three_interpolate_backward/test_case/case_1.prototxt",
+    "dtype": "fp16+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        128,
+        32
+      ],
+      [
+        16,
+        32,
+        3
+      ],
+      [
+        16,
+        32,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        128,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          128,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          32,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_features",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          128,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpThreeInterpolateBackward",
+    "source_dir": "kernels/three_interpolate",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/three_interpolate_backward/test_case/case_1.prototxt",
+    "case_sha256": "ea22215383f16e53dcd6dc51386d051442a010066713ef51ac08dacd1e071393"
+  },
+  {
+    "case_id": "case_2",
+    "operator": "three_interpolate_backward",
+    "case_path": "three_interpolate_backward/test_case/case_2.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        13,
+        128,
+        64
+      ],
+      [
+        13,
+        64,
+        3
+      ],
+      [
+        13,
+        64,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        13,
+        128,
+        17
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          13,
+          128,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "idx",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          13,
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          13,
+          64,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          13,
+          128,
+          17
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpThreeInterpolateBackward",
+    "source_dir": "kernels/three_interpolate",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/three_interpolate_backward/test_case/case_2.prototxt",
+    "case_sha256": "77c318670f54a6326283459b7d7fe9d76bd17ced6addf2173e02e55ff4275f11"
+  }
+]

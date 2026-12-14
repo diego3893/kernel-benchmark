@@ -1,0 +1,51 @@
+commit=9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+Linux 5.15.0-124-generic x86_64
+PRETTY_NAME="Ubuntu 22.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.4 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+cncc 5.7.2 mlvm 1.4 clang version 11.1.0
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/bin
+b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5  mluop_gtest
+2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b  libmluops.so.1
+CMAKE_BUILD_TYPE:STRING=
+MLUOP_BUILD_GTEST:BOOL=ON
+MLUOP_BUILD_SPECIFIC_OP:UNINITIALIZED=abs;active_rotated_filter_forward;adam_w;ball_query;bbox_overlaps;border_align_backward;border_align_forward;box_iou_rotated;carafe_backward;carafe_forward;dcn_backward_data;dcn_backward_weight;dcn_forward;deform_roi_pool_backward;deform_roi_pool_forward;diff_iou_rotated_sort_vertices_forward;div;dynamic_point_to_voxel_backward;dynamic_point_to_voxel_forward;fft;focal_loss_sigmoid_backward;focal_loss_sigmoid_forward;generate_proposals_v2;get_indice_pairs;indice_convolution_backward_data;indice_convolution_backward_filter;indice_convolution_forward;lgamma;log;logspace;masked_col2im_forward;masked_im2col_forward;moe_dispatch_backward_data;moe_dispatch_backward_gate;moe_dispatch_forward;ms_deform_attn_backward;ms_deform_attn_forward;mutual_information_backward;mutual_information_forward;nms;nms_rotated;points_in_boxes;poly_nms;prior_box;psamask_backward;psamask_forward;psroipool_backward;psroipool_forward;roi_align_backward;roi_align_rotated_backward;roi_align_rotated_forward;roi_crop_backward;roi_crop_forward;roi_pooling_backward;roi_pooling_forward;roialign_forward;roiaware_pool3d_backward;roiaware_pool3d_forward;roipoint_pool3d;rotated_feature_align_backward;rotated_feature_align_forward;sqrt;sqrt_backward;sync_batch_norm_backward_elemt;sync_batchnorm_backward_elemt_v2;sync_batchnorm_backward_reduce;sync_batchnorm_elemt;sync_batchnorm_gather_stats_with_counts;sync_batchnorm_stats;three_interpolate_backward;three_interpolate_forward;three_nn_forward;tin_shift_backward;tin_shift_forward;voxel_pooling_forward;voxelization;yolo_box
+MLUOP_MLU_ARCH_LIST:UNINITIALIZED=mtp_613
+CNNL_library=libcnnl.so.2.1.829.0.rc0
+#define CNNL_MAJOR 2
+#define CNNL_MINOR 1
+#define CNNL_PATCHLEVEL 829
+Sun Dec 13 17:16:12 2026
++------------------------------------------------------------------------------+
+| CNMON v6.5.47                                                 Driver v6.5.47 |
++-------------------------------+----------------------+-----------------------+
+| Card  VF  Name       Firmware |               Bus-Id | Util        Ecc-Error |
+| Module-Id Temp  Pwr:Usage/Cap |         Memory-Usage | Mode     Compute-Mode |
+|===============================+======================+=======================|
+| 0     /   MLU580-X4    v2.0.3 |         0000:08:00.0 | 0%                  0 |
+| /         38C     79 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 1     /   MLU580-X4    v2.0.3 |         0000:09:00.0 | 0%                  0 |
+| /         35C     78 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 2     /   MLU580-X4    v2.0.3 |         0000:0E:00.0 | 0%                  0 |
+| /         39C     77 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 3     /   MLU580-X4    v2.0.3 |         0000:11:00.0 | 0%                  0 |
+| /         37C     81 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 4     /   MLU580-X4    v2.0.3 |         0000:32:00.0 | 0%                  0 |
+| /         36C     82 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 5     /   MLU580-X4    v2.0.3 |         0000:38:00.0 | 0%                  0 |
+| /         36C     83 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 6     /   MLU580-X4    v2.0.3 |         0000:3B:00.0 | 0%                  0 |
+| /         37C     77 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |
+| 7     /   MLU580-X4    v2.0.3 |         0000:3C:00.0 | 0%                  0 |
+| /         35C     85 W/ 350 W |     0 MiB/ 32768 MiB | FULL          Default |

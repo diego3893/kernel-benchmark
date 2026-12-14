@@ -1,0 +1,1790 @@
+[
+  {
+    "case_id": "prediction_dcn_backward_weight_00_0c056b24",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_00_0c056b24.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        18
+      ],
+      [
+        1,
+        4,
+        4,
+        9
+      ],
+      [
+        1,
+        4,
+        4,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        4,
+        3,
+        3,
+        4
+      ],
+      [
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "0c056b2467d7cd774988b62954a648e974a66feb1f354d131c9b27071855bdb8",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_01_9e401f32",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_01_9e401f32.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        8,
+        4
+      ],
+      [
+        1,
+        8,
+        8,
+        18
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ],
+      [
+        1,
+        8,
+        8,
+        4
+      ]
+    ],
+    "output_shapes": [
+      [
+        4,
+        3,
+        3,
+        4
+      ],
+      [
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "9e401f321d1f75437dfb5afa925b59144d35cf65c9984f3f5fdf11bc1dbf0149",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_02_c3b0c8d3",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_02_c3b0c8d3.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        8
+      ],
+      [
+        1,
+        4,
+        4,
+        18
+      ],
+      [
+        1,
+        4,
+        4,
+        9
+      ],
+      [
+        1,
+        4,
+        4,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        8,
+        3,
+        3,
+        8
+      ],
+      [
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          8,
+          3,
+          3,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c3b0c8d3d058be53d747f44428716d6256b1f412c4076ec4294e61ce8509123f",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_03_95d41875",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_03_95d41875.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        8,
+        8
+      ],
+      [
+        1,
+        8,
+        8,
+        18
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ],
+      [
+        1,
+        8,
+        8,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        8,
+        3,
+        3,
+        8
+      ],
+      [
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          8,
+          3,
+          3,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "95d41875d1bc979a063cf68071392c1aa5940bf932bfefac5a172f3afcc0f213",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_04_25b11a8e",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_04_25b11a8e.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        16
+      ],
+      [
+        1,
+        4,
+        4,
+        18
+      ],
+      [
+        1,
+        4,
+        4,
+        9
+      ],
+      [
+        1,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        3,
+        3,
+        16
+      ],
+      [
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          3,
+          3,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "25b11a8e6e97e66a86c58bf3d3028d4b2fda326e4b69c47af91b6dc7c37f6be1",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_05_e7fd284e",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_05_e7fd284e.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        8,
+        16
+      ],
+      [
+        1,
+        8,
+        8,
+        18
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ],
+      [
+        1,
+        8,
+        8,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        3,
+        3,
+        16
+      ],
+      [
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          16,
+          3,
+          3,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "e7fd284e9d5d4853665286c3b66107d45244548c05f3592511da32efd6c6f414",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_06_99b5d8fc",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_06_99b5d8fc.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        32
+      ],
+      [
+        1,
+        4,
+        4,
+        18
+      ],
+      [
+        1,
+        4,
+        4,
+        9
+      ],
+      [
+        1,
+        4,
+        4,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        32,
+        3,
+        3,
+        32
+      ],
+      [
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          32,
+          3,
+          3,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "99b5d8fcdb4cc09f207a5fd60233dc6ec876b103e1daf6988c539c7c38d1102e",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_07_1bb6a575",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_07_1bb6a575.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        8,
+        32
+      ],
+      [
+        1,
+        8,
+        8,
+        18
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ],
+      [
+        1,
+        8,
+        8,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        32,
+        3,
+        3,
+        32
+      ],
+      [
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          32,
+          3,
+          3,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1bb6a57516af56eb54dfca96eb2b856f1baa241b36207e6b76db66ed1da8780f",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_08_edee1d83",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_08_edee1d83.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        64
+      ],
+      [
+        1,
+        4,
+        4,
+        18
+      ],
+      [
+        1,
+        4,
+        4,
+        9
+      ],
+      [
+        1,
+        4,
+        4,
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        3,
+        3,
+        64
+      ],
+      [
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          64,
+          3,
+          3,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "edee1d83a45cab8883b649f59826986da55314b0f85b2dc9d03bbb7b5e168444",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_09_045717a2",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_09_045717a2.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        8,
+        64
+      ],
+      [
+        1,
+        8,
+        8,
+        18
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ],
+      [
+        1,
+        8,
+        8,
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        3,
+        3,
+        64
+      ],
+      [
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          64,
+          3,
+          3,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "045717a2e8e4de4334bf99f4ee12c2f035279020dd2382c54cbc4aa13a0f077a",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_10_a67f5067",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_10_a67f5067.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        128
+      ],
+      [
+        1,
+        4,
+        4,
+        18
+      ],
+      [
+        1,
+        4,
+        4,
+        9
+      ],
+      [
+        1,
+        4,
+        4,
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        3,
+        3,
+        128
+      ],
+      [
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          128,
+          3,
+          3,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a67f50672e72f7673e8e2e68ee8dc86865b81809d47b85f124fd710b71825ee5",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dcn_backward_weight_11_9e014064",
+    "operator": "dcn_backward_weight",
+    "case_path": "dcn_backward_weight/test_case/prediction_dcn_backward_weight_11_9e014064.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        8,
+        128
+      ],
+      [
+        1,
+        8,
+        8,
+        18
+      ],
+      [
+        1,
+        8,
+        8,
+        9
+      ],
+      [
+        1,
+        8,
+        8,
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        3,
+        3,
+        128
+      ],
+      [
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          8,
+          8,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "grad_weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          128,
+          3,
+          3,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad_bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNBackwardWeight",
+    "source_dir": "kernels/deform_conv/dcn_backward_weight",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "9e014064af37fb85302498711cd17d9a301d38f2ebb208377a0285d8c163daca",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+    "parameters": {
+      "dcn_param": {
+        "dimnb": 4,
+        "pad": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "deformable_group": 1,
+        "conv_group": 1,
+        "im2col_step": 1,
+        "compute_type": "DTYPE_FLOAT"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

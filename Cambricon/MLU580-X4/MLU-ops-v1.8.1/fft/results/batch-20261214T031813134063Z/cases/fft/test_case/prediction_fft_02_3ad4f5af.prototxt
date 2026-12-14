@@ -1,0 +1,73 @@
+device: GPU
+op_name: "fft"
+input {
+  id: "input1"
+  shape {
+    dims: 1
+    dims: 16
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  value_f: 0.42486525
+  value_f: 0.44860578
+  value_f: 0.39243335
+  value_f: -0.4164493
+  value_f: 0.092027225
+  value_f: -0.076252595
+  value_f: 0.03008801
+  value_f: -0.36969706
+  value_f: -0.30800283
+  value_f: -0.055426426
+  value_f: -0.27896082
+  value_f: -0.04496704
+  value_f: -0.47523302
+  value_f: -0.4142259
+  value_f: 0.2100082
+  value_f: -0.07875164
+  onchip_dtype: DTYPE_FLOAT
+}
+output {
+  id: "output1"
+  shape {
+    dims: 1
+    dims: 9
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_COMPLEX_FLOAT
+  value_f: -0.91993886
+  value_f: 0.0
+  value_f: 1.797805
+  value_f: -0.9653714
+  value_f: 1.1340781
+  value_f: -0.48904726
+  value_f: 1.0905741
+  value_f: 0.010045829
+  value_f: -0.6199121
+  value_f: -0.8125659
+  value_f: -0.8287783
+  value_f: -0.4294255
+  value_f: -0.13394175
+  value_f: -0.74229467
+  value_f: 0.8718716
+  value_f: 0.86419827
+  value_f: 1.0943896
+  value_f: 0.0
+  thresholds {
+    evaluation_threshold: 1e-05
+    evaluation_threshold: 1e-05
+    evaluation_threshold_imag: 1e-05
+    evaluation_threshold_imag: 1e-05
+  }
+}
+evaluation_criterion: DIFF1
+evaluation_criterion: DIFF2
+supported_mlu_platform: MLU370
+handle_param {
+  round_mode: ROUND_OFF_ZERO
+}
+fft_param {
+  rank: 1
+  n: 16
+  direction: 0
+  scale_factor: 1.0
+}
