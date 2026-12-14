@@ -132,7 +132,9 @@ python3 benchmark.py --platform mlu580-x4 \
   --workspace "$HOME/zcx-kernel-benchmark" --devices 0 1 2 3 4 5 6 7
 ```
 
-需要限定生成范围时，加 `--operator <算子名>` ，可重复指定。指定 `--output <目录>` 可在独立目录检查生成结果。生成配置时会重新计算CPU参考输出，保留上游原有的精度判据。生成器可重复运行，已一致的清单直接复用，原子替换前会保留旧清单。请在设备测试结束后更新输入清单。
+需要限定生成范围时，加 `--operator <算子名>` ，可重复指定。指定 `--output <目录>` 可在独立目录检查生成结果。生成器保留上游的精度配置格式，采用 `evaluation_criterion` 的样例继续使用该格式，采用 `test_param` 的样例须包含完整的精度函数和阈值。生成器可重复运行，已一致的清单直接复用，原子替换前会保留旧清单。请在设备测试结束后更新输入清单。
+
+大部分算子由GTest计算CPU参考结果。FFT的v1.8.1执行器未实现 `cpuCompute()` ，生成器使用Python双精度直接DFT计算RFFT参考结果，再舍入为FP32。输入和参考输出显式写入Prototxt，通过GTest的 `device: GPU` 字段启用存储参考值模式。此模式的参考来源记录为 `reference_backend` ，可在没有CUDA设备的寒武纪服务器上使用。FFT沿用上游实部和虚部的精度阈值。
 
 测试入口继续使用 `benchmark.py` ，8张卡同时分担不同算子，每个算子的12组配置在分配到的卡上完成。修改清单后会自动重新测该算子；上述73项已编入GTest的情况下可以复用现有构建。结果保存在 `<算子>/results/<run-id>/` ，该轮 `index.json` 指向新的标签和批次记录。历史 `results/official.json` 仍指向既有正式轮。
 

@@ -8,12 +8,14 @@ import json
 import math
 import os
 from pathlib import Path
+import random
+import struct
 import subprocess
 import sys
 
 from generate_cases import OPERATORS
 from missing_operator_cases import seed_cases
-from prediction_case_profiles import configure, enum, DATA_FIELDS
+from prediction_case_profiles import configure, enum, literal, DATA_FIELDS
 from prepare_remaining_cases import (
     COMMIT, api_metadata, describe, discover, git, json_bytes, node_class, publish,
 )
@@ -48,6 +50,23 @@ def template_cases(source, Node, text_format):
 def validate(node):
     if not node.IsInitialized():
         raise ValueError(f"Missing required fields: {node.FindInitializationErrors()}")
+    if node.HasField("test_param"):
+        parameter = node.test_param
+        count = len(parameter.error_func)
+        if not count or len(parameter.error_threshold) != count:
+            raise ValueError(f"Incomplete test_param for {node.op_name}")
+        if len(parameter.error_threshold_imag) not in (0, count):
+            raise ValueError(f"Imaginary precision thresholds differ for {node.op_name}")
+    else:
+        count = len(node.evaluation_criterion)
+        if not count:
+            raise ValueError(f"Missing precision criteria for {node.op_name}")
+        thresholds = [node] if node.evaluation_threshold else [tensor.thresholds for tensor in node.output]
+        for threshold in thresholds:
+            if len(threshold.evaluation_threshold) != count:
+                raise ValueError(f"Precision threshold count differs for {node.op_name}")
+            if len(threshold.evaluation_threshold_imag) not in (0, count):
+                raise ValueError(f"Imaginary precision thresholds differ for {node.op_name}")
     for tensor in (*node.input, *node.output):
         if tensor.id == "NULL":
             continue
@@ -57,11 +76,53 @@ def validate(node):
         if count > 16 * 1024 * 1024:
             raise ValueError(f"Tensor exceeds the 16M-element generation limit: {tensor.id}")
         values = [list(getattr(tensor, field)) for field in DATA_FIELDS[:6]]
+        dtype = tensor.DESCRIPTOR.fields_by_name["dtype"].enum_type.values_by_number[tensor.dtype].name
+        components = 2 if "COMPLEX" in dtype else 1
         for data in values:
-            if data and len(data) != count:
-                raise ValueError(f"Explicit data length mismatch in {tensor.id}: {len(data)} != {count}")
+            if data and len(data) != count * components:
+                raise ValueError(f"Explicit data length mismatch in {tensor.id}: {len(data)} != {count * components}")
         if tensor.path:
             raise ValueError(f"External data file in {tensor.id}")
+
+
+def float32(value):
+    return struct.unpack("f", struct.pack("f", value))[0]
+
+
+def fft_reference(node):
+    """Supply a direct DFT reference to the GTest executor without cpuCompute()."""
+    batch, size = node.input[0].shape.dims
+    rng = random.Random(23)
+    values = [float32(rng.uniform(-.5, .5)) for _ in range(batch * size)]
+    literal(node.input[0], values)
+    reference = []
+    for start in range(0, len(values), size):
+        row = values[start:start + size]
+        for frequency in range(size // 2 + 1):
+            angle = -2 * math.pi * frequency / size
+            real = math.fsum(value * math.cos(angle * index) for index, value in enumerate(row))
+            imag = math.fsum(value * math.sin(angle * index) for index, value in enumerate(row))
+            if frequency in (0, size // 2):
+                imag = 0.0
+            reference.extend((float32(real), float32(imag)))
+    literal(node.output[0], reference)
+    # In GTest, GPU selects stored expected outputs instead of its CPU executor.
+    node.device = enum(node, "device", "GPU")
+
+
+def evaluation_setup(node):
+    node.device = enum(node, "device", "CPU")
+    if node.HasField("test_param"):
+        node.test_param.baseline_device = enum(node.test_param, "baseline_device", "CPU")
+    elif not node.evaluation_criterion:
+        node.test_param.baseline_device = enum(node.test_param, "baseline_device", "CPU")
+        node.test_param.error_func.extend([enum(node.test_param, "error_func", "DIFF1"),
+                                           enum(node.test_param, "error_func", "DIFF2")])
+        node.test_param.error_threshold.extend([0.003, 0.003])
+    # Creating a partial test_param masks evaluation_criterion and tensor thresholds.
+    if node.HasField("test_param") and (not node.test_param.error_func or
+            len(node.test_param.error_func) != len(node.test_param.error_threshold)):
+        raise ValueError(f"Incomplete test_param for {node.op_name}")
 
 
 def generate(source, root, selected, dry_run, text_format):
@@ -84,16 +145,13 @@ def generate(source, root, selected, dry_run, text_format):
             node = Node()
             node.CopyFrom(template)
             configure(node, index)
-            node.device = enum(node, "device", "CPU")
-            node.test_param.baseline_device = enum(node.test_param, "baseline_device", "CPU")
-            if not node.test_param.error_func and not node.evaluation_criterion:
-                node.test_param.error_func.extend([enum(node.test_param, "error_func", "DIFF1"),
-                                                   enum(node.test_param, "error_func", "DIFF2")])
-                node.test_param.error_threshold.extend([0.003, 0.003])
+            evaluation_setup(node)
             # Shape changes invalidate stored expected outputs. Let GTest recompute them.
             for output in node.output:
                 for field in (*DATA_FIELDS, "random_data"):
                     output.ClearField(field)
+            if operator == "fft":
+                fft_reference(node)
             validate(node)
             data = text_format.MessageToString(node).encode("utf-8")
             digest = hashlib.sha256(data).hexdigest()
@@ -108,6 +166,8 @@ def generate(source, root, selected, dry_run, text_format):
                       if field.name.endswith("_param") and field.name not in {"test_param", "handle_param"}}
             row.update(prediction_variant=index, template_upstream_case=original,
                        parameters=params, validation="protobuf_and_shape_checked_device_pending")
+            if operator == "fft":
+                row["reference_backend"] = "python_fp64_direct_dft_rounded_to_fp32"
             rows.append(row)
             fixtures[root / "cases" / relative] = data
         manifests[root / operator / "cases.json"] = json_bytes(rows)

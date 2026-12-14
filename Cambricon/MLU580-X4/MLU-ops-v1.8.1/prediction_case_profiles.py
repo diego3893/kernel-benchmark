@@ -190,9 +190,17 @@ def roi_pool(node, index):
     if hasattr(p, "spatial_scale"):
         p.spatial_scale = 1.0 if index % 2 else 0.5
     if op == "roi_pooling_backward":
-        # Flattened H*W indices, independent of channel count.
-        count = math.prod(node.input[2].shape.dims)
-        literal(node.input[2], [0] * count)
+        # Each argmax must belong to its ROI pooling bin, as in a real forward pass.
+        batch, pooled_h, pooled_w, channels = node.input[2].shape.dims
+        height, width = node.output[0].shape.dims[1:3]
+        scale = p.spatial_scale
+        # Choose integer-scaled endpoints and cover the complete input image.
+        literal(node.input[1], [0, 0, 0, (width - 1) / scale, (height - 1) / scale] * batch)
+        positions = [
+            (math.floor(ph * height / pooled_h) * width + math.floor(pw * width / pooled_w))
+            for _ in range(batch) for ph in range(pooled_h) for pw in range(pooled_w) for _ in range(channels)
+        ]
+        literal(node.input[2], positions)
 
 
 def deform_roi(node, index):
