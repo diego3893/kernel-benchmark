@@ -1,0 +1,31 @@
+{
+  "case_id": "prediction_generate_proposals_v2_04_a1db33b3",
+  "physical_card": 7,
+  "case_sha256": "a1db33b387edd5576ff97756f9ffd8c730a3e7b25da0a5a37933125d1741d784",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "mluUnionXKernelTopKRadixSortOnchip(cnnlDataType_t, void const*, cnnlDataType_t, void const*, unsigned long, long, topkSortType_t, void*, unsigned long, void*, void*, int, bool, bool)[BLOCK]": 1,
+    "void mluOpGenerateProposalsV2Kernel<float>(float const*, int const*, float const*, float const*, float const*, float const*, float*, float*, float*, int*, int*, int, int, float, float, float, bool, int, int, int, int)[BLOCK]": 1
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "mluUnionXKernelTopKRadixSortOnchip(cnnlDataType_t, void const*, cnnlDataType_t, void const*, unsigned long, long, topkSortType_t, void*, unsigned long, void*, void*, int, bool, bool)[BLOCK]": 1,
+    "void mluOpGenerateProposalsV2Kernel<float>(float const*, int const*, float const*, float const*, float const*, float const*, float*, float*, float*, int*, int*, int, int, float, float, float, bool, int, int, int, int)[BLOCK]": 1
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238253996933487/kernels.cnperf-rep": "b56e1dde27da9e2e0cfbb8043cecdcf4fd3d59c4f696ebe6868a940ab87f3e02",
+    "attempt-1797238253996933487/case.xml": "b653b1978da1f2432491cf72f318df62c08d50af348109b7f7704dc565e8fe6d",
+    "attempt-1797238253996933487/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238253996933487/record.log": "e5b7e6e5f209cf7bafa85c33b692c1df2083ff77d2d229553f391f8af036dcbe",
+    "attempt-1797238253996933487/export.log": "0fc4cdee7482c4e8e3b4ac6d977e2376fe72d4f4316b4bb27035c54774fe1559",
+    "attempt-1797238253996933487/timechart/kernels.json": "00ed82c82b615cbb2cf94cd5a4b942ee80e1b0c260bca7aa68f993409e4c4532"
+  }
+}

@@ -1,0 +1,45 @@
+device: CPU
+op_name: "sync_batchnorm_stats"
+input {
+  id: "x"
+  shape {
+    dims: 2
+    dims: 8
+    dims: 8
+    dims: 8
+  }
+  layout: LAYOUT_NHWC
+  dtype: DTYPE_FLOAT
+  random_data {
+    seed: 23
+    lower_bound: 0.125
+    upper_bound: 0.875
+    distribution: UNIFORM
+  }
+}
+output {
+  id: "mean"
+  shape {
+    dims: 8
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "invstd"
+  shape {
+    dims: 8
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+test_param {
+  error_func: DIFF1
+  error_func: DIFF2
+  error_threshold: 0.003
+  error_threshold: 0.003
+  baseline_device: CPU
+}
+sync_batchnorm_stats_param {
+  eps: 1e-05
+}

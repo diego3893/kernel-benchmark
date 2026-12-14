@@ -1,0 +1,35 @@
+{
+  "case_id": "prediction_roiaware_pool3d_forward_09_e2c95a0a",
+  "physical_card": 6,
+  "case_sha256": "e2c95a0a24d7fd5ccab8bddf71b8797f9441b9719994e16433aefd448f7534e9",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "void MLUMultiKernelPtsIdxOfVoxels<float>(int, int, int, int, int, int, int, float const*, float const*, int*)[U1]": 1,
+    "void MLUMultiKernelRoiawarePool3dForward<float>(int, int, int, int, int, int, int, int, float const*, int const*, float*, int*)[U1]": 1,
+    "void MLUTranspose2DSmallBlock<int>(int const*, int*, bool, DimSplit, DimSplit)[U1]": 2,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 3
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "void MLUMultiKernelPtsIdxOfVoxels<float>(int, int, int, int, int, int, int, float const*, float const*, int*)[U1]": 1,
+    "void MLUMultiKernelRoiawarePool3dForward<float>(int, int, int, int, int, int, int, int, float const*, int const*, float*, int*)[U1]": 1,
+    "void MLUTranspose2DSmallBlock<int>(int const*, int*, bool, DimSplit, DimSplit)[U1]": 2,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 3
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238447847804039/kernels.cnperf-rep": "5583b4f6a9762bf481f9dcb6fb9c5ac6f1d0a7196257b2289449ef9327681945",
+    "attempt-1797238447847804039/case.xml": "237f83e80c911221310a09429b920913158b783de603a62770a8fb9430f69462",
+    "attempt-1797238447847804039/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238447847804039/record.log": "378bd1538d82c0fdafae9486054f1e098532b87cc1b7b16764ef41672936dbb0",
+    "attempt-1797238447847804039/export.log": "5d100d4c338aed706b6bf8566f3e1268c2849bc8ca1ec541dd50ab20ffd64748",
+    "attempt-1797238447847804039/timechart/kernels.json": "b0bd9b012df206b37731b71fab7574085e4f1542066f41492a7d40b23e6712a2"
+  }
+}

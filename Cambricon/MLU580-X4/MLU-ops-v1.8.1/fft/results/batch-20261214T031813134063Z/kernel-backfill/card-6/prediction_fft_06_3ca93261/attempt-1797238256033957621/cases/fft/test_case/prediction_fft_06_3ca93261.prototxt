@@ -1,0 +1,169 @@
+device: GPU
+op_name: "fft"
+input {
+  id: "input1"
+  shape {
+    dims: 1
+    dims: 64
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  value_f: 0.42486525
+  value_f: 0.44860578
+  value_f: 0.39243335
+  value_f: -0.4164493
+  value_f: 0.092027225
+  value_f: -0.076252595
+  value_f: 0.03008801
+  value_f: -0.36969706
+  value_f: -0.30800283
+  value_f: -0.055426426
+  value_f: -0.27896082
+  value_f: -0.04496704
+  value_f: -0.47523302
+  value_f: -0.4142259
+  value_f: 0.2100082
+  value_f: -0.07875164
+  value_f: 0.012633924
+  value_f: 0.23420908
+  value_f: -0.14100364
+  value_f: -0.44244546
+  value_f: 0.28310236
+  value_f: 0.08912348
+  value_f: 0.15791272
+  value_f: 0.12099145
+  value_f: 0.47073522
+  value_f: -0.13720748
+  value_f: 0.2597866
+  value_f: -0.13131618
+  value_f: 0.07204678
+  value_f: 0.1605321
+  value_f: -0.1856089
+  value_f: -0.41426387
+  value_f: -0.025933577
+  value_f: 0.217914
+  value_f: 0.0906097
+  value_f: -0.052548442
+  value_f: 0.14237846
+  value_f: -0.31797078
+  value_f: -0.32146004
+  value_f: -0.17658766
+  value_f: 0.3158735
+  value_f: -0.30439216
+  value_f: -0.3856988
+  value_f: -0.4013958
+  value_f: -0.46106684
+  value_f: -0.22443554
+  value_f: 0.07282189
+  value_f: 0.32066318
+  value_f: -0.16919515
+  value_f: -0.13034607
+  value_f: -0.21151568
+  value_f: -0.19521257
+  value_f: 0.2775825
+  value_f: 0.04899347
+  value_f: -0.24158147
+  value_f: -0.39287278
+  value_f: 0.28380907
+  value_f: 0.20714346
+  value_f: 0.32856533
+  value_f: -0.2619736
+  value_f: 0.045479022
+  value_f: 0.41874316
+  value_f: 0.092695735
+  value_f: 0.44546646
+  onchip_dtype: DTYPE_FLOAT
+}
+output {
+  id: "output1"
+  shape {
+    dims: 1
+    dims: 33
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_COMPLEX_FLOAT
+  value_f: -1.4761586
+  value_f: 0.0
+  value_f: 1.6894442
+  value_f: -0.7209211
+  value_f: 3.156925
+  value_f: 4.2179847
+  value_f: 2.675541
+  value_f: 0.42858043
+  value_f: 1.9865656
+  value_f: -0.9203376
+  value_f: 1.6390598
+  value_f: 1.4677579
+  value_f: -0.3428619
+  value_f: -1.3207055
+  value_f: 0.59038424
+  value_f: 0.2565537
+  value_f: 2.5821588
+  value_f: 0.18864618
+  value_f: 0.44827452
+  value_f: 0.15719974
+  value_f: -0.2979392
+  value_f: -2.5285819
+  value_f: 3.0379431
+  value_f: 2.965979
+  value_f: -0.17748806
+  value_f: 1.7182928
+  value_f: -0.12358081
+  value_f: -0.35138333
+  value_f: -1.0074464
+  value_f: -2.2796605
+  value_f: -0.54444593
+  value_f: -1.817278
+  value_f: 1.1120096
+  value_f: -2.6563678
+  value_f: -1.3954613
+  value_f: 0.043805514
+  value_f: 1.4976591
+  value_f: -0.60650617
+  value_f: 0.84843796
+  value_f: 1.1004814
+  value_f: -1.9540756
+  value_f: -2.0159035
+  value_f: -0.7839522
+  value_f: 1.4089224
+  value_f: 1.9595665
+  value_f: 1.2860177
+  value_f: 0.3221794
+  value_f: -0.005542429
+  value_f: -0.52522093
+  value_f: 0.667326
+  value_f: -1.536549
+  value_f: 0.5340182
+  value_f: -1.154606
+  value_f: 1.5770624
+  value_f: 0.24843276
+  value_f: 1.7992421
+  value_f: -1.93518
+  value_f: 1.8009245
+  value_f: 0.65110064
+  value_f: -0.15740995
+  value_f: 0.6326462
+  value_f: -0.99908125
+  value_f: -0.5540271
+  value_f: 0.5632382
+  value_f: 3.1765468
+  value_f: 0.0
+  thresholds {
+    evaluation_threshold: 1e-05
+    evaluation_threshold: 1e-05
+    evaluation_threshold_imag: 1e-05
+    evaluation_threshold_imag: 1e-05
+  }
+}
+evaluation_criterion: DIFF1
+evaluation_criterion: DIFF2
+supported_mlu_platform: MLU370
+handle_param {
+  round_mode: ROUND_OFF_ZERO
+}
+fft_param {
+  rank: 1
+  n: 64
+  direction: 0
+  scale_factor: 1.0
+}

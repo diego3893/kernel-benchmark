@@ -1,0 +1,13 @@
+[
+  "cnperf-cli",
+  "record",
+  "--device_task=kernel",
+  "--device_task_mode=detail",
+  "-o",
+  "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/kernel-backfill/card-6/prediction_focal_loss_sigmoid_forward_02_dcf9525c/attempt-1797238268256426564/kernels.cnperf-rep",
+  "/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/test/mluop_gtest",
+  "--cases_dir=/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/kernel-backfill/card-6/prediction_focal_loss_sigmoid_forward_02_dcf9525c/attempt-1797238268256426564/cases",
+  "--gtest_filter=focal_loss_sigmoid_forward/*",
+  "--perf_repeat=1",
+  "--gtest_output=xml:/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/focal_loss_sigmoid_forward/results/batch-20261214T025639130847Z/kernel-backfill/card-6/prediction_focal_loss_sigmoid_forward_02_dcf9525c/attempt-1797238268256426564/case.xml"
+]

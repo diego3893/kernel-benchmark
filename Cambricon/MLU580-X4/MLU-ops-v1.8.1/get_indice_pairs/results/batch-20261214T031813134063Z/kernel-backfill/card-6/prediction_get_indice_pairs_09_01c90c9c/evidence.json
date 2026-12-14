@@ -1,0 +1,43 @@
+{
+  "case_id": "prediction_get_indice_pairs_09_01c90c9c",
+  "physical_card": 6,
+  "case_sha256": "01c90c9c04473be34c620662ac60f9d6a6ef97d7515c39c03fbf96b75ac95943",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "MLUBlockDefaultGetIndicePairKernel2(void*, int, int)[BLOCK]": 1,
+    "MLUBlockDefaultGetIndicePairKernel3(void*, void*, void*, int, int, int)[BLOCK]": 1,
+    "MLUBlockScatterNdVaaUpdate(void*, void*, void*, int, unsigned long, unsigned long, cnnlDataType_t, unsigned int, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)[U1]": 1,
+    "MLUBlockSubmGetIndicePairKernel1(void*, void*, void*, void*, void*, FilterSpace, InputSpace, OutputSpace, Stride, Dilation, Padding, int, int, int)[BLOCK]": 1,
+    "MLUBlockSubmGetIndicePairKernel2(void*, void*, void*, void*, int, int, int, int)[BLOCK]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 2,
+    "void MLUUnion1TemplateKernelGatherNd<int, int, int, int, int, int, int, int, int, int, int>(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void reduceKernelAdd<int, int, int>(void*, void*, void*, void*, long, long, long, int, int, int, float, float, float, bool, bool, int, int, long, bool, cnnlReduceIndices_t, cnnlIndicesType_t, bool)[U1]": 1
+  },
+  "all_device_kernels": {
+    "MLUBlockDefaultGetIndicePairKernel2(void*, int, int)[BLOCK]": 1,
+    "MLUBlockDefaultGetIndicePairKernel3(void*, void*, void*, int, int, int)[BLOCK]": 1,
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "MLUBlockScatterNdVaaUpdate(void*, void*, void*, int, unsigned long, unsigned long, cnnlDataType_t, unsigned int, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)[U1]": 1,
+    "MLUBlockSubmGetIndicePairKernel1(void*, void*, void*, void*, void*, FilterSpace, InputSpace, OutputSpace, Stride, Dilation, Padding, int, int, int)[BLOCK]": 1,
+    "MLUBlockSubmGetIndicePairKernel2(void*, void*, void*, void*, int, int, int, int)[BLOCK]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 2,
+    "void MLUUnion1TemplateKernelGatherNd<int, int, int, int, int, int, int, int, int, int, int>(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void reduceKernelAdd<int, int, int>(void*, void*, void*, void*, long, long, long, int, int, int, float, float, float, bool, bool, int, int, long, bool, cnnlReduceIndices_t, cnnlIndicesType_t, bool)[U1]": 1
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238297265829995/kernels.cnperf-rep": "53d031ac55e69319fd5bfd271ece47685f0a464cc8f9fef4d59dafb897a115c4",
+    "attempt-1797238297265829995/case.xml": "16c5b6a3d78e7b77350ced6a87179d047372d6c649bf9e19c4c4cc87c4e8cca7",
+    "attempt-1797238297265829995/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238297265829995/record.log": "e0b6ae2ea76d407e27f4fa8c3101b62582a022d63f3272ab83007c38bc5fa9a8",
+    "attempt-1797238297265829995/export.log": "2927b73edd93692a796b9b61864210063b4bc47942280fc5834d70fc5b85f7ed",
+    "attempt-1797238297265829995/timechart/kernels.json": "4ad6cd68aea2174f1439ccc12feee4324f9f3d10424159ae18f2b98853648512"
+  }
+}

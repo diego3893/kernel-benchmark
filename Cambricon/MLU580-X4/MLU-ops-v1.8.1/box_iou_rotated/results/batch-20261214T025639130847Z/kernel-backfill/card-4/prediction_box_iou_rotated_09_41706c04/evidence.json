@@ -1,0 +1,29 @@
+{
+  "case_id": "prediction_box_iou_rotated_09_41706c04",
+  "physical_card": 4,
+  "case_sha256": "41706c04628a5e127965eca44034660f4f1ca3c14b631d21deff0832d8a6bed6",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "MLUKernelBoxIouRotated(float const*, float const*, float*, int, int, int, bool)[U1]": 1
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "MLUKernelBoxIouRotated(float const*, float const*, float*, int, int, int, bool)[U1]": 1
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238207202876414/kernels.cnperf-rep": "b52bce5fcd8b553c50920f8de9eb4d1c1e232399ca6f2102af2559ce0d32b3e3",
+    "attempt-1797238207202876414/case.xml": "73e858ae551566406f1091747cfd2d1d76ce50a8e899f32ba1de172516db4fd6",
+    "attempt-1797238207202876414/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238207202876414/record.log": "1bde52f96dded55e8f51f3f40c1ea8960acc7a8059167cf309e78bb1802814c6",
+    "attempt-1797238207202876414/export.log": "6a865512bb0b5d415085caa00bd817d4cf814868b8eac01c325659b5ea2786a2",
+    "attempt-1797238207202876414/timechart/kernels.json": "3d9513941c295b7c7d023f48e4536796523c277a1c4497b2cd1a9dd5d94c61ec"
+  }
+}

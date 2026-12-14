@@ -1,0 +1,13 @@
+[
+  "cnperf-cli",
+  "record",
+  "--device_task=kernel",
+  "--device_task_mode=detail",
+  "-o",
+  "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sync_batchnorm_backward_reduce/results/batch-20261214T025639130847Z/kernel-backfill/card-6/prediction_sync_batchnorm_backward_reduce_04_5ef6e1f7/attempt-1797238458692416297/kernels.cnperf-rep",
+  "/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/test/mluop_gtest",
+  "--cases_dir=/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sync_batchnorm_backward_reduce/results/batch-20261214T025639130847Z/kernel-backfill/card-6/prediction_sync_batchnorm_backward_reduce_04_5ef6e1f7/attempt-1797238458692416297/cases",
+  "--gtest_filter=sync_batchnorm_backward_reduce/*",
+  "--perf_repeat=1",
+  "--gtest_output=xml:/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sync_batchnorm_backward_reduce/results/batch-20261214T025639130847Z/kernel-backfill/card-6/prediction_sync_batchnorm_backward_reduce_04_5ef6e1f7/attempt-1797238458692416297/case.xml"
+]

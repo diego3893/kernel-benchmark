@@ -1,0 +1,43 @@
+{
+  "case_id": "prediction_dynamic_point_to_voxel_forward_06_18c22fc2",
+  "physical_card": 5,
+  "case_sha256": "18c22fc2861ffa212b9293bd7ec799624ce2710b8ad7f420a308364ef8125d22",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "MLUKernelDynamicPointToVoxelForward(mluOpReduceMode_t, float const*, int, int, int*, int*, int*, int*, float*)[U4]": 1,
+    "MLUKernelMaskFillCoorsForward(int, int*)[U4]": 1,
+    "MLUUnionXKernelSortIndexUniqueDim(cnnlDataType_t, long, long, long, long, int, int, bool, bool, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*)[U4]": 1,
+    "mluBlockCumsumSplitHigher(void*, cnnlDataType_t, unsigned long, unsigned long, unsigned long, bool, bool, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int, void*)[BLOCK]": 1,
+    "void MLUKernelArange<int>(void*, unsigned long, int, int, int, cnnlDataType_t, bool)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 1,
+    "void mlu::commonBoundaryCheckKernel<int>(int const*, unsigned long, int, int, mlu::Message)[U1]": 1,
+    "void mluKernelScatterBlockVaa<true>(void*, void*, void*, IndexStruct, IndexStruct, bool, int, int, cnnlDataType_t)[U1]": 1
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "MLUKernelDynamicPointToVoxelForward(mluOpReduceMode_t, float const*, int, int, int*, int*, int*, int*, float*)[U4]": 1,
+    "MLUKernelMaskFillCoorsForward(int, int*)[U4]": 1,
+    "MLUUnionXKernelSortIndexUniqueDim(cnnlDataType_t, long, long, long, long, int, int, bool, bool, void*, void*, void*, void*, void*, void*, void*, void*, void*, void*)[U4]": 1,
+    "mluBlockCumsumSplitHigher(void*, cnnlDataType_t, unsigned long, unsigned long, unsigned long, bool, bool, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, unsigned int, void*)[BLOCK]": 1,
+    "void MLUKernelArange<int>(void*, unsigned long, int, int, int, cnnlDataType_t, bool)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 1,
+    "void mlu::commonBoundaryCheckKernel<int>(int const*, unsigned long, int, int, mlu::Message)[U1]": 1,
+    "void mluKernelScatterBlockVaa<true>(void*, void*, void*, IndexStruct, IndexStruct, bool, int, int, cnnlDataType_t)[U1]": 1
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238274028754312/kernels.cnperf-rep": "22edab8539641f42931a0fc70afa163d11b386983d88574fabf3852f095fbcb8",
+    "attempt-1797238274028754312/case.xml": "d9d91234ccb60e0bd0746b8e074854a77921a5a5fb7a1bd636775cc13b5a5302",
+    "attempt-1797238274028754312/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238274028754312/record.log": "350cba85d18add6f4ce85a8376d87eb99fc97ab373d23e3d94121283659bbdda",
+    "attempt-1797238274028754312/export.log": "6ee77c7751fd3833a429a9e214a51e67dd9e7985ee1f25c2c01b85de8fc06e71",
+    "attempt-1797238274028754312/timechart/kernels.json": "6a34a435e34d850ff0afff617ed70727e58053fd1ebdb5b086677e95a9fb001d"
+  }
+}

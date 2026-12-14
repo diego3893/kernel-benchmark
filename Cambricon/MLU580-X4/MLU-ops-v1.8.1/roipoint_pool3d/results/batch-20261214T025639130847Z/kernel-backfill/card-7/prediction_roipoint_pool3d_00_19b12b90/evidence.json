@@ -1,0 +1,31 @@
+{
+  "case_id": "prediction_roipoint_pool3d_00_19b12b90",
+  "physical_card": 7,
+  "case_sha256": "19b12b90492dfef75a415d619eb6c047385b0bae2704294106323334df4a1fad",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "void MLUKernelRoipointPool3d<float>(int, int, int, int, int, signed char const*, signed char const*, signed char const*, signed char*, signed char*)[U1]": 1,
+    "void MLUTranspose2DSmallBlock<int>(int const*, int*, bool, DimSplit, DimSplit)[U1]": 2
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "void MLUKernelRoipointPool3d<float>(int, int, int, int, int, signed char const*, signed char const*, signed char const*, signed char*, signed char*)[U1]": 1,
+    "void MLUTranspose2DSmallBlock<int>(int const*, int*, bool, DimSplit, DimSplit)[U1]": 2
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238416377140649/kernels.cnperf-rep": "e4fb73c1e3efd3faf22944b21ffd98e46369ffebb3e47987966cebc5859cc3b7",
+    "attempt-1797238416377140649/case.xml": "ff14f9c7254a1e39c8995de3816e9d963f0da93b20994622a20f489a57f4dd03",
+    "attempt-1797238416377140649/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238416377140649/record.log": "0933b8b2026842df414f0923b06e76e7cf8680232ac21655e54d3743bd13f12d",
+    "attempt-1797238416377140649/export.log": "518e32eaefb5808f7a47aa59e138a9085e59756e76d1ca5835842e576839cee7",
+    "attempt-1797238416377140649/timechart/kernels.json": "f81e36e24a2885d37d5833eb520d2f9a763061a6eebd1c686e74b35e395d6b42"
+  }
+}

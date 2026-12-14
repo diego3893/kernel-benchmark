@@ -1,0 +1,13 @@
+[
+  "cnperf-cli",
+  "record",
+  "--device_task=kernel",
+  "--device_task_mode=detail",
+  "-o",
+  "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/three_interpolate_forward/results/batch-20261214T025639130847Z/kernel-backfill/card-5/prediction_three_interpolate_forward_04_05fec771/attempt-1797238459547306299/kernels.cnperf-rep",
+  "/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/test/mluop_gtest",
+  "--cases_dir=/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/three_interpolate_forward/results/batch-20261214T025639130847Z/kernel-backfill/card-5/prediction_three_interpolate_forward_04_05fec771/attempt-1797238459547306299/cases",
+  "--gtest_filter=three_interpolate_forward/*",
+  "--perf_repeat=1",
+  "--gtest_output=xml:/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/three_interpolate_forward/results/batch-20261214T025639130847Z/kernel-backfill/card-5/prediction_three_interpolate_forward_04_05fec771/attempt-1797238459547306299/case.xml"
+]

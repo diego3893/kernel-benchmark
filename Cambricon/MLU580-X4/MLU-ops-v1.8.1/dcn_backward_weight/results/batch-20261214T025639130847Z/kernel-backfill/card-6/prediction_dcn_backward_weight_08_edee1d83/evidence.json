@@ -1,0 +1,33 @@
+{
+  "case_id": "prediction_dcn_backward_weight_08_edee1d83",
+  "physical_card": 6,
+  "case_sha256": "edee1d83a45cab8883b649f59826986da55314b0f85b2dc9d03bbb7b5e168444",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "void MLUMatMulGepb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, int, int, int, int, int, int, int, float, float, bool, bool)[U1]": 1,
+    "void MluUnion1DcnIm2ColWithRemapDld<float, true, true, true>(float const*, float const*, float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void reduceKernelAdd<float, float, float>(void*, void*, void*, void*, long, long, long, int, int, int, float, float, float, bool, bool, int, int, long, bool, cnnlReduceIndices_t, cnnlIndicesType_t, bool)[U1]": 1
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "void MLUMatMulGepb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, int, int, int, int, int, int, int, float, float, bool, bool)[U1]": 1,
+    "void MluUnion1DcnIm2ColWithRemapDld<float, true, true, true>(float const*, float const*, float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void reduceKernelAdd<float, float, float>(void*, void*, void*, void*, long, long, long, int, int, int, float, float, float, bool, bool, int, int, long, bool, cnnlReduceIndices_t, cnnlIndicesType_t, bool)[U1]": 1
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238222101066764/kernels.cnperf-rep": "87de13a936a954899a3fa44432eb83c8d5fa238bf10c4c63e5628d5196b7f333",
+    "attempt-1797238222101066764/case.xml": "b55bd145ccd2cbf498e95240fd76113ea4da04d0508806aeadeef9531e24c13e",
+    "attempt-1797238222101066764/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238222101066764/record.log": "48d85dbbdbd2e8cba7f9d8c0a8be9cd7ca20333eecbc8004bfec579c415b1c7c",
+    "attempt-1797238222101066764/export.log": "002f2b3d7d489ddcee2472d11011049a3dc4bea9e26d4fdcb4493ae84d1239c8",
+    "attempt-1797238222101066764/timechart/kernels.json": "1450223285937d225e8f4c68f6e07e61d96125afee6f8a8a381e6ad957b92ad7"
+  }
+}

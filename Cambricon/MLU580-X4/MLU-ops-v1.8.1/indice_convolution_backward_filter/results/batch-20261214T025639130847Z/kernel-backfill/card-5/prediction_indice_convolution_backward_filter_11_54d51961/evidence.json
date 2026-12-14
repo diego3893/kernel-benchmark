@@ -1,0 +1,33 @@
+{
+  "case_id": "prediction_indice_convolution_backward_filter_11_54d51961",
+  "physical_card": 5,
+  "case_sha256": "54d519616a84d5f151380d3370ffe8da66599c751845444ea784af2bbfc2bb8d",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "void MLUMatMulGepb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, int, int, int, int, int, int, int, float, float, bool, bool)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 1,
+    "void MLUUnion1TemplateKernelGatherNd<int, int, int, int, int, int, int, int, int, int, int>(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 2
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "void MLUMatMulGepb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, int, int, int, int, int, int, int, float, float, bool, bool)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 1,
+    "void MLUUnion1TemplateKernelGatherNd<int, int, int, int, int, int, int, int, int, int, int>(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 2
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238300286840031/kernels.cnperf-rep": "5b9b027029359d9fcdd5f3bd47320c50dd0b9e3ec042fa23595e7cb39d7a10b5",
+    "attempt-1797238300286840031/case.xml": "08910aa1e7d2a420d768e91896d1b941dae4feaadd8344eb5237c7699674936f",
+    "attempt-1797238300286840031/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238300286840031/record.log": "91a3100f450b27a8d7c5b998059e3deef970f408d51f1def932d06ef2f69bd3d",
+    "attempt-1797238300286840031/export.log": "b1b3fde0adf98df54ab82872db2f18661760d0ce2c36dbfd6c99bdafa152ef1d",
+    "attempt-1797238300286840031/timechart/kernels.json": "56d518da11bcbd3349658e077eb99c0d1a98c2465954b056a11eb2f4fd99bf74"
+  }
+}

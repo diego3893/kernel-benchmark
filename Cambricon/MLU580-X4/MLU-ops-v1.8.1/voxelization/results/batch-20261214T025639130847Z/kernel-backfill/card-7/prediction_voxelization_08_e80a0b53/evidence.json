@@ -1,0 +1,37 @@
+{
+  "case_id": "prediction_voxelization_08_e80a0b53",
+  "physical_card": 7,
+  "case_sha256": "e80a0b539128f038d5ec1b7f4b8c9ffcbb063aaebff082d66940432541b3061b",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "mluAssignVoxelsCoors(float const*, int*, int*, int*, float*, int*, int, int, int)[U1]": 1,
+    "mluCalcPointsPerVoxel(int*, int*, int*, int*, int*, int, int)[BLOCK]": 1,
+    "mluDynamicVoxelize(float const*, float const*, float const*, int*, int, int)[U1]": 1,
+    "mluPoint2Voxel(int*, int*, int*, int, int)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 3
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "mluAssignVoxelsCoors(float const*, int*, int*, int*, float*, int*, int, int, int)[U1]": 1,
+    "mluCalcPointsPerVoxel(int*, int*, int*, int*, int*, int, int)[BLOCK]": 1,
+    "mluDynamicVoxelize(float const*, float const*, float const*, int*, int, int)[U1]": 1,
+    "mluPoint2Voxel(int*, int*, int*, int, int)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 3
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797238524280640302/kernels.cnperf-rep": "d7df11716e735986dd59118abfad2c454c7d98bed68f7db6e62593377bdc0048",
+    "attempt-1797238524280640302/case.xml": "82335edc1d3f4afddbcf8c4ba5f94218a4b91abc6cd77e014e33f7cd8f018538",
+    "attempt-1797238524280640302/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797238524280640302/record.log": "1af9c063b3f4c2913caf57cd0fe0ef95149aa98c9f4eb42904e06cc477f29162",
+    "attempt-1797238524280640302/export.log": "17dfc190e413fac93e9b2a0a6ebfee14ecbf937b308c685eef054ead71d8a15f",
+    "attempt-1797238524280640302/timechart/kernels.json": "083ee0d73ca75a594d4dc82c028caf2facaba76873aadb423b15eba9923d0197"
+  }
+}
