@@ -9,9 +9,11 @@
   "batch_records": 60,
   "batch_records_per_label": 5,
   "manifest": "batch-20261214T031813134063Z/cases.json",
-  "labels": "batch-20261214T031813134063Z/labels.csv",
+  "labels": "batch-20261214T031813134063Z/labels.with-traces.csv",
   "observations": "batch-20261214T031813134063Z/observations.csv",
-  "summary": "batch-20261214T031813134063Z/summary.json",
-  "protocol_complete": false,
-  "protocol_status": "timing_valid_kernel_trace_missing"
+  "summary": "batch-20261214T031813134063Z/summary.with-traces.json",
+  "protocol_complete": true,
+  "protocol_status": "complete",
+  "labels_with_kernel_trace": 12,
+  "trace_collector": "cnperf_activity"
 }
