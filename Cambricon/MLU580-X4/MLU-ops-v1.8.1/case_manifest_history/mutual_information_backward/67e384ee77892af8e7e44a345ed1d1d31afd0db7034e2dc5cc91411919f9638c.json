@@ -1,0 +1,1766 @@
+[
+  {
+    "case_id": "prediction_mutual_information_backward_00_b28fd1e3",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_00_b28fd1e3.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        1,
+        9,
+        8
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        9,
+        9
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        1,
+        9,
+        8
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          9,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          9,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          8,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          9,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "b28fd1e3e44849b42cc9e5a09469105ac9268ff75b57c282908339ce6034c119",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_01_482e4776",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_01_482e4776.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8,
+        17
+      ],
+      [
+        1,
+        9,
+        16
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        9,
+        17
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        8,
+        17
+      ],
+      [
+        1,
+        9,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          8,
+          17
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          9,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          9,
+          17
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          8,
+          17
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          9,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "482e4776b126de5dc3d99bc8d4e66eabeaacb9bc38b489c1f04527c3adabf29b",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_02_4ad3f7ba",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_02_4ad3f7ba.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        16,
+        17
+      ],
+      [
+        1,
+        17,
+        16
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        17,
+        17
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        16,
+        17
+      ],
+      [
+        1,
+        17,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          17
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          17,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          17,
+          17
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          17
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          17,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4ad3f7ba04bca25b189870226d8e30764da39a64aabb4a9b2b2032d92c539e11",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_03_bb884c44",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_03_bb884c44.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        16,
+        25
+      ],
+      [
+        1,
+        17,
+        24
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        17,
+        25
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        16,
+        25
+      ],
+      [
+        1,
+        17,
+        24
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          25
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          17,
+          24
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          17,
+          25
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16,
+          25
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          17,
+          24
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "bb884c445d8a1fd1cf770eb9dac63366e2d2a7a994e0efd65f21802cb0e2d5f1",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_04_5c2c42c2",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_04_5c2c42c2.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        32,
+        33
+      ],
+      [
+        1,
+        33,
+        32
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        33,
+        33
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        32,
+        33
+      ],
+      [
+        1,
+        33,
+        32
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          33
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          33,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          33,
+          33
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          33
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          33,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "5c2c42c288e660acd55390e1f9fbdf820640af65a440fb9c6b3bcb018f12d230",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_05_4bc169aa",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_05_4bc169aa.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        32,
+        41
+      ],
+      [
+        1,
+        33,
+        40
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        33,
+        41
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        32,
+        41
+      ],
+      [
+        1,
+        33,
+        40
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          41
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          33,
+          40
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          33,
+          41
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          41
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          33,
+          40
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4bc169aaa33e3a783f2719e94b3703066b0c69b527582279794022854ba779a4",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_06_ddb48248",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_06_ddb48248.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        64,
+        65
+      ],
+      [
+        1,
+        65,
+        64
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        65,
+        65
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        64,
+        65
+      ],
+      [
+        1,
+        65,
+        64
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          65
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          65,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          65,
+          65
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          65
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          65,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ddb4824813c8ae337f7d38a04f1686f9d4f17c2ea42ca8a980d47fe5faaa0b03",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_07_2560bcb9",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_07_2560bcb9.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        64,
+        73
+      ],
+      [
+        1,
+        65,
+        72
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        65,
+        73
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        64,
+        73
+      ],
+      [
+        1,
+        65,
+        72
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          73
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          65,
+          72
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          65,
+          73
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          73
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          65,
+          72
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2560bcb9a1eef15fa91981f492c320f4c34d36a0e88d51620b474d5bc93574b6",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_08_aadef525",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_08_aadef525.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        128,
+        129
+      ],
+      [
+        1,
+        129,
+        128
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        129,
+        129
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        128,
+        129
+      ],
+      [
+        1,
+        129,
+        128
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          129
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          129,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          129,
+          129
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          129
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          129,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "aadef52567c4ef66cc7c4c5af9be0582e6db9e22d47c21087be460c20948fff3",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_09_d3c98998",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_09_d3c98998.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        128,
+        137
+      ],
+      [
+        1,
+        129,
+        136
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        129,
+        137
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        128,
+        137
+      ],
+      [
+        1,
+        129,
+        136
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          137
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          129,
+          136
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          129,
+          137
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          137
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          129,
+          136
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d3c989988c5ae476611d47212001a7173d6bc53cae6901eecc0264ef89119db8",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_10_23e71ac7",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_10_23e71ac7.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        256,
+        257
+      ],
+      [
+        1,
+        257,
+        256
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        257,
+        257
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        256,
+        257
+      ],
+      [
+        1,
+        257,
+        256
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          257,
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          257,
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          257,
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "23e71ac70bc31dec67e7963a19e2a3f4ab754155bc71f36ceab9afd90a5f15df",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_mutual_information_backward_11_447c2180",
+    "operator": "mutual_information_backward",
+    "case_path": "mutual_information_backward/test_case/prediction_mutual_information_backward_11_447c2180.prototxt",
+    "dtype": "fp32+int64",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        256,
+        265
+      ],
+      [
+        1,
+        257,
+        264
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        257,
+        265
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        1
+      ],
+      [
+        1,
+        256,
+        265
+      ],
+      [
+        1,
+        257,
+        264
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "px",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          265
+        ],
+        "stride": []
+      },
+      {
+        "id": "py",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          257,
+          264
+        ],
+        "stride": []
+      },
+      {
+        "id": "opt_boundary",
+        "dtype": "int64",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "p",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          257,
+          265
+        ],
+        "stride": []
+      },
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "ans_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      },
+      {
+        "id": "px_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          265
+        ],
+        "stride": []
+      },
+      {
+        "id": "py_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          257,
+          264
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpMutualInformationBackward",
+    "source_dir": "kernels/mutual_information/mutual_information_backward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "447c2180aefe0407bc0c98d3bf9903ea085ca6fb5ff9ab78093c93be2f7dbbd8",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+    "parameters": {
+      "mutual_information_backward_param": {
+        "overwrite_ans_grad": true
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

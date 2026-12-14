@@ -1,0 +1,38 @@
+device: CPU
+op_name: "logspace"
+input {
+  id: "NULL"
+  shape {
+    dims: 0
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+}
+output {
+  id: "output1"
+  shape {
+    dims: 16384
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  thresholds {
+    evaluation_threshold: 1e-05
+    evaluation_threshold: 1e-05
+    evaluation_threshold_imag: -1.0
+    evaluation_threshold_imag: -1.0
+  }
+}
+test_param {
+  baseline_device: CPU
+}
+evaluation_criterion: DIFF1
+evaluation_criterion: DIFF2
+handle_param {
+  round_mode: ROUND_OFF_ZERO
+}
+logspace_param {
+  start: 1.0
+  end: 3.0
+  steps: 16384
+  base: 10.0
+}

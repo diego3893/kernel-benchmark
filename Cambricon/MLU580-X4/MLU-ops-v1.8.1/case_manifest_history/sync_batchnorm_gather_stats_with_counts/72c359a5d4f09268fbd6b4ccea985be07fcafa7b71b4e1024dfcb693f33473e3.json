@@ -1,0 +1,383 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "sync_batchnorm_gather_stats_with_counts",
+    "case_path": "sync_batchnorm_gather_stats_with_counts/test_case/case_0.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NC+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        8,
+        8,
+        2048
+      ],
+      [
+        8,
+        2048
+      ],
+      [
+        8,
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        2048
+      ],
+      [
+        2048
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          8,
+          8,
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean_all",
+        "dtype": "fp32",
+        "layout": "NC",
+        "shape": [
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd_all",
+        "dtype": "fp32",
+        "layout": "NC",
+        "shape": [
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "moving_mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "moving_var",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "count_all",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormGatherStatsWithCounts",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_gather_stats_with_counts",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_gather_stats_with_counts/test_case/case_0.prototxt",
+    "case_sha256": "94bf064591d69c5b5bf900b9ec4e956cd623c52f8fddeee608a67b996ba0c1d9"
+  },
+  {
+    "case_id": "case_1",
+    "operator": "sync_batchnorm_gather_stats_with_counts",
+    "case_path": "sync_batchnorm_gather_stats_with_counts/test_case/case_1.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NC+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        8,
+        8,
+        2048
+      ],
+      [
+        8,
+        2048
+      ],
+      [
+        8,
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ],
+      [
+        2048
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          8,
+          8,
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean_all",
+        "dtype": "fp32",
+        "layout": "NC",
+        "shape": [
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd_all",
+        "dtype": "fp32",
+        "layout": "NC",
+        "shape": [
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "moving_mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "moving_var",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "count_all",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "m_mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "m_var",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormGatherStatsWithCounts",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_gather_stats_with_counts",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_gather_stats_with_counts/test_case/case_1.prototxt",
+    "case_sha256": "b1a272dd9a77a1ce3cacac5a5a0849b2a039c44422b7deb97d1d8d9e4d785593"
+  },
+  {
+    "case_id": "case_2",
+    "operator": "sync_batchnorm_gather_stats_with_counts",
+    "case_path": "sync_batchnorm_gather_stats_with_counts/test_case/case_2.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NC+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        8,
+        8,
+        2048
+      ],
+      [
+        8,
+        2048
+      ],
+      [
+        8,
+        2048
+      ],
+      [
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        2048
+      ],
+      [
+        2048
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          8,
+          8,
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "mean_all",
+        "dtype": "fp32",
+        "layout": "NC",
+        "shape": [
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd_all",
+        "dtype": "fp32",
+        "layout": "NC",
+        "shape": [
+          8,
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "count_all",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "mean",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      },
+      {
+        "id": "invstd",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2048
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSyncBatchNormGatherStatsWithCounts",
+    "source_dir": "kernels/sync_batch_norm/sync_batchnorm_gather_stats_with_counts",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_gather_stats_with_counts/test_case/case_2.prototxt",
+    "case_sha256": "2795a13059b5549024488227f79b3f3c935c8805b6571dec797e30cd87be71b2"
+  }
+]

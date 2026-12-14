@@ -1,0 +1,1454 @@
+[
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_00_29215aa4",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_00_29215aa4.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "29215aa44b5225fac69dd80bb0100d76d8afd7ef9cb2c5bd8c480d941009b131",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_01_3575783f",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_01_3575783f.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8
+      ],
+      [
+        8
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3575783f6de19c9415075048a9e73fabd9a93cbb8d0b35b7cb96b3d6d26b1c14",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_02_51be9ca7",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_02_51be9ca7.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "51be9ca726d6892c5278b98ea251e2e94f08d973b40512c9910cf49ae8f1ed14",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_03_c9619afc",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_03_c9619afc.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16,
+        8
+      ],
+      [
+        16,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        16,
+        8
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        16
+      ],
+      [
+        16
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c9619afcb352bae01c3ab3e201e153ba09c31d63de53d62bdf575ebdbd567e07",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_04_1e8389c8",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_04_1e8389c8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32,
+        4
+      ],
+      [
+        32,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        32,
+        4
+      ],
+      [
+        32,
+        3
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1e8389c8ff6967788e834afc6609e391e1183afec2d15964a2021f24fb36919c",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_05_fd98477b",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_05_fd98477b.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        32,
+        8
+      ],
+      [
+        32,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        32,
+        8
+      ],
+      [
+        32,
+        3
+      ],
+      [
+        32
+      ],
+      [
+        32
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "fd98477b86d667e0f8d5c658803400374a4f8ded57308eff9c2380b01aad3c4e",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_06_18c22fc2",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_06_18c22fc2.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        64,
+        4
+      ],
+      [
+        64,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        4
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "18c22fc2861ffa212b9293bd7ec799624ce2710b8ad7f420a308364ef8125d22",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_07_aa6e8ed3",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_07_aa6e8ed3.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        64,
+        8
+      ],
+      [
+        64,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        64,
+        8
+      ],
+      [
+        64,
+        3
+      ],
+      [
+        64
+      ],
+      [
+        64
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "aa6e8ed3b0148bb872273cae50bf8172c75c925fd7e8d7f44b55342de8fcd7d0",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_08_de372ed6",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_08_de372ed6.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        4
+      ],
+      [
+        128,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        4
+      ],
+      [
+        128,
+        3
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "de372ed6984bf60bad77d208f8d2fb6e9eff443ec0486c802449d64b5d30b627",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_09_2892b5ef",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_09_2892b5ef.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        8
+      ],
+      [
+        128,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        8
+      ],
+      [
+        128,
+        3
+      ],
+      [
+        128
+      ],
+      [
+        128
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "2892b5efec42c0587bab5550f58e1d57a0a47675517b5043228381c0c6ca96bd",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_10_90f42991",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_10_90f42991.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        256,
+        4
+      ],
+      [
+        256,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        256,
+        4
+      ],
+      [
+        256,
+        3
+      ],
+      [
+        256
+      ],
+      [
+        256
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "90f4299145de2dfb7be3f39040d3fb052898b46097076f8a157aed86ab1f10f3",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_dynamic_point_to_voxel_forward_11_29041d38",
+    "operator": "dynamic_point_to_voxel_forward",
+    "case_path": "dynamic_point_to_voxel_forward/test_case/prediction_dynamic_point_to_voxel_forward_11_29041d38.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        256,
+        8
+      ],
+      [
+        256,
+        3
+      ]
+    ],
+    "output_shapes": [
+      [
+        256,
+        8
+      ],
+      [
+        256,
+        3
+      ],
+      [
+        256
+      ],
+      [
+        256
+      ],
+      [
+        1
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          3
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "output3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "output4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          256
+        ],
+        "stride": []
+      },
+      {
+        "id": "output5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelForward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_forward",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "29041d388afa4903ffdea58d3f32758989f5e6302194991d07b31efe7a2e3459",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+    "parameters": {
+      "dynamic_point_to_voxel_forward_param": {
+        "reduce_type": "REDUCE_MODE_MEAN"
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

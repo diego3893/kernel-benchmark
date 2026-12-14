@@ -1,0 +1,133 @@
+device: CPU
+op_name: "get_indice_pairs"
+input {
+  id: "input1"
+  shape {
+    dims: 16
+    dims: 4
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_INT32
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 0
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 1
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 2
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 3
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 4
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 5
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 6
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 7
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 8
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 9
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 10
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 11
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 12
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 13
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 14
+  value_l: 0
+  value_l: 1
+  value_l: 1
+  value_l: 15
+}
+output {
+  id: "output1"
+  shape {
+    dims: 16
+    dims: 4
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_INT32
+}
+output {
+  id: "output2"
+  shape {
+    dims: 27
+    dims: 2
+    dims: 16
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_INT32
+}
+output {
+  id: "output3"
+  shape {
+    dims: 27
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_INT32
+}
+test_param {
+  baseline_device: CPU
+}
+evaluation_criterion: DIFF3
+evaluation_threshold: 0.0
+handle_param {
+  round_mode: ROUND_OFF_ZERO
+}
+get_indice_pairs_param {
+  dimnb: 5
+  batch: 1
+  pad: 1
+  pad: 1
+  pad: 1
+  stride: 1
+  stride: 1
+  stride: 1
+  dilation: 1
+  dilation: 1
+  dilation: 1
+  input_space: 4
+  input_space: 4
+  input_space: 18
+  filter_space: 3
+  filter_space: 3
+  filter_space: 3
+  output_space: 4
+  output_space: 4
+  output_space: 18
+  sub_m: 1
+}

@@ -1,0 +1,593 @@
+{
+  "mlu_ops_commit": "9b0c8565f28ba8313cf0e6895133f3c69c305dd3",
+  "operators": {
+    "active_rotated_filter_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/active_rotated_filter_forward/test_case/case0_.prototxt",
+      "validation": "device_pending"
+    },
+    "adam_w": {
+      "cases": 12,
+      "dtype_combinations": [
+        "bf16+fp32"
+      ],
+      "template": null,
+      "validation": "device_pending"
+    },
+    "ball_query": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "bbox_overlaps": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/bbox_overlaps/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "border_align_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/test_case/border_align_backward_1.prototxt",
+      "validation": "device_pending"
+    },
+    "border_align_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_forward/test_case/border_align_forward_0.prototxt",
+      "validation": "device_pending"
+    },
+    "box_iou_rotated": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/box_iou_rotated/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "carafe_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "carafe_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "dcn_backward_data": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_data/test_case/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "dcn_backward_weight": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/test_case/case_hi_16.prototxt",
+      "validation": "device_pending"
+    },
+    "dcn_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_forward/test_case/case_hi_16.prototxt",
+      "validation": "device_pending"
+    },
+    "deform_roi_pool_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/test_case/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "deform_roi_pool_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_forward/test_case/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "diff_iou_rotated_sort_vertices_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "bool+fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/diff_iou_rotated_sort_vertices_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "div": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16",
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/div/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "dynamic_point_to_voxel_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_backward/test_case/case_1.prototxt",
+      "validation": "device_pending"
+    },
+    "dynamic_point_to_voxel_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "fft": {
+      "cases": 12,
+      "dtype_combinations": [
+        "complex_float+fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+      "validation": "device_pending"
+    },
+    "focal_loss_sigmoid_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/focal_loss_sigmoid_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "focal_loss_sigmoid_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/focal_loss_sigmoid_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "generate_proposals_v2": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/generate_proposals_v2/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "get_indice_pairs": {
+      "cases": 12,
+      "dtype_combinations": [
+        "int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/test_cases/case_1.prototxt",
+      "validation": "device_pending"
+    },
+    "indice_convolution_backward_data": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/indice_convolution_backward_data/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "indice_convolution_backward_filter": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": null,
+      "validation": "device_pending"
+    },
+    "indice_convolution_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": null,
+      "validation": "device_pending"
+    },
+    "lgamma": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16",
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "log": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16",
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/log/test_case/log_10_fp16_1.prototxt",
+      "validation": "device_pending"
+    },
+    "logspace": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/logspace/test_case/logspace_data_included_float32_1725532639524.prototxt",
+      "validation": "device_pending"
+    },
+    "masked_col2im_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "masked_im2col_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_im2col_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "moe_dispatch_backward_data": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_data/test_case/case_1_float.prototxt",
+      "validation": "device_pending"
+    },
+    "moe_dispatch_backward_gate": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "moe_dispatch_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_forward/test_case/case_1_float.prototxt",
+      "validation": "device_pending"
+    },
+    "ms_deform_attn_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "mutual_information_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int64"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/test_case/mutual_information_backward.prototxt",
+      "validation": "device_pending"
+    },
+    "mutual_information_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int64"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_forward/test_case/mutual_information_forward.prototxt",
+      "validation": "device_pending"
+    },
+    "nms": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/nms/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "points_in_boxes": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/points_in_boxes/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "poly_nms": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/poly_nms/test_case/case_0_ccw_convex_part_intersect.prototxt",
+      "validation": "device_pending"
+    },
+    "prior_box": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/prior_box/test_case/test_0.prototxt",
+      "validation": "device_pending"
+    },
+    "psamask_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "psamask_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "psroipool_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "psroipool_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_forward/testcase/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "roi_align_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "roi_align_rotated_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_rotated_backward/testcase/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "roi_align_rotated_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_rotated_forward/testcase/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "roi_crop_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "roi_crop_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "roi_pooling_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_pooling_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "roi_pooling_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_pooling_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "roialign_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roialign_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "roiaware_pool3d_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/test_case/case_1_float_avg.prototxt",
+      "validation": "device_pending"
+    },
+    "roiaware_pool3d_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_forward/test_case/case_1_float_max.prototxt",
+      "validation": "device_pending"
+    },
+    "roipoint_pool3d": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "rotated_feature_align_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/test_case/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "rotated_feature_align_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_forward/test_case/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "sqrt_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16",
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "sync_batch_norm_backward_elemt": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batch_norm_backward_elemt/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "sync_batchnorm_backward_elemt_v2": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_backward_elemt_v2/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "sync_batchnorm_backward_reduce": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_backward_reduce/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "sync_batchnorm_elemt": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "sync_batchnorm_gather_stats_with_counts": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_gather_stats_with_counts/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "sync_batchnorm_stats": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_stats/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "three_interpolate_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/three_interpolate_backward/test_case/case_1.prototxt",
+      "validation": "device_pending"
+    },
+    "three_interpolate_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/three_interpolate_forward/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    },
+    "three_nn_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/three_nn_forward/test_case/case0_.prototxt",
+      "validation": "device_pending"
+    },
+    "tin_shift_backward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_backward/test_case/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "tin_shift_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp16+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/test_case/case0.prototxt",
+      "validation": "device_pending"
+    },
+    "voxel_pooling_forward": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": null,
+      "validation": "device_pending"
+    },
+    "voxelization": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": null,
+      "validation": "device_pending"
+    },
+    "yolo_box": {
+      "cases": 12,
+      "dtype_combinations": [
+        "fp32+int32"
+      ],
+      "template": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+      "validation": "device_pending"
+    }
+  }
+}

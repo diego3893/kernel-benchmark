@@ -1,0 +1,1730 @@
+[
+  {
+    "case_id": "prediction_adam_w_00_87847461",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_00_87847461.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ]
+    ],
+    "output_shapes": [
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "87847461c673f0c65a9a1eeae0c853d2a914e5b8b253f3cc03817cd616718dea",
+    "prediction_variant": 0,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.0,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_01_18745561",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_01_18745561.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ]
+    ],
+    "output_shapes": [
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ],
+      [
+        257
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "18745561579a573096b419cc6a336beb7bc5f0ef48b46139c41e62b9ae8d242c",
+    "prediction_variant": 1,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.01,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_02_a04cfb18",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_02_a04cfb18.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ]
+    ],
+    "output_shapes": [
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a04cfb18f1205ae6eb525fd7cfd7ed7638a206c6193fd1dfc67f772a1ee05cd4",
+    "prediction_variant": 2,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.0,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_03_59e72baa",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_03_59e72baa.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ]
+    ],
+    "output_shapes": [
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ],
+      [
+        4096
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "59e72baa3cbcc9f9cda412d7ecac69ddc20a47aebef79cbd1399bfb6483a71f9",
+    "prediction_variant": 3,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.01,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_04_bd949359",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_04_bd949359.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ]
+    ],
+    "output_shapes": [
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "bd949359efea79bd47692ed7f38f38301918d52d88b86df066e794117c4fa8ba",
+    "prediction_variant": 4,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.0,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_05_a6942caa",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_05_a6942caa.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ]
+    ],
+    "output_shapes": [
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ],
+      [
+        16384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a6942caac3a7fda90273949ec5625ea7536d816a3f1bb699c165a57cab208694",
+    "prediction_variant": 5,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.01,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_06_7dee32d3",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_06_7dee32d3.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ]
+    ],
+    "output_shapes": [
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7dee32d3a2493bd7ec26f1cffcb6650883e5cb76f96e92f7560d10ea8eb964ea",
+    "prediction_variant": 6,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.0,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_07_5b0ec61a",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_07_5b0ec61a.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ]
+    ],
+    "output_shapes": [
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ],
+      [
+        65536
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "5b0ec61a31c0e675d96abb59eb4d99abba798e9c52e1dce8d88e10f6db8267d8",
+    "prediction_variant": 7,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.01,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_08_e6255cdb",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_08_e6255cdb.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ]
+    ],
+    "output_shapes": [
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "e6255cdb15bab77abcb6820ed81946631bd38967491c1f2b990c04219b7ab6f0",
+    "prediction_variant": 8,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.0,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_09_c8b51fec",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_09_c8b51fec.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ]
+    ],
+    "output_shapes": [
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ],
+      [
+        262144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c8b51fecd66c77a66181de522cae2be44df4407fd9bb990baa80afe41bc39c04",
+    "prediction_variant": 9,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.01,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_10_3dd115b1",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_10_3dd115b1.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ]
+    ],
+    "output_shapes": [
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3dd115b1e610eba8d85fa4c99f0aa9ed03f2da5ae35acc0dd2abc726ad4dba6f",
+    "prediction_variant": 10,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.0,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_adam_w_11_5be15bd0",
+    "operator": "adam_w",
+    "case_path": "adam_w/test_case/prediction_adam_w_11_5be15bd0.prototxt",
+    "dtype": "bf16+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ]
+    ],
+    "output_shapes": [
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ],
+      [
+        1048576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "grad",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "param",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "param_h",
+        "dtype": "bf16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "momentum",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "velocity",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpAdamW",
+    "source_dir": "kernels/adam_w",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "5be15bd01ad51a785ae4bd13bbcfb734f021f53c19d719d3e11fc41cfca2f07c",
+    "prediction_variant": 11,
+    "template_upstream_case": null,
+    "parameters": {
+      "adamw_param": {
+        "lr": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "bias1": 0.1,
+        "bias2": 0.001,
+        "epsilon": 1e-08,
+        "weight_decay": 0.01,
+        "scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

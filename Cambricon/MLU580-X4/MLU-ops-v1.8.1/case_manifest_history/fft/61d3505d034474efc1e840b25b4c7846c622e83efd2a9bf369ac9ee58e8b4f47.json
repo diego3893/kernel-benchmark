@@ -1,0 +1,746 @@
+[
+  {
+    "case_id": "prediction_fft_00_56c92a8d",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_00_56c92a8d.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        5
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "56c92a8da1523fd63617c43b643475e313025c5398b5bf13ea65d5d607c18d1a",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          8
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_01_aee9cd92",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_01_aee9cd92.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        8
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          8
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "aee9cd92e87e07a36b8e6e813279f83ca604c7ebe48cfdae5f05f049b5bf563b",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          8
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_02_81bd1055",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_02_81bd1055.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "81bd10553ffbd65edf9640686062c88adbcfe08c6b2b11e5db8df03babceccce",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          16
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_03_7d48f653",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_03_7d48f653.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7d48f65315ab66df4dc895ea53184027db405def5f834099a3a9c39c153178fe",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          16
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_04_441b675a",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_04_441b675a.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        17
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          17
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "441b675a33676aac195c184a0eb86cd77582b9fa9ada8e6193cf7cf15d75f71a",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          32
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_05_452ce8e6",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_05_452ce8e6.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        32
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        17
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          32
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          17
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "452ce8e642e07f01b0faeaf62e39590c2141142e4bbf0cbe0bed9966d51a0364",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          32
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_06_a3ba939b",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_06_a3ba939b.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        33
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          33
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a3ba939b99264dee8b6284034f47df82440f22e06d91e35abd07d034bada5781",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          64
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_07_3fa0b55e",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_07_3fa0b55e.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        64
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        33
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          64
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          33
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3fa0b55e61d1c5a79a3d1d8d9c1de3fb3f1c68bb75223f07c6f071f9568b6742",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          64
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_08_441b6d87",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_08_441b6d87.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        65
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          65
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "441b6d87cf2260232f33ea330ba3d9383a9222f645d09e2945d142f5a4b0867e",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          128
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_09_07d706fe",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_09_07d706fe.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        128
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        65
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          128
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          65
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "07d706fe29f4a2ec41a36ae6c09da40003801e1379932ce7c13c449df23d028c",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          128
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_10_c74de1f0",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_10_c74de1f0.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        256
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        129
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          129
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c74de1f0e651c73d01f0a567fad71bcec20545f86debd566e5bdd795cfa36891",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          256
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_fft_11_103916eb",
+    "operator": "fft",
+    "case_path": "fft/test_case/prediction_fft_11_103916eb.prototxt",
+    "dtype": "complex_float+fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        256
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        129
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          256
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "complex_float",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          129
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpExecFFT",
+    "source_dir": "kernels/fft",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "103916ebe7222864251187dbde6029fc20306268a47cbc6be0b80b3a9b8f8264",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/test_case/fft_0.prototxt",
+    "parameters": {
+      "fft_param": {
+        "rank": 1,
+        "n": [
+          256
+        ],
+        "direction": 0,
+        "scale_factor": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

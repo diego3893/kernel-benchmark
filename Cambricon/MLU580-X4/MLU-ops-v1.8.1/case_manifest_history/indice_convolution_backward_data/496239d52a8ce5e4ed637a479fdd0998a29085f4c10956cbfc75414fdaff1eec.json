@@ -1,0 +1,85 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "indice_convolution_backward_data",
+    "case_path": "indice_convolution_backward_data/test_case/case_0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+HWCN",
+    "tile": null,
+    "input_shapes": [
+      [
+        10,
+        100
+      ],
+      [
+        3,
+        3,
+        210,
+        100
+      ],
+      [
+        9,
+        2,
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        10,
+        210
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "out_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          100
+        ],
+        "stride": []
+      },
+      {
+        "id": "filter",
+        "dtype": "fp32",
+        "layout": "HWCN",
+        "shape": [
+          3,
+          3,
+          210,
+          100
+        ],
+        "stride": []
+      },
+      {
+        "id": "indices_pair",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          9,
+          2,
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "in_grad",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          10,
+          210
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpIndiceConvolutionBackwardData",
+    "source_dir": "kernels/sparse_conv/indice_convolution_backward_data",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/indice_convolution_backward_data/test_case/case_0.prototxt",
+    "case_sha256": "78805a3e9d227928193fa40ef253f6ea062f825f5a5499c221ec9953d12d26cc"
+  }
+]

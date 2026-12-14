@@ -1,0 +1,1382 @@
+[
+  {
+    "case_id": "prediction_yolo_box_00_c5395813",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_00_c5395813.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        4
+      ],
+      [
+        3,
+        5,
+        2,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          2,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c53958133f62cc24da676374d1548807993a70d9f86d934935af53640d2b258f",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.5,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_01_0d0c2119",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_01_0d0c2119.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        4
+      ],
+      [
+        3,
+        5,
+        2,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          2,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "0d0c2119791e6d25c38ea65dc1b6d6d92f8d8fea21e70375d0b92de7af1b0e6b",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.1,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_02_924c78dc",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_02_924c78dc.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        9
+      ],
+      [
+        3,
+        5,
+        2,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          3,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "924c78dc08abb7bd8bf5be8fec23a8913513c4d05cade317b0c30055a0dc617d",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.5,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_03_dba97734",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_03_dba97734.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        9
+      ],
+      [
+        3,
+        5,
+        2,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          3,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          9
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "dba97734f6308f8b4037570b319293a91ca6b50d5cb3728181f3f661a8b2c1fa",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.1,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_04_76747e65",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_04_76747e65.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        4,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        16
+      ],
+      [
+        3,
+        5,
+        2,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "76747e65bc6d1975c6cc2a344585b107827f95dab9f5c1437caa3898c9d07261",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.5,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_05_90804979",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_05_90804979.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        4,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        16
+      ],
+      [
+        3,
+        5,
+        2,
+        16
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          4,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "90804979bf355af3b334445cba78c3a12f5b7f4c1ed6db96f938a88b4d8f621b",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.1,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_06_99006ffd",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_06_99006ffd.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        5,
+        5
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        25
+      ],
+      [
+        3,
+        5,
+        2,
+        25
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          5,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          25
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          25
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "99006ffd08c4b446700d6403bdd712c4df51de9ef64f4c557243b7ebd6245329",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.5,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_07_f42759ed",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_07_f42759ed.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        5,
+        5
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        25
+      ],
+      [
+        3,
+        5,
+        2,
+        25
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          5,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          25
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          25
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f42759ed3389bf4dd83ae75229734cffa47a7f3ef63d75fcc7a4807cc4db9117",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.1,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_08_fd5c2299",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_08_fd5c2299.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        6,
+        6
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        36
+      ],
+      [
+        3,
+        5,
+        2,
+        36
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          6,
+          6
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          36
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          36
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "fd5c22994325ae5fabde7085d81280fdf16f362793590875d8ee38dd5aaa1d7e",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.5,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_09_7265ee46",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_09_7265ee46.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        6,
+        6
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        36
+      ],
+      [
+        3,
+        5,
+        2,
+        36
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          6,
+          6
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          36
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          36
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "7265ee467c1d7d7e01041059872db65f4ebc56676a1f12df0890e8d8ad5deb0f",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.1,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_10_cfd667b8",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_10_cfd667b8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        7,
+        7
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        49
+      ],
+      [
+        3,
+        5,
+        2,
+        49
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          7,
+          7
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          49
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          49
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "cfd667b8a91985e2dd52397b79f9385bde3b230270c730e4fa67da56212263a3",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.5,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_yolo_box_11_ac6a2761",
+    "operator": "yolo_box",
+    "case_path": "yolo_box/test_case/prediction_yolo_box_11_ac6a2761.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        35,
+        7,
+        7
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        10
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        5,
+        4,
+        49
+      ],
+      [
+        3,
+        5,
+        2,
+        49
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          35,
+          7,
+          7
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          2
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          10
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          4,
+          49
+        ],
+        "stride": []
+      },
+      {
+        "id": "output2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          3,
+          5,
+          2,
+          49
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpYoloBox",
+    "source_dir": "kernels/yolo_box",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ac6a276176ad87143b9ca6e8e7d2ce26976af089c0806c51de0a6e6789d151dd",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/test_case/case_0.prototxt",
+    "parameters": {
+      "yolo_box_param": {
+        "class_num": 2,
+        "conf_thresh": 0.1,
+        "downsample_ratio": 8,
+        "clip_bbox": true,
+        "scale_x_y": 1.0,
+        "iou_aware": false,
+        "iou_aware_factor": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

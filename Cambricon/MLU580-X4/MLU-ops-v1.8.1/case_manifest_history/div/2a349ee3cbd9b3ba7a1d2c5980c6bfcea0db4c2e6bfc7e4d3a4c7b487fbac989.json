@@ -1,0 +1,77 @@
+[
+  {
+    "case_id": "case_0",
+    "operator": "div",
+    "case_path": "div/test_case/case_0.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        128,
+        7,
+        7,
+        512
+      ],
+      [
+        128,
+        7,
+        7,
+        512
+      ]
+    ],
+    "output_shapes": [
+      [
+        128,
+        7,
+        7,
+        512
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          7,
+          7,
+          512
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          7,
+          7,
+          512
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          128,
+          7,
+          7,
+          512
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDiv",
+    "source_dir": "kernels/div",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/div/test_case/case_0.prototxt",
+    "case_sha256": "b02edbd67df7c4ddd358fa7105aad463d723566e5434fef368fb6b9af3692e27"
+  }
+]

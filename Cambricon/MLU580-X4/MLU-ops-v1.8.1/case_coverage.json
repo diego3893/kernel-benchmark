@@ -1,0 +1,451 @@
+{
+  "mlu_ops_commit": "9b0c8565f28ba8313cf0e6895133f3c69c305dd3",
+  "existing_operators": [
+    "abs",
+    "ms_deform_attn_forward",
+    "nms_rotated",
+    "sqrt"
+  ],
+  "operators": {
+    "active_rotated_filter_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/active_rotated_filter_forward/active_rotated_filter_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "adam_w": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/adam_w/adam_w.cpp",
+      "upstream": 0,
+      "generated": 2,
+      "excluded": {}
+    },
+    "ball_query": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/ball_query/ball_query.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "bbox_overlaps": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/bbox_overlaps/bbox_overlaps.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "border_align_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_backward/border_align_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "border_align_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/border_align_forward/border_align_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "box_iou_rotated": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/box_iou_rotated/box_iou_rotated.cpp",
+      "upstream": 4,
+      "generated": 0,
+      "excluded": {
+        "test/mlu_op_gtest/pb_gtest/src/zoo/box_iou_rotated/test_case/case_zero_element.prototxt": "zero-element early return"
+      }
+    },
+    "carafe_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_backward/carafe_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "carafe_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/carafe_forward/carafe_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "dcn_backward_data": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_data/dcn_backward_data.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "dcn_backward_weight": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_backward_weight/dcn_backward_weight.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "dcn_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_forward/dcn_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "deform_roi_pool_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_backward/deform_roi_pool_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "deform_roi_pool_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/deform_roi_pool_forward/deform_roi_pool_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "diff_iou_rotated_sort_vertices_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/diff_iou_rotated_sort_vertices_forward/diff_iou_rotated_sort_vertices_forward.cpp",
+      "upstream": 5,
+      "generated": 0,
+      "excluded": {}
+    },
+    "div": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/div/div.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "dynamic_point_to_voxel_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_backward/dynamic_point_to_voxel_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "dynamic_point_to_voxel_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_forward/dynamic_point_to_voxel_forward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "fft": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/fft/fft.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "focal_loss_sigmoid_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/focal_loss_sigmoid_backward/focal_loss_sigmoid_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "focal_loss_sigmoid_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/focal_loss_sigmoid_forward/focal_loss_sigmoid_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "generate_proposals_v2": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/generate_proposals_v2/generate_proposals_v2.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "get_indice_pairs": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/get_indice_pairs/get_indice_pairs.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "indice_convolution_backward_data": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/indice_convolution_backward_data/indice_convolution_backward_data.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "indice_convolution_backward_filter": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/indice_convolution_backward_filter/indice_convolution_backward_filter.cpp",
+      "upstream": 0,
+      "generated": 2,
+      "excluded": {}
+    },
+    "indice_convolution_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/indice_convolution_forward/indice_convolution_forward.cpp",
+      "upstream": 0,
+      "generated": 2,
+      "excluded": {}
+    },
+    "lgamma": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/lgamma/lgamma.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "log": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/log/log.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "logspace": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/logspace/logspace.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "masked_col2im_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_col2im_forward/masked_col2im_forward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "masked_im2col_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/masked_im2col_forward/masked_im2col_forward.cpp",
+      "upstream": 3,
+      "generated": 0,
+      "excluded": {}
+    },
+    "moe_dispatch_backward_data": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_data/moe_dispatch_backward_data.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "moe_dispatch_backward_gate": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_backward_gate/moe_dispatch_backward_gate.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "moe_dispatch_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/moe_dispatch_forward/moe_dispatch_forward.cpp",
+      "upstream": 3,
+      "generated": 0,
+      "excluded": {}
+    },
+    "ms_deform_attn_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_backward/ms_deform_attn_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "mutual_information_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_backward/mutual_information_backward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "mutual_information_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/mutual_information_forward/mutual_information_forward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "nms": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/nms/nms.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "points_in_boxes": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/points_in_boxes/points_in_boxes.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "poly_nms": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/poly_nms/poly_nms.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "prior_box": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/prior_box/prior_box.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "psamask_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/psamask_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "psamask_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_forward/psamask_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "psroipool_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/psroipool_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "psroipool_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_forward/psroipool_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roi_align_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_backward/roi_align_backward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roi_align_rotated_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_rotated_backward/roi_align_rotated_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roi_align_rotated_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_align_rotated_forward/roi_align_rotated_forward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roi_crop_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_backward/roi_crop_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roi_crop_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_crop_forward/roi_crop_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roi_pooling_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_pooling_backward/roi_pooling_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roi_pooling_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roi_pooling_forward/roi_pooling_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roialign_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roialign_forward/roialign_forward.cpp",
+      "upstream": 5,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roiaware_pool3d_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_backward/roiaware_pool3d_backward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roiaware_pool3d_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roiaware_pool3d_forward/roiaware_pool3d_forward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "roipoint_pool3d": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/roipoint_pool3d.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "rotated_feature_align_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_backward/rotated_feature_align_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "rotated_feature_align_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/rotated_feature_align_forward/rotated_feature_align_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "sqrt_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/sqrt_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "sync_batch_norm_backward_elemt": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batch_norm_backward_elemt/sync_batch_norm_backward_elemt.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "sync_batchnorm_backward_elemt_v2": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_backward_elemt_v2/sync_batchnorm_backward_elemt_v2.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "sync_batchnorm_backward_reduce": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_backward_reduce/sync_batchnorm_backward_reduce.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "sync_batchnorm_elemt": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_elemt/sync_batchnorm_elemt.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "sync_batchnorm_gather_stats_with_counts": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_gather_stats_with_counts/sync_batchnorm_gather_stats_with_counts.cpp",
+      "upstream": 3,
+      "generated": 0,
+      "excluded": {}
+    },
+    "sync_batchnorm_stats": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/sync_batchnorm_stats/sync_batchnorm_stats.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "three_interpolate_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/three_interpolate_backward/three_interpolate_backward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "three_interpolate_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/three_interpolate_forward/three_interpolate_forward.cpp",
+      "upstream": 2,
+      "generated": 0,
+      "excluded": {}
+    },
+    "three_nn_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/three_nn_forward/three_nn_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "tin_shift_backward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_backward/tin_shift_backward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "tin_shift_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/tin_shift_forward/tin_shift_forward.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    },
+    "voxel_pooling_forward": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/voxel_pooling_forward/voxel_pooling_forward.cpp",
+      "upstream": 0,
+      "generated": 2,
+      "excluded": {}
+    },
+    "voxelization": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/voxelization/voxelization.cpp",
+      "upstream": 0,
+      "generated": 2,
+      "excluded": {}
+    },
+    "yolo_box": {
+      "executor": "test/mlu_op_gtest/pb_gtest/src/zoo/yolo_box/yolo_box.cpp",
+      "upstream": 1,
+      "generated": 0,
+      "excluded": {}
+    }
+  }
+}

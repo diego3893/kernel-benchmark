@@ -1,0 +1,734 @@
+[
+  {
+    "case_id": "prediction_sqrt_backward_00_5f1e1240",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_00_5f1e1240.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        257
+      ],
+      [
+        257
+      ]
+    ],
+    "output_shapes": [
+      [
+        257
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "5f1e1240cfc7308d56fa1d6f3a5cc1956b88c6fd19946dbdd68b2e6ce3b3c240",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_01_acb0ad7f",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_01_acb0ad7f.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        257
+      ],
+      [
+        257
+      ]
+    ],
+    "output_shapes": [
+      [
+        257
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          257
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "acb0ad7f923b99cffe00be12a791feb164021f4bbf91e726164d91bfdf96c206",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_02_0beb58e3",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_02_0beb58e3.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        4096
+      ],
+      [
+        4096
+      ]
+    ],
+    "output_shapes": [
+      [
+        4096
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "0beb58e3f79ff8d51890cfc248d3c3eb3739156a00ed76b7ccbbd407efdec6e5",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_03_a784902b",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_03_a784902b.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        4096
+      ],
+      [
+        4096
+      ]
+    ],
+    "output_shapes": [
+      [
+        4096
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          4096
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a784902bd55046e030085ffbbe2e8e7fb9ea316eb39b63fe6c160ceabcdff09d",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_04_a4ed0a67",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_04_a4ed0a67.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16384
+      ],
+      [
+        16384
+      ]
+    ],
+    "output_shapes": [
+      [
+        16384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a4ed0a67171cb9be3b871994c0984ba7a5b90c775b371bf1da8654dc3cb43e50",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_05_5cbc74d5",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_05_5cbc74d5.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        16384
+      ],
+      [
+        16384
+      ]
+    ],
+    "output_shapes": [
+      [
+        16384
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          16384
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "5cbc74d5f13a579e6acb46b772547f251e7846752486c859e5731274e764addd",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_06_3455d089",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_06_3455d089.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        65536
+      ],
+      [
+        65536
+      ]
+    ],
+    "output_shapes": [
+      [
+        65536
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "3455d0897d470c0050e789b7f0f37b0d88279756ff513abf23619819b1b46de9",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_07_c6625c7a",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_07_c6625c7a.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        65536
+      ],
+      [
+        65536
+      ]
+    ],
+    "output_shapes": [
+      [
+        65536
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          65536
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c6625c7a4579d16a80344006e7512caafd4e3927b792a1d20c8f1e625e63b6b8",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_08_19db6a44",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_08_19db6a44.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        262144
+      ],
+      [
+        262144
+      ]
+    ],
+    "output_shapes": [
+      [
+        262144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "19db6a44172955f7ff16c01d1ae6bdd3a86a336c9da90863946828dd5f8b2510",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_09_14dd3a2a",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_09_14dd3a2a.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        262144
+      ],
+      [
+        262144
+      ]
+    ],
+    "output_shapes": [
+      [
+        262144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          262144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "14dd3a2a5059cf9aa908215d8d0b0813e8a214fa9dc2ea207eaee8b6e4bd44cf",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_10_44bd17fb",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_10_44bd17fb.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1048576
+      ],
+      [
+        1048576
+      ]
+    ],
+    "output_shapes": [
+      [
+        1048576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "44bd17fb257838336e5d1295435172cc385d4b3d0d5d17885c308717e8fcbb13",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_sqrt_backward_11_ab347662",
+    "operator": "sqrt_backward",
+    "case_path": "sqrt_backward/test_case/prediction_sqrt_backward_11_ab347662.prototxt",
+    "dtype": "fp16",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1048576
+      ],
+      [
+        1048576
+      ]
+    ],
+    "output_shapes": [
+      [
+        1048576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp16",
+        "layout": "ARRAY",
+        "shape": [
+          1048576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpSqrtBackward",
+    "source_dir": "kernels/sqrt",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ab3476620ab09ba63735b6a94af41c7ad32a4b7c2b3179b937985f2f6054fd84",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/sqrt_backward/test_case/case_0.prototxt",
+    "parameters": {},
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

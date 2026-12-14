@@ -1,0 +1,1310 @@
+[
+  {
+    "case_id": "prediction_roipoint_pool3d_00_19b12b90",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_00_19b12b90.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        32,
+        3
+      ],
+      [
+        1,
+        32,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        16,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          16,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "19b12b90492dfef75a415d619eb6c047385b0bae2704294106323334df4a1fad",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_01_fb6843ee",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_01_fb6843ee.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        32,
+        3
+      ],
+      [
+        1,
+        32,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        32,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          32,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          32,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "fb6843ee1b02e92a4e5309c528c51c7be87ad05262dc81a5724b8f8d645c408a",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 32
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_02_6f7f1325",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_02_6f7f1325.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        64,
+        3
+      ],
+      [
+        1,
+        64,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        16,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          16,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "6f7f132574f5fd0aa7eba2f995744204ffa320d583dd732942bbc2c4dc224ad1",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_03_ae915c33",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_03_ae915c33.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        64,
+        3
+      ],
+      [
+        1,
+        64,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        32,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          64,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          32,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "ae915c334bd350edd35bed698fa34642068fe6a610e2ec78f7ae29d3b6732145",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 32
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_04_c6f8590e",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_04_c6f8590e.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        128,
+        3
+      ],
+      [
+        1,
+        128,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        16,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          16,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c6f8590e20e1c2ec98b56099b39ec4b1e632bb7b6865df9877997b885c3b3bb1",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_05_f3a676eb",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_05_f3a676eb.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        128,
+        3
+      ],
+      [
+        1,
+        128,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        32,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          128,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          32,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f3a676eb564b18780647276e504943e26c1bdeac3c94e593f52b81b6f26bf41d",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 32
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_06_f49422b7",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_06_f49422b7.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        256,
+        3
+      ],
+      [
+        1,
+        256,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        16,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          16,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f49422b7f571a094e7577fbbe214bb4a094a156f6286e209e01e8961f3f3a505",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_07_b63073e3",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_07_b63073e3.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        256,
+        3
+      ],
+      [
+        1,
+        256,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        32,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          256,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          32,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "b63073e32b4be8c2b73ca8f670cc69ac1a154681052d7f63faeacf3444876c82",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 32
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_08_86159dc6",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_08_86159dc6.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        512,
+        3
+      ],
+      [
+        1,
+        512,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        16,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          512,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          512,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          16,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "86159dc684b907819a302b72e4d8678a042d3dcf18513c02b45ec26bb4786aae",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_09_397a3e40",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_09_397a3e40.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        512,
+        3
+      ],
+      [
+        1,
+        512,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        32,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          512,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          512,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          32,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "397a3e40034e3457467b18c3c76a9c7dfab11743a4f2961060b2e41b20e037c2",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 32
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_10_668b5bc3",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_10_668b5bc3.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        1024,
+        3
+      ],
+      [
+        1,
+        1024,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        16,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          1024,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          1024,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          16,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "668b5bc3b26ab70a3a77c8be2626585adb17d9e72eac601faea892a7fb9104cd",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 16
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_roipoint_pool3d_11_42ba9a05",
+    "operator": "roipoint_pool3d",
+    "case_path": "roipoint_pool3d/test_case/prediction_roipoint_pool3d_11_42ba9a05.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        1024,
+        3
+      ],
+      [
+        1,
+        1024,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        32,
+        11
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "points",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          1024,
+          3
+        ],
+        "stride": []
+      },
+      {
+        "id": "point_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          1024,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "boxes3d",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          7
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "pooled_features",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4,
+          32,
+          11
+        ],
+        "stride": []
+      },
+      {
+        "id": "pooled_empty_flag",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1,
+          4
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpRoiPointPool3d",
+    "source_dir": "kernels/roipoint_pool3d",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "42ba9a05d46b96af01d9e4655e4841bb941b047d1b4927cb590b4f7787440047",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/roipoint_pool3d/test_case/case_0.prototxt",
+    "parameters": {
+      "roipoint_pool3d_param": {
+        "num_sampled_points": 32
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

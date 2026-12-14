@@ -1,0 +1,104 @@
+device: CPU
+op_name: "prior_box"
+input {
+  id: "input1"
+  shape {
+    dims: 2
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  position: 0
+  scale: 1.0
+  value_f: 7.865464
+  value_f: 147.88521
+  offset: 0
+}
+input {
+  id: "input2"
+  shape {
+    dims: 3
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  position: 0
+  scale: 1.0
+  value_f: 1.0
+  value_f: 8.517177
+  value_f: 0.11741
+  offset: 0
+}
+input {
+  id: "input3"
+  shape {
+    dims: 4
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  position: 0
+  scale: 1.0
+  value_f: 0.431075
+  value_f: 0.590221
+  value_f: 0.258366
+  value_f: 0.276392
+  offset: 0
+}
+input {
+  id: "input4"
+  shape {
+    dims: 2
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  position: 0
+  scale: 1.0
+  value_f: 222.03575
+  value_f: 235.47624
+  offset: 0
+}
+output {
+  id: "output"
+  shape {
+    dims: 3
+    dims: 2
+    dims: 8
+    dims: 4
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  position: 0
+  scale: 1.0
+  offset: 0
+}
+output {
+  id: "var"
+  shape {
+    dims: 3
+    dims: 2
+    dims: 8
+    dims: 4
+  }
+  layout: LAYOUT_ARRAY
+  dtype: DTYPE_FLOAT
+  position: 0
+  scale: 1.0
+  offset: 0
+}
+test_param {
+  error_func: DIFF1
+  error_func: DIFF2
+  error_threshold: 0.003
+  error_threshold: 0.003
+  baseline_device: CPU
+}
+prior_box_param {
+  height: 3
+  width: 2
+  im_height: 300
+  im_width: 300
+  flip: true
+  clip: true
+  step_w: 150.0
+  step_h: 100.0
+  offset: 0.5
+  min_max_aspect_ratios_order: true
+}

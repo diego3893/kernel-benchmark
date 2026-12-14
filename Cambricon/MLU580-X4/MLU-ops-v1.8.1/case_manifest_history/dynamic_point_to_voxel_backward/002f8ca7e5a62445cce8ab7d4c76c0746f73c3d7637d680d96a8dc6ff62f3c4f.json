@@ -1,0 +1,115 @@
+[
+  {
+    "case_id": "case_1",
+    "operator": "dynamic_point_to_voxel_backward",
+    "case_path": "dynamic_point_to_voxel_backward/test_case/case_1.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY",
+    "tile": null,
+    "input_shapes": [
+      [
+        34,
+        5
+      ],
+      [
+        34,
+        5
+      ],
+      [
+        34,
+        5
+      ],
+      [
+        34
+      ],
+      [
+        34
+      ],
+      [
+        1
+      ]
+    ],
+    "output_shapes": [
+      [
+        34,
+        5
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          34,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          34,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          34,
+          5
+        ],
+        "stride": []
+      },
+      {
+        "id": "input4",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          34
+        ],
+        "stride": []
+      },
+      {
+        "id": "input5",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          34
+        ],
+        "stride": []
+      },
+      {
+        "id": "input6",
+        "dtype": "int32",
+        "layout": "ARRAY",
+        "shape": [
+          1
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          34,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDynamicPointToVoxelBackward",
+    "source_dir": "kernels/dynamic_point_to_voxel/dynamic_point_to_voxel_backward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dynamic_point_to_voxel_backward/test_case/case_1.prototxt",
+    "case_sha256": "36290366f321be3b6757d2bb8b893b02b8f3566b8d6ac49d85bd81c061f6411f"
+  }
+]

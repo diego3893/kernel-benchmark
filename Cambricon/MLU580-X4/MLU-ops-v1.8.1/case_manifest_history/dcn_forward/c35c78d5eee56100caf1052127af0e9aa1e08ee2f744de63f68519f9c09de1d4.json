@@ -1,0 +1,125 @@
+[
+  {
+    "case_id": "case_hi_16",
+    "operator": "dcn_forward",
+    "case_path": "dcn_forward/test_case/case_hi_16.prototxt",
+    "dtype": "fp32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        16,
+        16,
+        300
+      ],
+      [
+        1,
+        16,
+        16,
+        36
+      ],
+      [
+        1,
+        16,
+        16,
+        18
+      ],
+      [
+        300,
+        3,
+        3,
+        100
+      ],
+      [
+        300
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        16,
+        16,
+        300
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          300
+        ],
+        "stride": []
+      },
+      {
+        "id": "offset",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          36
+        ],
+        "stride": []
+      },
+      {
+        "id": "mask",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          18
+        ],
+        "stride": []
+      },
+      {
+        "id": "weight",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          300,
+          3,
+          3,
+          100
+        ],
+        "stride": []
+      },
+      {
+        "id": "bias",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          300
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          16,
+          16,
+          300
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpDCNForward",
+    "source_dir": "kernels/deform_conv/dcn_forward",
+    "case_origin": "upstream",
+    "upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/dcn_forward/test_case/case_hi_16.prototxt",
+    "case_sha256": "30c370879564b764d3f1bd81aa0acae81b29bc38ac3071042ec22699e1abfade"
+  }
+]

@@ -1,0 +1,806 @@
+[
+  {
+    "case_id": "prediction_psamask_backward_00_a668f645",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_00_a668f645.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "a668f645d2c6c74cfe5d845bd3410d325c7bfc374ebec0977a93706f364a8c12",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_01_53a7ced1",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_01_53a7ced1.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        1,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        1,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          1,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "53a7ced199057dfd3ebb0d0f97a102c83061b0511cabb4b5c0e226219038466b",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_02_dec78903",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_02_dec78903.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "dec78903cd30d7a7843a199304b377b56bb927a2d7a0c8a374ba1a71ad0ec153",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_03_31409e1f",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_03_31409e1f.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "31409e1f82980135a52f5cf6f67c771f1c54e88daddd8f32b48f52d1458f2fb8",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_04_fe156ae5",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_04_fe156ae5.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          3,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          3,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "fe156ae595a132469ef3937145842373d0350f9932ffc7b9809403adcc1155fa",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_05_93d85a7a",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_05_93d85a7a.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        3,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        3,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          3,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          3,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "93d85a7a5b1aa013ec67101855d50c33767c3a1b7f6ef10492fdd7ffd0da59b6",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_06_09136cd0",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_06_09136cd0.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        4,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        4,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          4,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          4,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "09136cd078763f58fe5e1e66889586383f705a600bd96b69461d02ba5074ab40",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_07_4c55bbad",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_07_4c55bbad.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        4,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        4,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          4,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          4,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4c55bbad1a5f52fca33c31644c7da1dab23ae44956e093968c39c6ed9d99a2bc",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_08_c78939e5",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_08_c78939e5.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        5,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        5,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          5,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          5,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "c78939e5615d0128b5af7e75ec625a1129f053b4337117e3bab97ae860f864b9",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_09_8cc571a0",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_09_8cc571a0.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        5,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        5,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          5,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          5,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "8cc571a0c007956b18729307f46a26a4d388f7fd54f18bf31dd0b3e0f37a425f",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_10_4cec051b",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_10_4cec051b.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        6,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        6,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          6,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          6,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4cec051b132a7e28ecbea610a85fb30a3501dfbb2f51d7502f2938c860afd406",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psamask_backward_11_97991e0a",
+    "operator": "psamask_backward",
+    "case_path": "psamask_backward/test_case/prediction_psamask_backward_11_97991e0a.prototxt",
+    "dtype": "fp32",
+    "layout": "NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        6,
+        4,
+        4,
+        16
+      ]
+    ],
+    "output_shapes": [
+      [
+        6,
+        4,
+        4,
+        9
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          6,
+          4,
+          4,
+          16
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          6,
+          4,
+          4,
+          9
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsamaskBackward",
+    "source_dir": "kernels/psamask",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "97991e0a1755ea1d697102d2acbddbccfdfe71a01fce3463d4ed3013d3cd6a01",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psamask_backward/test_case/case_0.prototxt",
+    "parameters": {
+      "psamask_backward_param": {
+        "h_mask": 3,
+        "w_mask": 3,
+        "psa_type": 1
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]

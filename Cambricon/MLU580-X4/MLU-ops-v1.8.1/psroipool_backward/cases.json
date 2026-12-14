@@ -1,0 +1,1202 @@
+[
+  {
+    "case_id": "prediction_psroipool_backward_00_0b07d82b",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_00_0b07d82b.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        4
+      ],
+      [
+        2,
+        3,
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        36
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          36
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "0b07d82b9ea08d24f6bda1fa8154f1d34beb70a404f4d2d860f2ce4986ca284e",
+    "prediction_variant": 0,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 4,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_01_653d0e61",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_01_653d0e61.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        4
+      ],
+      [
+        2,
+        3,
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        36
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          4
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          36
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "653d0e61feed43b6ab23a2506821a331043751cb4b6dad485840cf72154e12f8",
+    "prediction_variant": 1,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 4,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_02_9cd41d34",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_02_9cd41d34.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        8
+      ],
+      [
+        2,
+        3,
+        3,
+        8
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        72
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          72
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "9cd41d343259ea0021cc2cff7f9961547f16e1aa474e59f5d3654750f147f9da",
+    "prediction_variant": 2,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 8,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_03_fa2737b0",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_03_fa2737b0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        8
+      ],
+      [
+        2,
+        3,
+        3,
+        8
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        72
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          8
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          72
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "fa2737b0a50abb47628908e94b005b3f370e388984d1dc7a01cd9f686a4cfbbd",
+    "prediction_variant": 3,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 8,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_04_1a2218a4",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_04_1a2218a4.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        16
+      ],
+      [
+        2,
+        3,
+        3,
+        16
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "1a2218a4f8046d92c8f61fae6ef5fa0f92869286374aeff372d47c4231140a81",
+    "prediction_variant": 4,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 16,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_05_d03a90c8",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_05_d03a90c8.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        16
+      ],
+      [
+        2,
+        3,
+        3,
+        16
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        144
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          16
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          144
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "d03a90c83a7b5a80efb68370d38514132bae869d1dd537178259545f209766fb",
+    "prediction_variant": 5,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 16,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_06_f25b6bd2",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_06_f25b6bd2.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        32
+      ],
+      [
+        2,
+        3,
+        3,
+        32
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        288
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          288
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "f25b6bd2796961ae79b2163772f92e481219d572a146949b1d96a8536aa0c924",
+    "prediction_variant": 6,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 32,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_07_4f1c40b0",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_07_4f1c40b0.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        32
+      ],
+      [
+        2,
+        3,
+        3,
+        32
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        288
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          32
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          288
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "4f1c40b0b3b645a5177bbafcbc11f61fb8760da5bd2728ae1e43ce5793512e2b",
+    "prediction_variant": 7,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 32,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_08_017c0aae",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_08_017c0aae.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        64
+      ],
+      [
+        2,
+        3,
+        3,
+        64
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "017c0aae7d25622c0fa59fc0b6786e1cdf4024ae184c3fd16bc75c9f14a9728a",
+    "prediction_variant": 8,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 64,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_09_fbe9f678",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_09_fbe9f678.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        64
+      ],
+      [
+        2,
+        3,
+        3,
+        64
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        576
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          64
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          576
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "fbe9f6788802bff62c3d7c869d7c06ba1a53d953ef95a12e111b9afd8c42a2a9",
+    "prediction_variant": 9,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 64,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_10_09a9f0ba",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_10_09a9f0ba.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        128
+      ],
+      [
+        2,
+        3,
+        3,
+        128
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        1152
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          1152
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "09a9f0bab90e6263f1068be49b1d49ccd1d53fffb69433bbf6867f0d04c03909",
+    "prediction_variant": 10,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 128,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 1.0
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  },
+  {
+    "case_id": "prediction_psroipool_backward_11_896f1cd1",
+    "operator": "psroipool_backward",
+    "case_path": "psroipool_backward/test_case/prediction_psroipool_backward_11_896f1cd1.prototxt",
+    "dtype": "fp32+int32",
+    "layout": "ARRAY+NHWC",
+    "tile": null,
+    "input_shapes": [
+      [
+        2,
+        3,
+        3,
+        128
+      ],
+      [
+        2,
+        3,
+        3,
+        128
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "output_shapes": [
+      [
+        2,
+        5,
+        5,
+        1152
+      ]
+    ],
+    "inputs": [
+      {
+        "id": "input1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input2",
+        "dtype": "int32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          3,
+          3,
+          128
+        ],
+        "stride": []
+      },
+      {
+        "id": "input3",
+        "dtype": "fp32",
+        "layout": "ARRAY",
+        "shape": [
+          2,
+          5
+        ],
+        "stride": []
+      }
+    ],
+    "outputs": [
+      {
+        "id": "output1",
+        "dtype": "fp32",
+        "layout": "NHWC",
+        "shape": [
+          2,
+          5,
+          5,
+          1152
+        ],
+        "stride": []
+      }
+    ],
+    "api": "mluOpPsRoiPoolBackward",
+    "source_dir": "kernels/psroipool",
+    "case_origin": "generated",
+    "upstream_case": null,
+    "case_sha256": "896f1cd1cc29937f914dddccf799d89f5043c5f88a1074d6075277581270097a",
+    "prediction_variant": 11,
+    "template_upstream_case": "test/mlu_op_gtest/pb_gtest/src/zoo/psroipool_backward/testcase/case0.prototxt",
+    "parameters": {
+      "psroipool_backward_param": {
+        "output_dim": 128,
+        "pooled_height": 3,
+        "pooled_width": 3,
+        "spatial_scale": 0.5
+      }
+    },
+    "validation": "protobuf_and_shape_checked_device_pending"
+  }
+]
