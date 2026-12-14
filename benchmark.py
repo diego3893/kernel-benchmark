@@ -4,6 +4,7 @@
 import argparse
 import csv
 import json
+import math
 import os
 import re
 import subprocess
@@ -61,7 +62,8 @@ def has_kernel_trace(row):
         return False
     if isinstance(trace, dict):
         return bool(trace) and all(isinstance(name, str) and name.strip() and
-                                  isinstance(count, (int, float)) and count > 0
+                                  isinstance(count, (int, float)) and not isinstance(count, bool)
+                                  and math.isfinite(count) and count > 0
                                   for name, count in trace.items())
     if isinstance(trace, list):
         return bool(trace) and all(isinstance(entry, dict) and isinstance(entry.get("kernel"), str)
@@ -110,8 +112,9 @@ def command(*args, env):
     subprocess.run([str(arg) for arg in args], check=True, env=env)
 
 
-def record_index(job, output, cases, devices, batches, observations):
-    with (output / "labels.csv").open(encoding="utf-8", newline="") as stream:
+def validate_records(job, output, cases, devices, batches, observations, *,
+                     labels_name="labels.csv", require_trace=True):
+    with (output / labels_name).open(encoding="utf-8", newline="") as stream:
         labels = list(csv.DictReader(stream))
     if not labels:
         raise ValueError(f"No valid labels in {output}")
@@ -120,7 +123,7 @@ def record_index(job, output, cases, devices, batches, observations):
     actual = {(row["case_id"], row[device_field]) for row in labels if row["correctness"] == "passed"}
     if actual != expected or len(labels) != len(expected):
         raise ValueError(f"Incomplete labels in {output}")
-    if job.backend == "mluops":
+    if job.backend == "mluops" and require_trace:
         missing = [row["case_id"] for row in labels if not has_kernel_trace(row)]
         if missing:
             raise ValueError(f"Missing actual kernel traces for {len(missing)} labels in {output}. "
@@ -134,23 +137,36 @@ def record_index(job, output, cases, devices, batches, observations):
     count = len(rows)
     if recorded != expected_batches or count != len(expected_batches):
         raise ValueError(f"Incomplete observations in {output}")
+    return labels, count
+
+
+def record_index(job, output, cases, devices, batches, observations, *, labels_name="labels.csv"):
+    labels, count = validate_records(job, output, cases, devices, batches, observations,
+                                     labels_name=labels_name)
     index = {
         "run_id": output.name, "operation": job.name, "cases": len(cases), "physical_cards": devices,
         "valid_labels": len(labels), "batch_records": count, "batch_records_per_label": batches,
-        "manifest": "cases.json", "labels": "labels.csv", "observations": observations,
+        "manifest": "cases.json", "labels": labels_name, "observations": observations,
     }
-    summary = output / "summary.json"
+    summary_name = "summary.with-traces.json" if labels_name == "labels.with-traces.csv" else "summary.json"
+    summary = output / summary_name
     if not summary.is_file():
         data = {"cases": len(cases), "valid_labels": len(labels), "observations": count}
         summary.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    index["summary"] = "summary.json"
+    index["summary"] = summary_name
+    if job.backend == "mluops":
+        index.update(protocol_complete=True, protocol_status="complete", labels_with_kernel_trace=len(labels))
+        sources = {row["kernel_trace_source"] for row in labels}
+        if len(sources) == 1:
+            index["trace_collector"] = sources.pop()
     save_index(output / "index.json", index)
     official = output.parent / "official.json"
     official_index = dict(index)
     for key in ("manifest", "labels", "observations", "summary"):
         if key in index:
             official_index[key] = f"{output.name}/{index[key]}"
-    save_index(official, official_index, exclusive=True, staging=output / ".official.json")
+    same_run = official.is_file() and read_json(official).get("run_id") == output.name
+    save_index(official, official_index, exclusive=not same_run, staging=output / ".official.json")
 
 
 def save_index(path, index, *, exclusive=False, staging=None):
@@ -170,8 +186,24 @@ def save_index(path, index, *, exclusive=False, staging=None):
         staged.unlink(missing_ok=True)
 
 
+def mlu_trace_command(request, env):
+    env_file = env.get("BENCH_ENV", str(Path(env["BENCH_WORKSPACE"]) / "env.sh"))
+    # Pass paths as positional arguments, including workspaces containing spaces.
+    command("bash", "-c", 'set -e; if [ -f "$1" ]; then source "$1"; fi; shift; '
+            'command -v cnperf-cli >/dev/null; exec "$@"', "benchmark-trace", env_file, *request, env=env)
+
+
+def trace_mlu_run(output, devices, env, *, probe=False):
+    request = ["python3", MLUOPS / "backfill_kernel_traces.py", "--workspace", env["BENCH_WORKSPACE"],
+               "--devices", *devices, "--run-dir", output]
+    if probe:
+        request.append("--probe")
+    mlu_trace_command(request, env)
+
+
 def run_job(job, platform, run_id, devices, cases, env):
     output = job.path / "results" / run_id
+    labels_name = "labels.csv"
     if platform.startswith("a100"):
         batches = 10 if platform == "a100-40gb" else 5
         env = dict(env, DEVICE_INDEX=str(devices[0]), BENCH_BATCHES=str(batches))
@@ -179,15 +211,14 @@ def run_job(job, platform, run_id, devices, cases, env):
         command("python3", CUDA / "summarize.py", output, "--batches", batches, env=env)
     elif job.backend == "mluops":
         batches = 5
-        known_trace = job.name in {"abs", "sqrt", "nms_rotated", "ms_deform_attn_forward"}
         env = dict(env, OPERATOR=job.name, RUN_ID=run_id, REQUIRE_IDLE="1", BATCHES="5", REPEAT="100",
-                   WARMUP_REPEAT="50", TRACE_KERNELS="0" if known_trace else "1",
+                   WARMUP_REPEAT="50", TRACE_KERNELS="0",
                    DEVICES=" ".join(map(str, devices)))
+        mlu_trace_command(["true"], env)  # Fail before timing if CNPerf is unavailable.
         command("bash", MLUOPS / "run.sh", env=env)
-        if known_trace:
-            for card in devices:
-                command("bash", MLUOPS / "trace_dispatch.sh", output, env=dict(env, TRACE_CARD=str(card)))
-            command("python3", MLUOPS / "summarize.py", output, env=env)
+        validate_records(job, output, cases, devices, batches, "observations.csv", require_trace=False)
+        trace_mlu_run(output, devices, env)
+        labels_name = "labels.with-traces.csv"
     else:
         batches = 5
         env["BENCH_ENV"] = env.get("BENCH_FLAGGEMS_ENV", str(Path(env["BENCH_WORKSPACE"]) / "env-flaggems.sh"))
@@ -198,7 +229,7 @@ def run_job(job, platform, run_id, devices, cases, env):
         command("python3", MLU / "FlagGems" / "summarize.py", output, env=env)
     observations = ("observations.jsonl" if platform == "mlu580-x4" and job.backend == "flaggems"
                     else "observations.csv")
-    record_index(job, output, cases, devices, batches, observations)
+    record_index(job, output, cases, devices, batches, observations, labels_name=labels_name)
 
 
 def run_pending(pending, args, env):
@@ -251,23 +282,54 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Show the job plan without using devices or writing files")
     parser.add_argument("--trace-only", action="store_true", help="Backfill MLU kernel evidence while preserving timing batches")
     parser.add_argument("--trace-probe", action="store_true", help="With --trace-only, validate one case before full collection")
+    parser.add_argument("--trace-run", type=Path,
+                        help="With --trace-only, finish traces for one existing MLU-OPS run directory without retiming")
     args = parser.parse_args()
     if args.trace_probe and not args.trace_only:
         parser.error("--trace-probe requires --trace-only")
+    if args.trace_run and not args.trace_only:
+        parser.error("--trace-run requires --trace-only")
+    if args.devices and (len(set(args.devices)) != len(args.devices) or any(card < 0 for card in args.devices)):
+        parser.error("Supply distinct, nonnegative physical card IDs")
+    if args.platform == "mlu580-x4" and args.devices and any(card > 7 for card in args.devices):
+        parser.error("MLU580-X4 physical card IDs must be within 0–7")
     if args.trace_only:
         if args.platform != "mlu580-x4" or not args.devices:
             parser.error("--trace-only requires --platform mlu580-x4 and --devices")
         if args.dry_run or args.build or args.all or args.replicate_mlu:
             parser.error("--trace-only collects evidence from the existing archived runs")
-        request = [sys.executable, str(MLUOPS / "backfill_kernel_traces.py"),
-                   "--workspace", str(args.workspace), "--devices", *map(str, args.devices)]
+        env = dict(os.environ, BENCH_WORKSPACE=str(args.workspace.resolve()))
+        if args.trace_run:
+            output = args.trace_run.resolve()
+            matches = [job for job in jobs_for(args.platform)
+                       if job.backend == "mluops" and output.parent == (job.path / "results").resolve()]
+            if len(matches) != 1:
+                parser.error("--trace-run must name a configured MLU-OPS operator's results/<run-id> directory")
+            job = matches[0]
+            if args.operator and set(args.operator) != {job.key}:
+                parser.error("--operator must match --trace-run")
+            cases = read_json(output / "cases.json")
+            protocol = dict(line.split("=", 1) for line in (output / "protocol.txt").read_text().splitlines())
+            devices = list(map(int, protocol["devices"].split()))
+            batches = int(protocol["batches"])
+            if not set(devices).issubset(args.devices):
+                parser.error("--devices must include all original physical cards for --trace-run")
+            validate_records(job, output, cases, devices, batches, "observations.csv", require_trace=False)
+            trace_mlu_run(output, devices, env, probe=args.trace_probe)
+            if not args.trace_probe:
+                record_index(job, output, cases, devices, batches, "observations.csv",
+                             labels_name="labels.with-traces.csv")
+            return 0
+        request = ["python3", MLUOPS / "backfill_kernel_traces.py",
+                   "--workspace", args.workspace.resolve(), "--devices", *args.devices]
         for selected in args.operator or []:
             if not selected.startswith("mluops/"):
                 parser.error("--trace-only operator selection must use mluops/<name>")
             request.extend(["--operator", selected.split("/", 1)[1]])
         if args.trace_probe:
             request.append("--probe")
-        return subprocess.run(request).returncode
+        mlu_trace_command(request, env)
+        return 0
     if args.replicate_mlu and args.platform != "mlu580-x4":
         parser.error("--replicate-mlu requires --platform mlu580-x4")
     jobs = jobs_for(args.platform)
@@ -275,8 +337,6 @@ def main():
         parser.error(f"Unconfigured operators for {args.platform}: {', '.join(sorted(missing))}")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run_id):
         parser.error("Use letters, digits, underscores or hyphens in --run-id")
-    if args.devices and (len(set(args.devices)) != len(args.devices) or any(card < 0 for card in args.devices)):
-        parser.error("Supply distinct, nonnegative physical card IDs")
 
     pending = []
     for job in jobs:
@@ -294,8 +354,6 @@ def main():
         return 0
     if not args.devices or (args.platform.startswith("a100") and len(args.devices) != 1):
         parser.error("Supply --devices (exactly one physical card for A100)")
-    if args.platform == "mlu580-x4" and any(card > 7 for card in args.devices):
-        parser.error("MLU580-X4 physical card IDs must be within 0–7")
     for job, _ in pending:
         if (job.path / "results" / args.run_id).exists():
             parser.error(f"Run already exists for {job.key}. Choose a new --run-id.")
@@ -317,4 +375,8 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(1)

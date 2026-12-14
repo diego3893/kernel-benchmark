@@ -135,6 +135,8 @@ def prepare_task(operator, entry, dataset_path, workspace):
     labels_path = (dataset_path.parent / entry["labels"]).resolve()
     run_dir = labels_path.parent
     cases = read_json((dataset_path.parent / entry["manifest"]).resolve())
+    cases = [dict(case, case_sha256=case.get("case_sha256") or
+                  digest(run_dir / "cases" / case["case_path"])) for case in cases]
     protocol = dict(line.split("=", 1) for line in (run_dir / "protocol.txt").read_text().splitlines())
     build = Path(os.environ.get("MLUOPS_BUILD", workspace / ".checks/mlu-ops-v1.8.1-configure"))
     runner, library = build / "test/mluop_gtest", build / "lib/libmluops.so.1"
@@ -187,7 +189,7 @@ def collect(task, case, card, workspace):
     shutil.copyfile(snapshot, target)
     harness = attempt / ".gtest"
     config = Path("test/mlu_op_gtest/pb_gtest/gtest_config")
-    source = Path(os.environ.get("MLUOPS_SOURCE", workspace / "mlu-ops-v1.8.1"))
+    source = Path(os.environ.get("MLUOPS_SOURCE", os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1")))
     destination = harness / config
     destination.mkdir(parents=True)
     for name in ("test_list", "internal_test_list"):
@@ -227,7 +229,7 @@ def collect(task, case, card, workspace):
     return saved
 
 
-def merge(task):
+def merge(task, *, publish=True):
     if any(digest(Path(path)) != checksum for path, checksum in task["timing_sha256"].items()):
         raise ValueError(f"Archived timing data changed during collection for {task['operator']}")
     rows = table(task["labels_path"])
@@ -253,11 +255,13 @@ def merge(task):
         writer.writerows(rows)
     temporary.replace(output)
     # Publish only after the entire operator has trace evidence. Raw timing files stay archived.
-    index = read_json(task["run"] / "index.json")
-    summary = read_json(task["run"] / index["summary"])
+    index = read_json(task["run"] / "index.json") if publish else None
+    summary = read_json(task["run"] / (index["summary"] if publish else "summary.json"))
     summary.update(labels_with_kernel_trace=len(rows), trace_collector="cnperf_activity")
     summary_path = task["run"] / "summary.with-traces.json"
     write_json(summary_path, summary)
+    if not publish:
+        return output
     index.update(labels=output.name, summary=summary_path.name, protocol_complete=True, protocol_status="complete",
                  labels_with_kernel_trace=len(rows), trace_collector="cnperf_activity")
     write_json(task["run"] / "index.json", index)
@@ -274,13 +278,23 @@ def main():
     parser.add_argument("--devices", type=int, nargs="+", required=True)
     parser.add_argument("--operator", action="append")
     parser.add_argument("--probe", action="store_true", help="Collect one case and keep all label indices unchanged")
+    parser.add_argument("--run-dir", type=Path, help="Trace a raw timing run; leave index publication to benchmark.py")
     args = parser.parse_args()
     if len(set(args.devices)) != len(args.devices) or any(card not in range(8) for card in args.devices):
         parser.error("Supply distinct physical cards within 0–7")
     if not os.environ.get("NEUWARE_HOME"):
         parser.error("Source the benchmark workspace env.sh before collecting traces")
-    dataset_path = ROOT / "results/current.json"
-    dataset = read_json(dataset_path)
+    if args.run_dir:
+        run_dir = args.run_dir.resolve()
+        if run_dir.parent.name != "results" or run_dir.parent.parent.parent != ROOT.resolve():
+            parser.error("--run-dir must be <operator>/results/<run-id> under this MLU-OPS library")
+        dataset_path = run_dir / "index.json"
+        operator = run_dir.parent.parent.name
+        dataset = {"operators": {operator: {"labels": "labels.csv", "manifest": "cases.json",
+                                           "observations": "observations.csv"}}}
+    else:
+        dataset_path = ROOT / "results/current.json"
+        dataset = read_json(dataset_path)
     if args.operator and set(args.operator) - dataset["operators"].keys():
         parser.error("Unknown operator selection")
     tasks, groups = [], defaultdict(list)
@@ -291,6 +305,13 @@ def main():
             continue
         task = prepare_task(operator, entry, dataset_path, args.workspace.resolve())
         task_rows = table(task["labels_path"])
+        cards = task["protocol"]["devices"].split()
+        expected = {(case["case_id"], card) for case in task["cases"] for card in cards}
+        actual = {(row["case_id"], row["physical_card"]) for row in task_rows if row["correctness"] == "passed"}
+        if (not expected or actual != expected or len(task_rows) != len(expected)
+                or len({case["case_id"] for case in task["cases"]}) != len(task["cases"])
+                or any(case["operator"] != operator for case in task["cases"])):
+            raise ValueError(f"Incomplete or mismatched timing labels for {operator}")
         for case in task["cases"]:
             for card in sorted({int(row["physical_card"]) for row in task_rows if row["case_id"] == case["case_id"]}):
                 if card not in args.devices:
@@ -318,6 +339,11 @@ def main():
         futures = [pool.submit(worker, entries) for entries in groups.values()]
         for future in as_completed(futures):
             future.result()
+    if args.run_dir:
+        for task in tasks:
+            merge(task, publish=False)
+        print("Run traces complete. Original timing files and published indices were preserved.")
+        return 0
     with lock(ROOT / ".trace-index.lock"):
         dataset = read_json(dataset_path)
         for task in tasks:

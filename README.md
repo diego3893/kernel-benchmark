@@ -35,8 +35,19 @@ python3 benchmark.py --platform mlu580-x4 --devices 0 1 2 3 4 5 6 7 --workspace 
 - 默认运行有用例清单、且当前清单缺少完整结果的算子。新增或修改用例后会重跑该算子的整份清单，保证新一轮结果使用同一协议。 `--all` 包括已完成算子， `--operator mluops/abs` 可单独选一个算子。这两个选项可一起使用。
 - `a100-40gb` 也支持批量计时，其新运行取10批。历史40GB结果的两轮交替计时及Nsight Compute采样仍由该目录原有脚本复现。
 - MLU指定多张卡时，默认把待测算子分给各卡并行跑。每张卡同时只测一个算子，测完就领取下一个。每个算子的全部用例在分配到的卡上完成，卡号写入标签和运行索引。需要复现首轮逐卡重复测量时，加 `--replicate-mlu` ，并用 `--all` 重跑已完成算子。
+- 新运行的MLU-OPS统一采用“计时→独立CNPerf逐case追踪→完整验收→发布本轮索引”。计时阶段关闭GTest CNPAPI追踪，启动前检查CNPerf是否可用。追踪使用原卡、原输入快照和相同构建，正式标签指向 `labels.with-traces.csv` ，原 `labels.csv` 及逐批计时保留。计时和追踪均检查板卡空闲；追踪失败时保留记录，不发布不完整索引。
 - 首次构建或更换内核集合时可加 `--build` 。CUDA的上游源码、FlagGems环境和MLU的CNToolkit/CNNL仍按各目录的复现说明准备。MLU FlagGems默认读取工作区的 `env-flaggems.sh` ， `bmm` 默认使用 `FlagGems-legacy-bmm` ，分别可用 `BENCH_FLAGGEMS_ENV` 和 `BENCH_FLAGGEMS_BMM` 指定其他路径。
 - 每个算子的 `results/<run-id>/` 保存该轮用例快照、逐批数据、标签和汇总。跑完校验后生成本轮 `index.json` ，首次成功的算子也会生成 `results/official.json` 。已有正式索引继续指向原结果。单个算子运行失败会保留日志并继续其他算子，整批以非零状态退出。
+
+若某轮计时已完成、只有内核追踪失败，可在仓库根目录执行下列命令恢复，无需重新计时。将目录名和卡号换为失败轮的实际值；卡号必须覆盖该轮原物理卡。程序自动加载工作区的 `env.sh` ，也可用 `BENCH_ENV` 指定环境脚本。已完成且哈希匹配的证据会复用。
+
+```bash
+python3 benchmark.py --platform mlu580-x4 --trace-only \
+  --trace-run Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/results/your-run-id \
+  --workspace "$HOME/zcx-kernel-benchmark" --devices 4
+```
+
+恢复成功后更新该轮 `index.json` 。已有正式索引仅在指向同一运行时同步更新，其他历史正式轮及总索引 `results/current.json` 保持原选择。加 `--trace-probe` 可先探测一个case，探测不发布索引。不带 `--trace-run` 的 `--trace-only` 沿用总索引补采模式。
 
 ## MLU-OPS按算子读取
 
