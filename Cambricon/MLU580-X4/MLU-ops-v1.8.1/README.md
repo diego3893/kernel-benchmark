@@ -1,6 +1,6 @@
 # MLU-OPS 1.8.1 性能预测基准
 
-当前正式数据覆盖77个MLU-OPS算子、930组配置，共1092条设备侧延迟标签和5460条有效批次记录。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。每条标签对应一个用例在一张卡上的设备侧延迟。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
+已归档77个MLU-OPS算子、930组配置，共1092条设备侧延迟记录和5460条有效批次记录。其中首批216条符合12月7日的完整标签要求，新增876条计时记录尚待补实际内核追踪，总索引以 `protocol_complete` 标明验收状态。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
 
 单独读取算子时，直接进入各算子的正式索引。四份逐算子数据来自同一正式空闲轮，可追溯到这里的原始XML。新测量可通过仓库根目录的批量入口按算子运行。 [abs](abs/results/official.json) · [sqrt](sqrt/results/official.json) · [nms_rotated](nms_rotated/results/official.json) · [ms_deform_attn_forward](ms_deform_attn_forward/results/official.json) · [批量入口](../../../README.md#批量运行)
 
@@ -178,15 +178,28 @@ FP16 `abs` 的4194304元素规格在修正输入保留配置后，改用空闲�
 | --- | ---: | ---: | ---: | ---: |
 | 首批四项，4张卡分别复测 | 4 | 54 | 216 | 1080 |
 | 新增算子，每项12组、每组测一张卡 | 73 | 876 | 876 | 4380 |
-| 当前正式数据合计 | 77 | 930 | 1092 | 5460 |
+| 当前归档合计 | 77 | 930 | 1092 | 5460 |
 
 新增876条标签的批次相对极差中位数为0.5533%，最大为9.8361%，超过10%的标签为0条。876份正式用例快照均与当前输入的SHA-256一致，并已离线重放73个算子的原始GTest XML，复核标签及逐批表。
 
-本轮876条标签的 `kernel_trace` 均为空，独立跟踪轮的日志和退出状态保存在相同运行目录中。每条标签的 `api` 、 `source_dir` 和上游提交记录实现位置。FFT的12组用例使用Python双精度直接DFT生成参考输出，再舍入为FP32，参考来源写入用例的 `reference_backend` 。生成清单的 `validation` 表示生成时的校验状态，设备测试结论读取 `labels.csv` 的 `correctness` 。
+本轮876条记录的 `kernel_trace` 均为空，独立跟踪轮的日志和退出状态保存在相同运行目录中。这些记录的 `protocol_complete` 为false。每条记录的 `api` 、 `source_dir` 和上游提交记录实现位置。FFT的12组用例使用Python双精度直接DFT生成参考输出，再舍入为FP32，参考来源写入用例的 `reference_backend` 。生成清单的 `validation` 表示生成时的校验状态，设备测试结论读取 `labels.csv` 的 `correctness` 。
 
-### 7.1 当前正式数据的读取方式
+### 7.0 与12月7日口径对照及补采
 
-总索引 `results/current.json` 列出77项选定结果，所有文件路径相对于该索引所在的 `results/` 。各算子的 `results/official.json` 也已指向对应完整轮。库根目录原有 `results/official.json` 保存首批四项的合并索引。
+两轮均使用空闲卡检查、50次预热、5批且每批100次的设备计时、5个批次均值的中位数及GTest正确性校验。12月7日还在独立轮中逐条验证实际内核调度日志。本轮改用GTest的 `--enable_cnpapi` ，退出状态为0，但XML的 `kernel_names_mlu` 实际为 `{}` 。原验收遗漏了非空检查，不能据此认定与12月7日的完整标签口径一致。两轮的并行安排及参考实现来源也各自记录，FFT使用存储DFT参考输出。
+
+当前批量入口已将实际内核追踪纳入MLU-OPS的完成判定及新索引发布条件。运行本库的 `python3 audit_label_protocol.py` 可以独立检查归档，缺少内核追踪时以非零状态退出。补采前直接重跑 `benchmark.py` 会重新计时，建议先完成以下补采步骤。
+
+1. 使用既有运行的用例快照、实际输入、原卡号和相同构建产物，单独做一次追踪，先选一个用例验证能获得非空的实际内核名称。
+2. 有完整调度日志的源码算子可沿用 `trace_dispatch.sh` ，并核对每个case的覆盖率。该脚本的现有解析规则主要适配首批四项。FFT和CNNL内部调用需要使用能捕获实际设备启动的运行时追踪工具，工具输出必须能关联到具体case。
+3. 为全部876条记录补齐逐case、逐卡的追踪证据，重新汇总时只补内核字段，校验原5批均值及延迟标签与补采前一致。
+4. 所有case通过追踪覆盖检查后，再更新轮次索引、各算子正式索引及总索引。计时验证与内核身份验证分别留存原始记录。
+
+当前仓库已修复验收遗漏并标记待补采状态，运行时追踪补采尚待在服务器完成。
+
+### 7.1 当前数据的读取方式
+
+总索引 `results/current.json` 列出77项选定结果，所有文件路径相对于该索引所在的 `results/` 。读取符合完整标签口径的数据时须检查 `protocol_complete` 。库根目录原有 `results/official.json` 保存首批四项的合并索引。
 
 从本库目录执行以下代码，读取当前正式标签和对应的逐批值。
 
@@ -198,6 +211,8 @@ from pathlib import Path
 index_path = Path("results/current.json")
 dataset = json.loads(index_path.read_text())
 for operator, entry in dataset["operators"].items():
+    if not entry["protocol_complete"]:
+        continue
     with (index_path.parent / entry["labels"]).open(newline="") as stream:
         for label in csv.DictReader(stream):
             batch_means = json.loads(label["batch_means_us"])

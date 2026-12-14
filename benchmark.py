@@ -52,6 +52,23 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def has_kernel_trace(row):
+    if row.get("kernel_trace_source") not in {"gtest_cnpapi", "separate_dispatch_log"}:
+        return False
+    try:
+        trace = json.loads(row.get("kernel_trace", ""))
+    except (ValueError, TypeError):
+        return False
+    if isinstance(trace, dict):
+        return bool(trace) and all(isinstance(name, str) and name.strip() and
+                                  isinstance(count, (int, float)) and count > 0
+                                  for name, count in trace.items())
+    if isinstance(trace, list):
+        return bool(trace) and all(isinstance(entry, dict) and isinstance(entry.get("kernel"), str)
+                                  and entry["kernel"].strip() for entry in trace)
+    return False
+
+
 def jobs_for(platform):
     base = PLATFORMS[platform]
     if platform == "mlu580-x4":
@@ -78,6 +95,8 @@ def complete(job, cases):
             continue
         with labels_path.open(encoding="utf-8", newline="") as stream:
             labels = list(csv.DictReader(stream))
+        if job.backend == "mluops" and not all(has_kernel_trace(row) for row in labels):
+            continue
         cards = archived.get("physical_cards", [archived.get("physical_card", archived.get("physical_gpu"))])
         expected = {(case["case_id"], str(card)) for case in cases for card in cards}
         actual = {(row["case_id"], row.get("physical_gpu", row.get("physical_card")))
@@ -101,6 +120,11 @@ def record_index(job, output, cases, devices, batches, observations):
     actual = {(row["case_id"], row[device_field]) for row in labels if row["correctness"] == "passed"}
     if actual != expected or len(labels) != len(expected):
         raise ValueError(f"Incomplete labels in {output}")
+    if job.backend == "mluops":
+        missing = [row["case_id"] for row in labels if not has_kernel_trace(row)]
+        if missing:
+            raise ValueError(f"Missing actual kernel traces for {len(missing)} labels in {output}. "
+                             "Preserve timings and collect separate traces before publishing an index.")
     with (output / observations).open(encoding="utf-8", newline="") as stream:
         rows = ([json.loads(line) for line in stream] if observations.endswith(".jsonl")
                 else list(csv.DictReader(stream)))
