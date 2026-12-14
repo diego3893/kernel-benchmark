@@ -1,6 +1,6 @@
 # MLU-OPS 1.8.1 性能预测基准
 
-已归档77个MLU-OPS算子、930组配置，共1092条设备侧延迟记录和5460条有效批次记录。其中首批216条符合12月7日的完整标签要求，新增876条计时记录尚待补实际内核追踪，总索引以 `protocol_complete` 标明验收状态。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
+已归档77个MLU-OPS算子、930组配置，共1092条设备侧延迟标签和5460条有效批次记录。新增876条已于2026-12-14补齐实际内核追踪，全部1092条通过完整标签检查，总索引的 `protocol_complete` 为true。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
 
 单独读取算子时，直接进入各算子的正式索引。四份逐算子数据来自同一正式空闲轮，可追溯到这里的原始XML。新测量可通过仓库根目录的批量入口按算子运行。 [abs](abs/results/official.json) · [sqrt](sqrt/results/official.json) · [nms_rotated](nms_rotated/results/official.json) · [ms_deform_attn_forward](ms_deform_attn_forward/results/official.json) · [批量入口](../../../README.md#批量运行)
 
@@ -182,20 +182,22 @@ FP16 `abs` 的4194304元素规格在修正输入保留配置后，改用空闲�
 
 新增876条标签的批次相对极差中位数为0.5533%，最大为9.8361%，超过10%的标签为0条。876份正式用例快照均与当前输入的SHA-256一致，并已离线重放73个算子的原始GTest XML，复核标签及逐批表。
 
-本轮876条记录的 `kernel_trace` 均为空，独立跟踪轮的日志和退出状态保存在相同运行目录中。这些记录的 `protocol_complete` 为false。每条记录的 `api` 、 `source_dir` 和上游提交记录实现位置。FFT的12组用例使用Python双精度直接DFT生成参考输出，再舍入为FP32，参考来源写入用例的 `reference_backend` 。生成清单的 `validation` 表示生成时的校验状态，设备测试结论读取 `labels.csv` 的 `correctness` 。
+本轮876条正式标签位于各运行目录的 `labels.with-traces.csv` ，其中 `kernel_trace` 为实际算子内核及启动次数，来源为 `cnperf_activity` 。总索引和各算子正式索引均指向此表。原 `labels.csv` 作为补采前计时记录保留，其内核字段为空，不作为当前正式标签入口。每条记录的 `api` 、 `source_dir` 和上游提交记录实现位置。FFT的12组用例使用Python双精度直接DFT生成参考输出，再舍入为FP32，参考来源写入用例的 `reference_backend` 。生成清单的 `validation` 表示生成时的校验状态，设备测试结论读取正式标签的 `correctness` 。
 
 ### 7.0 与12月7日口径对照及补采
 
-两轮均使用空闲卡检查、50次预热、5批且每批100次的设备计时、5个批次均值的中位数及GTest正确性校验。12月7日还在独立轮中逐条验证实际内核调度日志。本轮改用GTest的 `--enable_cnpapi` ，退出状态为0，但XML的 `kernel_names_mlu` 实际为 `{}` 。原验收遗漏了非空检查，不能据此认定与12月7日的完整标签口径一致。两轮的并行安排及参考实现来源也各自记录，FFT使用存储DFT参考输出。
+两轮均使用空闲卡检查、50次预热、5批且每批100次的设备计时、5个批次均值的中位数及GTest正确性校验。12月7日在独立轮中逐条验证实际内核调度日志。本轮最初使用GTest的 `--enable_cnpapi` ，退出状态为0，但XML的 `kernel_names_mlu` 实际为 `{}` ，原验收遗漏了非空检查。2026-12-14已通过独立CNPerf轮逐条补齐实际内核证据，完整性要求与12月7日一致。采集工具由调度日志变为CNPerf设备事件；并行安排也有区别，首批四项逐卡重复测量，本轮每个算子分配一张卡，不同算子跨卡并行。FFT使用存储DFT参考输出。这些差异保留在元数据中。
 
-当前批量入口已将实际内核追踪纳入MLU-OPS的完成判定及新索引发布条件。运行本库的 `python3 audit_label_protocol.py` 可以独立检查归档，缺少内核追踪时以非零状态退出。补采前直接重跑 `benchmark.py` 会重新计时，建议先完成以下补采步骤。
+当前批量入口已将实际内核追踪纳入MLU-OPS的完成判定及新索引发布条件。运行本库的 `python3 audit_label_protocol.py` 可以独立检查归档，缺少内核追踪时以非零状态退出。本轮已完成以下补采步骤，后续遇到相同问题可复用此流程。
 
 1. 使用既有运行的用例快照、实际输入、原卡号和相同构建产物，单独做一次追踪，先选一个用例验证能获得非空的实际内核名称。
 2. 有完整调度日志的源码算子可沿用 `trace_dispatch.sh` ，并核对每个case的覆盖率。该脚本的现有解析规则主要适配首批四项。FFT和CNNL内部调用需要使用能捕获实际设备启动的运行时追踪工具，工具输出必须能关联到具体case。
 3. 为全部876条记录补齐逐case、逐卡的追踪证据，重新汇总时只补内核字段，校验原5批均值及延迟标签与补采前一致。
 4. 所有case通过追踪覆盖检查后，再更新轮次索引、各算子正式索引及总索引。计时验证与内核身份验证分别留存原始记录。
 
-当前仓库已修复验收遗漏并标记待补采状态，运行时追踪补采尚待在服务器完成。
+归档检查覆盖876份逐case证据的原始文件哈希、用例及构建指纹、正确性XML和时间线内核事件，并逐字段核对补采前后标签。除内核名称及来源外，原延迟、5批均值和其他标签字段均保持一致。原始计时表、逐批表和XML均保留。最终审计为1092条标签、0条缺内核追踪、0个未完成算子。
+
+[本次归档核验摘要](results/kernel-backfill-audit-20261214.json) 记录876份证据、5256份原始文件的哈希检查及4380条原始计时批次的复核结果。
 
 #### CNPerf 6.7.1补采入口
 
@@ -210,7 +212,7 @@ python3 benchmark.py --platform mlu580-x4 --trace-only --trace-probe \
 
 探测会核对原 `mluop_gtest` 、 `libmluops.so.1` 及用例快照的SHA-256，在原物理卡空闲后，对一个case独立运行 `cnperf-cli record --device_task=kernel --device_task_mode=detail` 。GTest使用 `--perf_repeat=1` ，随后通过 `cnperf-cli timechart` 导出JSON。程序只接受设备kernel事件，拒绝空名单，并核对该case的GTest正确性。探测模式只保存证据。
 
-看到 `PROBE PASSED` 后应检查打印出的实际内核名称。CNPerf 6.7.1的时间线导出和AdamW单case解析已在目标服务器验证。其他算子在补采时逐例验收。如果时间线中的事件格式不符合解析器预期，程序保存 `timechart-schema.json` 后报错，由实际导出数据适配解析规则。
+看到 `PROBE PASSED` 后应检查打印出的实际内核名称。本轮73个新增算子的876个case均已通过CNPerf 6.7.1时间线解析及逐例验收。如果后续时间线中的事件格式不符合解析器预期，程序保存 `timechart-schema.json` 后报错，由实际导出数据适配解析规则。
 
 探测通过后，移除 `--trace-probe` 和 `--operator` 补采所有缺失项。程序按各case记录的原物理卡分组，不同卡并行，同一卡串行。已保存且哈希匹配的证据可复用，失败的尝试会保留。
 
@@ -221,7 +223,7 @@ python3 benchmark.py --platform mlu580-x4 --trace-only \
 
 每个case的报告、导出JSON、执行日志、正确性XML和指纹保存在原运行目录的 `kernel-backfill/card-<卡号>/<case_id>/` 。完整采集后生成 `labels.with-traces.csv` ，只补内核字段，并核对其他字段与原表相同。原计时表及逐批数据保留，更新后的轮次索引、算子索引及总索引指向新表。内核来源标记为 `cnperf_activity` 。补采有物理卡锁及索引发布锁。
 
-AdamW单case已在服务器采到真实的 `unionApplyAdamW<__bang_bfloat16>` 启动。时间线同时包含GTest在算子计算前调用的 `MLUBlockKernelFillRam` 。补采脚本将它写入证据的 `harness_kernels` ，实际算子名单保存在 `kernels` ，原始完整设备名单保存在 `all_device_kernels` 。若只采到辅助内核，则拒绝发布。更新脚本后会复用并重新分类已保存的单case证据。
+例如AdamW采到了真实的 `unionApplyAdamW<__bang_bfloat16>` 启动。时间线同时包含GTest在算子计算前调用的 `MLUBlockKernelFillRam` 。补采脚本将它写入证据的 `harness_kernels` ，实际算子名单保存在 `kernels` ，原始完整设备名单保存在 `all_device_kernels` 。若只采到辅助内核，则拒绝发布。已保存的单case证据按同一规则分类，完整原始名单仍可追溯。
 
 ### 7.1 当前数据的读取方式
 

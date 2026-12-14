@@ -10,13 +10,13 @@
 | 寒武纪 MLU580-X4 | [MLU-OPS 1.8.1](Cambricon/MLU580-X4/MLU-ops-v1.8.1/README.md) 77个算子、930组配置 | 1092 |
 | 寒武纪 MLU580-X4 | [FlagGems](Cambricon/MLU580-X4/FlagGems/README.md) `mm` 、 `bmm` | 34 |
 
-A100 80GB正式数据来自物理1号卡，A100 40GB数据来自物理0号卡。MLU-OPS使用物理4–7号卡，MLU FlagGems的 `mm` 和 `bmm` 分别使用物理4号卡和5号卡。仓库共1222条延迟记录，其中新增876条MLU-OPS记录待补实际内核追踪，尚未通过12月7日的完整标签验收。A100 40GB的每条记录由两轮共10批计时汇总，其他各取5批，每批100次。设备侧延迟单位为µs，CUDA列名为 `latency_us` ，MLU列名为 `device_latency_us` 。
+A100 80GB正式数据来自物理1号卡，A100 40GB数据来自物理0号卡。MLU-OPS使用物理4–7号卡，MLU FlagGems的 `mm` 和 `bmm` 分别使用物理4号卡和5号卡。仓库共1222条延迟记录。MLU-OPS的1092条标签均已包含实际内核追踪，新增876条已于2026-12-14完成CNPerf补采并通过完整性检查。A100 40GB的每条记录由两轮共10批计时汇总，其他各取5批，每批100次。设备侧延迟单位为µs，CUDA列名为 `latency_us` ，MLU列名为 `device_latency_us` 。
 
 A100 40GB目录同时保存Batched GEMM的六份Nsight Compute报告和计数器汇总。 [A100 40GB正式数据索引](CUDA/A100_40GB/CUTLASS/batched_gemm/results/official.json)
 
 MLU FlagGems的 `bmm` 因Triton参数兼容性使用上游提交 `b684fbc7` ，A100的 `bmm` 使用 `2f40eaf6` 。两边的用例清单相同。 [版本差异与复现说明](Cambricon/MLU580-X4/FlagGems/README.md)
 
-MLU-OPS的当前总索引列出77个算子的用例、标签和逐批记录。首批4项有54组配置，在4张卡上分别测得216条标签。新增73项各有12组配置，由4张卡并行分担，合计876条标签。新增数据经过正确性校验，内核名称字段尚为空，FFT使用Python直接DFT生成的参考值。初始样例、失败轮和补测日志也已归档。 [MLU-OPS当前总索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/current.json)
+MLU-OPS的当前总索引列出77个算子的用例、标签和逐批记录。首批4项有54组配置，在4张卡上分别测得216条标签。新增73项各有12组配置，由4张卡并行分担，合计876条标签。新增数据经过正确性校验，正式标签使用 `labels.with-traces.csv` ，保留原计时值并补齐实际内核名称。原始计时表、逐case的CNPerf报告及证据哈希均已归档，FFT使用Python直接DFT生成的参考值。初始样例、失败轮和补测日志也已归档。 [MLU-OPS当前总索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/current.json)
 
 ## 批量运行
 
