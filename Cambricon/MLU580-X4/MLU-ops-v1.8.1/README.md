@@ -210,7 +210,7 @@ python3 benchmark.py --platform mlu580-x4 --trace-only --trace-probe \
 
 探测会核对原 `mluop_gtest` 、 `libmluops.so.1` 及用例快照的SHA-256，在原物理卡空闲后，对一个case独立运行 `cnperf-cli record --device_task=kernel --device_task_mode=detail` 。GTest使用 `--perf_repeat=1` ，随后通过 `cnperf-cli timechart` 导出JSON。程序只接受设备kernel事件，拒绝空名单，并核对该case的GTest正确性。探测模式只保存证据。
 
-看到 `PROBE PASSED` 后应检查打印出的实际内核名称。CNPerf导出格式尚需在目标服务器验证。如果时间线中的事件格式不符合解析器预期，程序保存 `timechart-schema.json` 后报错，由实际导出数据适配解析规则。
+看到 `PROBE PASSED` 后应检查打印出的实际内核名称。CNPerf 6.7.1的时间线导出和AdamW单case解析已在目标服务器验证。其他算子在补采时逐例验收。如果时间线中的事件格式不符合解析器预期，程序保存 `timechart-schema.json` 后报错，由实际导出数据适配解析规则。
 
 探测通过后，移除 `--trace-probe` 和 `--operator` 补采所有缺失项。程序按各case记录的原物理卡分组，不同卡并行，同一卡串行。已保存且哈希匹配的证据可复用，失败的尝试会保留。
 
@@ -220,6 +220,8 @@ python3 benchmark.py --platform mlu580-x4 --trace-only \
 ```
 
 每个case的报告、导出JSON、执行日志、正确性XML和指纹保存在原运行目录的 `kernel-backfill/card-<卡号>/<case_id>/` 。完整采集后生成 `labels.with-traces.csv` ，只补内核字段，并核对其他字段与原表相同。原计时表及逐批数据保留，更新后的轮次索引、算子索引及总索引指向新表。内核来源标记为 `cnperf_activity` 。补采有物理卡锁及索引发布锁。
+
+AdamW单case已在服务器采到真实的 `unionApplyAdamW<__bang_bfloat16>` 启动。时间线同时包含GTest在算子计算前调用的 `MLUBlockKernelFillRam` 。补采脚本将它写入证据的 `harness_kernels` ，实际算子名单保存在 `kernels` ，原始完整设备名单保存在 `all_device_kernels` 。若只采到辅助内核，则拒绝发布。更新脚本后会复用并重新分类已保存的单case证据。
 
 ### 7.1 当前数据的读取方式
 

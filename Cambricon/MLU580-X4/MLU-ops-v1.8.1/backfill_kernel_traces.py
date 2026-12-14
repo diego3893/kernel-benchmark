@@ -102,6 +102,17 @@ def extract_names(directory):
     return dict(sorted(counts.items()))
 
 
+def classify_kernels(counts):
+    harness, operator = {}, {}
+    for name, count in counts.items():
+        # v1.8.1 calls this GTest helper before the operator's compute phase.
+        target = harness if re.search(r"(?:^|\s)MLUBlockKernelFillRam\s*\(", name) else operator
+        target[name] = count
+    if not operator:
+        raise ValueError("The trace contains only GTest helper kernels and cannot identify the operator")
+    return operator, harness
+
+
 def wait_idle(card, destination):
     for _ in range(12):
         text = subprocess.check_output(["cnmon"], text=True)
@@ -158,6 +169,12 @@ def collect(task, case, card, workspace):
         for name, checksum in saved["raw_files"].items():
             if digest(base / name) != checksum:
                 raise ValueError(f"Trace artifact changed: {base / name}")
+        all_kernels = saved.get("all_device_kernels", saved["kernels"])
+        kernels, helpers = classify_kernels(all_kernels)
+        if saved.get("classification") != "exclude_gtest_fill_ram_v1":
+            saved.update(all_device_kernels=all_kernels, kernels=kernels, harness_kernels=helpers,
+                         classification="exclude_gtest_fill_ram_v1")
+            write_json(evidence, saved)
         if not has_kernel_trace({"kernel_trace_source": "cnperf_activity", "kernel_trace": json.dumps(saved["kernels"])}):
             raise ValueError(f"Empty saved kernel evidence: {evidence}")
         return saved
@@ -197,11 +214,13 @@ def collect(task, case, card, workspace):
     exported.mkdir()
     run(["cnperf-cli", "timechart", "--name", "kernels.json", "-o", exported, report],
         attempt / "export.log", env, cwd)
-    kernels = extract_names(exported)
+    all_kernels = extract_names(exported)
+    kernels, helpers = classify_kernels(all_kernels)
     version = attempt / "cnperf-version.txt"
     version.write_bytes(subprocess.check_output(["cnperf-cli", "--version"]))
     artifacts = [report, xml, version, attempt / "record.log", attempt / "export.log", *exported.rglob("*.json")]
-    saved = dict(expected, kernels=kernels, collector="cnperf_activity",
+    saved = dict(expected, kernels=kernels, all_device_kernels=all_kernels, harness_kernels=helpers,
+                 classification="exclude_gtest_fill_ram_v1", collector="cnperf_activity",
                  raw_files={path.relative_to(base).as_posix(): digest(path) for path in artifacts})
     write_json(evidence, saved)
     print(f"TRACED {task['operator']}/{case['case_id']} card={card} kernels={len(kernels)}", flush=True)
@@ -216,6 +235,11 @@ def merge(task):
     for row in rows:
         path = task["run"] / "kernel-backfill" / f"card-{row['physical_card']}" / row["case_id"] / "evidence.json"
         evidence = read_json(path)
+        if evidence.get("classification") != "exclude_gtest_fill_ram_v1":
+            raise ValueError(f"Trace helper classification is missing: {path}")
+        kernels, _ = classify_kernels(evidence["all_device_kernels"])
+        if kernels != evidence["kernels"]:
+            raise ValueError(f"Operator kernel classification differs: {path}")
         row["kernel_trace"] = json.dumps(evidence["kernels"], separators=(",", ":"), sort_keys=True)
         row["kernel_trace_source"] = "cnperf_activity"
         if not has_kernel_trace(row):
@@ -230,7 +254,11 @@ def merge(task):
     temporary.replace(output)
     # Publish only after the entire operator has trace evidence. Raw timing files stay archived.
     index = read_json(task["run"] / "index.json")
-    index.update(labels=output.name, protocol_complete=True, protocol_status="complete",
+    summary = read_json(task["run"] / index["summary"])
+    summary.update(labels_with_kernel_trace=len(rows), trace_collector="cnperf_activity")
+    summary_path = task["run"] / "summary.with-traces.json"
+    write_json(summary_path, summary)
+    index.update(labels=output.name, summary=summary_path.name, protocol_complete=True, protocol_status="complete",
                  labels_with_kernel_trace=len(rows), trace_collector="cnperf_activity")
     write_json(task["run"] / "index.json", index)
     official = dict(index)
