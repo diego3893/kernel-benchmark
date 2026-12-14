@@ -53,7 +53,7 @@ def read_json(path):
 
 
 def has_kernel_trace(row):
-    if row.get("kernel_trace_source") not in {"gtest_cnpapi", "separate_dispatch_log"}:
+    if row.get("kernel_trace_source") not in {"gtest_cnpapi", "separate_dispatch_log", "cnperf_activity"}:
         return False
     try:
         trace = json.loads(row.get("kernel_trace", ""))
@@ -249,7 +249,25 @@ def main():
     parser.add_argument("--build", action="store_true", help="Build CUTLASS and/or MLU-OPS before timing")
     parser.add_argument("--all", action="store_true", help="Also rerun jobs with complete data")
     parser.add_argument("--dry-run", action="store_true", help="Show the job plan without using devices or writing files")
+    parser.add_argument("--trace-only", action="store_true", help="Backfill MLU kernel evidence while preserving timing batches")
+    parser.add_argument("--trace-probe", action="store_true", help="With --trace-only, validate one case before full collection")
     args = parser.parse_args()
+    if args.trace_probe and not args.trace_only:
+        parser.error("--trace-probe requires --trace-only")
+    if args.trace_only:
+        if args.platform != "mlu580-x4" or not args.devices:
+            parser.error("--trace-only requires --platform mlu580-x4 and --devices")
+        if args.dry_run or args.build or args.all or args.replicate_mlu:
+            parser.error("--trace-only collects evidence from the existing archived runs")
+        request = [sys.executable, str(MLUOPS / "backfill_kernel_traces.py"),
+                   "--workspace", str(args.workspace), "--devices", *map(str, args.devices)]
+        for selected in args.operator or []:
+            if not selected.startswith("mluops/"):
+                parser.error("--trace-only operator selection must use mluops/<name>")
+            request.extend(["--operator", selected.split("/", 1)[1]])
+        if args.trace_probe:
+            request.append("--probe")
+        return subprocess.run(request).returncode
     if args.replicate_mlu and args.platform != "mlu580-x4":
         parser.error("--replicate-mlu requires --platform mlu580-x4")
     jobs = jobs_for(args.platform)
