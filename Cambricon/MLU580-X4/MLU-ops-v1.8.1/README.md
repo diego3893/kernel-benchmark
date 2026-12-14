@@ -110,6 +110,32 @@ python benchmark.py --platform mlu580-x4 --dry-run
 
 批量入口把待测算子分给指定的卡并行测量，每个算子只分配一张卡。空闲检查按目标卡执行，卡号写入标签，卡池写入 `protocol.txt` 。需要让每个算子在所有指定卡上依次复测时，在批量入口加 `--replicate-mlu` 。
 
+### 4.2 每个剩余算子生成12组预测用例
+
+[generate_prediction_cases.py](generate_prediction_cases.py) 为首批四项以外的73个算子各生成12组配置，共876组。它从锁定版本的官方样例及已有的补充样例构造输入，具体变化规则集中在 [prediction_case_profiles.py](prediction_case_profiles.py) 。
+
+- 逐元素计算主要扫描元素数以及FP32/FP16，稀疏卷积和点云类扫描点数、通道数或查询数。
+- 池化、ROI、注意力、归一化及卷积类按关联维度共同调整输入和输出。NMS、proposal、优化器等也包含阈值、重叠、采样或权重衰减参数的变化。各算子扫描的范围以规则文件为准。
+- 每个算子的当前清单变为12组预测配置，旧清单按内容哈希备份到 `case_manifest_history/<算子>/` 。旧轮的结果目录仍保存当时的用例快照。首批四项的清单由原生成器维护。
+- 每条清单记录张量形状、dtype、布局、算子参数、模板来源和Prototxt哈希。生成器检查Protobuf字段、正维度、显式数据长度及配置去重，默认限制单个张量最多16M个元素。正确性及实际硬件支持由GTest在设备上验证。
+
+在仓库根目录运行。源码目录和依赖准备方法沿用上一节，服务器已有的 `.case-generator-deps` 也可以继续使用。
+
+```bash
+export PYTHONPATH="$HOME/zcx-kernel-benchmark/.case-generator-deps${PYTHONPATH:+:$PYTHONPATH}"
+python3 Cambricon/MLU580-X4/MLU-ops-v1.8.1/generate_prediction_cases.py \
+  "$HOME/zcx-kernel-benchmark/mlu-ops-v1.8.1" --dry-run
+python3 Cambricon/MLU580-X4/MLU-ops-v1.8.1/generate_prediction_cases.py \
+  "$HOME/zcx-kernel-benchmark/mlu-ops-v1.8.1"
+python3 benchmark.py --platform mlu580-x4 --dry-run
+python3 benchmark.py --platform mlu580-x4 \
+  --workspace "$HOME/zcx-kernel-benchmark" --devices 0 1 2 3 4 5 6 7
+```
+
+需要限定生成范围时，加 `--operator <算子名>` ，可重复指定。指定 `--output <目录>` 可在独立目录检查生成结果。生成配置时会重新计算CPU参考输出，保留上游原有的精度判据。生成器可重复运行，已一致的清单直接复用，原子替换前会保留旧清单。请在设备测试结束后更新输入清单。
+
+测试入口继续使用 `benchmark.py` ，8张卡同时分担不同算子，每个算子的12组配置在分配到的卡上完成。修改清单后会自动重新测该算子；上述73项已编入GTest的情况下可以复用现有构建。结果保存在 `<算子>/results/<run-id>/` ，该轮 `index.json` 指向新的标签和批次记录。历史 `results/official.json` 仍指向既有正式轮。
+
 ## 5 正式结果与历史归档
 
 2026-12-07在物理4–7号MLU580-X4上完成54个用例，共216条标签和1080条批次记录。全部通过正确性校验，标签均关联内核名。四张卡合计通过24次空闲检查。200组监控采样中，正在测试的卡最多观察到1个进程，显存峰值为160 MiB。
