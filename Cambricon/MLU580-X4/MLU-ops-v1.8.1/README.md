@@ -1,10 +1,10 @@
 # MLU-OPS 1.8.1 性能预测基准
 
-本目录保存54个MLU-OPS算子用例、216条正式设备侧延迟标签和1080条批次记录。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。每条标签对应一个用例在一张卡上的设备侧延迟。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1)
+当前正式数据覆盖77个MLU-OPS算子、930组配置，共1092条设备侧延迟标签和5460条有效批次记录。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。每条标签对应一个用例在一张卡上的设备侧延迟。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
 
 单独读取算子时，直接进入各算子的正式索引。四份逐算子数据来自同一正式空闲轮，可追溯到这里的原始XML。新测量可通过仓库根目录的批量入口按算子运行。 [abs](abs/results/official.json) · [sqrt](sqrt/results/official.json) · [nms_rotated](nms_rotated/results/official.json) · [ms_deform_attn_forward](ms_deform_attn_forward/results/official.json) · [批量入口](../../../README.md#批量运行)
 
-**正式数据** 来自确认空闲的物理4–7号卡。[延迟标签](results/mlu580-v181-idle-4567-20261207/labels.csv) · [逐批记录](results/mlu580-v181-idle-4567-20261207/observations.csv) · [用例清单](cases/manifest.json) · [空闲核验](results/mlu580-v181-idle-4567-20261207/idle-audit.json)
+**首批四项正式数据** 来自确认空闲的物理4–7号卡。[延迟标签](results/mlu580-v181-idle-4567-20261207/labels.csv) · [逐批记录](results/mlu580-v181-idle-4567-20261207/observations.csv) · [用例清单](cases/manifest.json) · [空闲核验](results/mlu580-v181-idle-4567-20261207/idle-audit.json)
 
 读取已发布的标签只需要Python 3标准库。从 `Cambricon/MLU580-X4/MLU-ops-v1.8.1/` 运行以下代码。 [正式数据索引](results/official.json)
 
@@ -136,7 +136,7 @@ python3 benchmark.py --platform mlu580-x4 \
 
 大部分算子由GTest计算CPU参考结果。FFT的v1.8.1执行器未实现 `cpuCompute()` ，生成器使用Python双精度直接DFT计算RFFT参考结果，再舍入为FP32。输入和参考输出显式写入Prototxt，通过GTest的 `device: GPU` 字段启用存储参考值模式。此模式的参考来源记录为 `reference_backend` ，可在没有CUDA设备的寒武纪服务器上使用。FFT沿用上游实部和虚部的精度阈值。
 
-测试入口继续使用 `benchmark.py` ，8张卡同时分担不同算子，每个算子的12组配置在分配到的卡上完成。修改清单后会自动重新测该算子；上述73项已编入GTest的情况下可以复用现有构建。结果保存在 `<算子>/results/<run-id>/` ，该轮 `index.json` 指向新的标签和批次记录。历史 `results/official.json` 仍指向既有正式轮。
+测试入口继续使用 `benchmark.py` ，指定的卡同时分担不同算子，每个算子的12组配置在分配到的卡上完成。修改清单后会自动重新测该算子；上述73项已编入GTest的情况下可以复用现有构建。结果保存在 `<算子>/results/<run-id>/` ，该轮 `index.json` 指向新的标签和批次记录。批量运行生成轮次索引，归档核验后将各算子的 `results/official.json` 更新到选定的完整轮。
 
 ## 5 正式结果与历史归档
 
@@ -169,3 +169,46 @@ FP16 `abs` 的4194304元素规格在修正输入保留配置后，改用空闲�
 | `nms_rotated_n32_clustered` | 0.24% | 0.01% |
 
 设备占用与波动升高同步出现。短跑用例数和执行顺序与整套采集不同，也缺少原跑期间的连续进程及频率数据，因此无法将全部波动归因到单一因素。空闲对照的原始数据存于 `results/mlu580-v181-idle-card2-20261207/` ，原216条标签保留原始测量值。
+
+## 7 2026-12-14预测用例与归档
+
+本轮在物理4–7号卡上并行分配算子，每张卡同时运行一个算子。每个算子的12组用例在同一张卡上完成，先预热50次，再做5批设备侧计时，每批100次。每条标签取5个批次均值的中位数。首批四项继续使用2026-12-07的正式结果。
+
+| 数据组 | 算子数 | 配置数 | 有效标签 | 有效批次 |
+| --- | ---: | ---: | ---: | ---: |
+| 首批四项，4张卡分别复测 | 4 | 54 | 216 | 1080 |
+| 新增算子，每项12组、每组测一张卡 | 73 | 876 | 876 | 4380 |
+| 当前正式数据合计 | 77 | 930 | 1092 | 5460 |
+
+新增876条标签的批次相对极差中位数为0.5533%，最大为9.8361%，超过10%的标签为0条。876份正式用例快照均与当前输入的SHA-256一致，并已离线重放73个算子的原始GTest XML，复核标签及逐批表。
+
+本轮876条标签的 `kernel_trace` 均为空，独立跟踪轮的日志和退出状态保存在相同运行目录中。每条标签的 `api` 、 `source_dir` 和上游提交记录实现位置。FFT的12组用例使用Python双精度直接DFT生成参考输出，再舍入为FP32，参考来源写入用例的 `reference_backend` 。生成清单的 `validation` 表示生成时的校验状态，设备测试结论读取 `labels.csv` 的 `correctness` 。
+
+### 7.1 当前正式数据的读取方式
+
+总索引 `results/current.json` 列出77项选定结果，所有文件路径相对于该索引所在的 `results/` 。各算子的 `results/official.json` 也已指向对应完整轮。库根目录原有 `results/official.json` 保存首批四项的合并索引。
+
+从本库目录执行以下代码，读取当前正式标签和对应的逐批值。
+
+```python
+import csv
+import json
+from pathlib import Path
+
+index_path = Path("results/current.json")
+dataset = json.loads(index_path.read_text())
+for operator, entry in dataset["operators"].items():
+    with (index_path.parent / entry["labels"]).open(newline="") as stream:
+        for label in csv.DictReader(stream):
+            batch_means = json.loads(label["batch_means_us"])
+            print(operator, label["case_id"], label["physical_card"],
+                  label["device_latency_us"], batch_means)
+```
+
+### 7.2 测试轮次
+
+- `batch-20261214T025639130847Z` 包含73个算子的首次预测用例测试，其中61项得到732条有效标签，12项在预热阶段失败。
+- `batch-20261214T031813134063Z` 包含修正用例后的12项补测，全部通过，新增144条有效标签。修复内容包括保留GTest精度配置格式、FFT存储参考值和ROI Pooling反向的有效索引。
+- `batch-20261213T091100698311Z` 、 `batch-20261213T125227038872Z` 、 `batch-20261213T130655005517Z` 和 `batch-20261213T131128717216Z` 保存初始样例、逐卡复测、失败及补测记录。各轮的用例快照、标签、批次表、XML、控制台日志和环境快照保存在所属算子的 `results/` 下。
+
+当前 `cases/` 包含现有和历史用例。读取当前用例时，以各算子的 `cases.json` 为准；复现某轮结果时，以该轮 `cases.json` 和Prototxt快照为准。归档中的历史清单位于 `case_manifest_history/` 。
