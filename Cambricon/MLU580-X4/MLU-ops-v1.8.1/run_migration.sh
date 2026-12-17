@@ -7,7 +7,7 @@ card=${2:?Specify physical card}
 run_id=${3:-migration-$(date -u +%Y%m%dT%H%M%SZ)}
 shift 2
 if (( $# )); then shift; fi
-[[ "$operation" =~ ^(abs|sqrt)$ && "$card" =~ ^[0-7]$ ]]
+[[ "$operation" =~ ^(abs|sqrt|indice_convolution_forward|indice_convolution_backward_data|indice_convolution_backward_filter)$ && "$card" =~ ^[0-7]$ ]]
 source "${BENCH_ENV:-$workspace/env.sh}"
 export MLU_VISIBLE_DEVICES="$card" BENCH_WORKSPACE="$workspace"
 export LD_LIBRARY_PATH="$workspace/.checks/mlu-ops-v1.8.1-configure/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"

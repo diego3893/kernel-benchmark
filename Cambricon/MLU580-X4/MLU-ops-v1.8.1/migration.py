@@ -554,6 +554,8 @@ def verify(operator, output):
 def audit_gtest(index_path, config):
     from backfill_kernel_traces import classify_kernels, table
     from summarize import read_xml
+    if os.name == "nt" and not str(index_path).startswith("\\\\?\\"):
+        index_path = Path("\\\\?\\" + str(index_path.resolve()))
     index = read(index_path)
     run = index_path.parent
     cases = {case["case_id"]: case for case in read(run / index["manifest"])}
