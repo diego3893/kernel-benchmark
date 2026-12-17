@@ -1,5 +1,7 @@
 # MLU-OPS 1.8.1 性能预测基准
 
+2026-12-17已完成 [abs](abs/README.md) 和 [sqrt](sqrt/README.md) 的逐算子格式迁移及MLU580-X4设备验收。两项共31组配置、62条官方API/自实现对照标签、310条计时批次；独立官方GTest另验收31条标签和155条批次。新数据从各算子的 `migration.json` 读取，以下原有1092条数据及旧索引保持原选择。两个算子均属于向量算子。
+
 已归档77个MLU-OPS算子、930组配置，共1092条设备侧延迟标签和5460条有效批次记录。新增876条已于2026-12-14补齐实际内核追踪，全部1092条通过完整标签检查，总索引的 `protocol_complete` 为true。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
 
 单独读取算子时，直接进入各算子的正式索引。四份逐算子数据来自同一正式空闲轮，可追溯到这里的原始XML。新测量可通过仓库根目录的批量入口按算子运行。 [abs](abs/results/official.json) · [sqrt](sqrt/results/official.json) · [nms_rotated](nms_rotated/results/official.json) · [ms_deform_attn_forward](ms_deform_attn_forward/results/official.json) · [批量入口](../../../README.md#批量运行)
