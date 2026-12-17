@@ -1,0 +1,34 @@
+{
+  "name": "sqrt_fp32_array",
+  "op_type": "sqrt",
+  "description": "Elementwise sqrt on a contiguous 1-D tensor",
+  "tags": [
+    "platform:cambricon",
+    "compute:vector"
+  ],
+  "axes": {
+    "N": {
+      "type": "var"
+    }
+  },
+  "inputs": {
+    "x": {
+      "shape": [
+        "N"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "output": {
+      "shape": [
+        "N"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "constraints": [
+    "N > 0"
+  ],
+  "reference": "\"\"\"Mathematical reference; output allocation can be excluded through DPS.\"\"\"\nimport torch\n\n\ndef run(x, output=None):\n    return torch.sqrt(x, out=output)\n"
+}

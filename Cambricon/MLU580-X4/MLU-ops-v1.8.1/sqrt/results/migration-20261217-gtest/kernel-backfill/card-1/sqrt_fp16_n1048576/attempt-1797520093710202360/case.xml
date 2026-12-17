@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" timestamp="2026-12-17T23:08:14" time="0.726" date="2026_12_17_23_08_14" mluop_version="1.8.0" mlu_platform="MLU580-X4" job_limit="" cluster_limit="" commit_id="commit e3ec0be8ebebd93f75c59520d4622a7189119efb" mluop_branch="* main" driver_version="6.5.47" cnrt_version="7.7.2" ip="172.23.0.1" repeat_count="1" name="AllTests">
+  <testsuite name="sqrt/TestSuite" tests="1" failures="0" disabled="0" errors="0" time="0.133">
+    <properties>
+      <property name="project" value="MLUOPCORE" />
+      <property name="component" value="mluOp" />
+      <property name="bug_level" value="一般" />
+      <property name="bug_label" value="master" />
+      <property name="product_component" value="MLUOP-Core" />
+      <property name="bug_source" value="集成测试" />
+      <property name="bug_category" value="功能" />
+      <property name="bug_frequency" value="必现" />
+      <property name="bug_boardform" value=" " />
+      <property name="bug_scenarios" value="通用" />
+    </properties>
+    <testcase name="mluOp/0" value_param="(&quot;sqrt&quot;, 0)" status="run" time="0.133" classname="sqrt/TestSuite">
+<properties>
+<property name="caseId" value="sqrt_fp16_n1048576.prototxt" />
+<property name="test_case_issue_key" value="[&apos;MLUOPS-CORE-0000&apos;]" />
+<property name="op_name" value="sqrt" />
+<property name="case_path" value="/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/results/migration-20261217-gtest/kernel-backfill/card-1/sqrt_fp16_n1048576/attempt-1797520093710202360/cases/sqrt/test_case/sqrt_fp16_n1048576.prototxt" />
+<property name="hardware_time_base" value="-1" />
+<property name="sqrt_fp16_n1048576.prototxt" value="-1" />
+<property name="workspace_size_mlu" value="-1" />
+<property name="hardware_time_mlu" value="9" />
+<property name="hardware_time_cv_mlu" value="0" />
+<property name="hardware_time_mlu_by_layer" value="-1" />
+<property name="kernel_names_mlu" value="{}" />
+<property name="interface_time_mlu" value="1210.276" />
+<property name="io_efficiency_mlu" value="0.3500854701" />
+<property name="compute_efficiency_mlu" value="0.08752136752" />
+<property name="baseline_mlu_hw_time_mlu" value="-1" />
+<property name="thistime_mlu_hw_time_mlu" value="-1" />
+<property name="hardware_time_promotion_mlu" value="0" />
+<property name="hardware_time_promotion_ratio_mlu" value="-0" />
+<property name="workspace_size_gpu" value="-1" />
+<property name="hardware_time_gpu" value="-1" />
+<property name="io_efficiency_gpu" value="-1" />
+<property name="compute_efficiency_gpu" value="-1" />
+<property name="theory_ops" value="1048576" />
+<property name="theory_ios" value="4194304" />
+<property name="compute_force" value="1.3312e+12" />
+<property name="io_bandwidth" value="1331.2" />
+<property name="output_error_diff1" value="1.385620e-07" />
+<property name="output_error_diff2" value="7.724947e-06" />
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

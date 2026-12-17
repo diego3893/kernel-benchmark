@@ -1,0 +1,61 @@
+Physical card 0 batch-01 at 15:07:44 UTC operator=abs
+Physical card 0 batch-02 at 15:07:45 UTC operator=abs
+Physical card 0 batch-03 at 15:07:46 UTC operator=abs
+Physical card 0 batch-04 at 15:07:47 UTC operator=abs
+Physical card 0 batch-05 at 15:07:48 UTC operator=abs
+{"cases": 15, "physical_cards": ["0"], "observations": 75, "valid_labels": 15, "excluded_labels": 0, "valid_by_operator": {"abs": 15}, "labels_with_kernel_trace": 0}
+Results: /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/results/migration-20261217-gtest
+TRACED abs/abs_fp32_n257 card=0 kernels=1
+TRACED abs/abs_fp32_n4096 card=0 kernels=1
+TRACED abs/abs_fp32_n16384 card=0 kernels=1
+TRACED abs/abs_fp32_n65536 card=0 kernels=1
+TRACED abs/abs_fp32_n262144 card=0 kernels=1
+TRACED abs/abs_fp32_n1048576 card=0 kernels=1
+TRACED abs/abs_fp32_n1048579 card=0 kernels=1
+TRACED abs/abs_fp32_n4194304 card=0 kernels=1
+TRACED abs/abs_fp16_n257 card=0 kernels=1
+TRACED abs/abs_fp16_n4096 card=0 kernels=1
+TRACED abs/abs_fp16_n16384 card=0 kernels=1
+TRACED abs/abs_fp16_n65536 card=0 kernels=1
+TRACED abs/abs_fp16_n262144 card=0 kernels=1
+TRACED abs/abs_fp16_n1048576 card=0 kernels=1
+TRACED abs/abs_fp16_n1048579 card=0 kernels=1
+Run traces complete. Original timing files and published indices were preserved.
+PASSED abs/abs_fp32_n257 official: 2.3700 us
+PASSED abs/abs_fp32_n257 custom: 10.0500 us
+PASSED abs/abs_fp32_n4096 official: 2.5700 us
+PASSED abs/abs_fp32_n4096 custom: 10.0700 us
+PASSED abs/abs_fp32_n16384 official: 3.0000 us
+PASSED abs/abs_fp32_n16384 custom: 10.3200 us
+PASSED abs/abs_fp32_n65536 official: 3.3100 us
+PASSED abs/abs_fp32_n65536 custom: 11.3200 us
+PASSED abs/abs_fp32_n262144 official: 4.7000 us
+PASSED abs/abs_fp32_n262144 custom: 15.1900 us
+PASSED abs/abs_fp32_n1048576 official: 9.5900 us
+PASSED abs/abs_fp32_n1048576 custom: 30.3300 us
+PASSED abs/abs_fp32_n1048579 official: 9.9900 us
+PASSED abs/abs_fp32_n1048579 custom: 30.5000 us
+PASSED abs/abs_fp32_n4194304 official: 30.7700 us
+PASSED abs/abs_fp32_n4194304 custom: 86.5900 us
+PASSED abs/abs_fp16_n257 official: 2.2600 us
+PASSED abs/abs_fp16_n257 custom: 10.1500 us
+PASSED abs/abs_fp16_n4096 official: 2.4200 us
+PASSED abs/abs_fp16_n4096 custom: 10.1300 us
+PASSED abs/abs_fp16_n16384 official: 2.7100 us
+PASSED abs/abs_fp16_n16384 custom: 10.3100 us
+PASSED abs/abs_fp16_n65536 official: 3.0700 us
+PASSED abs/abs_fp16_n65536 custom: 11.0800 us
+PASSED abs/abs_fp16_n262144 official: 3.6800 us
+PASSED abs/abs_fp16_n262144 custom: 14.4900 us
+PASSED abs/abs_fp16_n1048576 official: 6.6300 us
+PASSED abs/abs_fp16_n1048576 custom: 27.5900 us
+PASSED abs/abs_fp16_n1048579 official: 6.8100 us
+PASSED abs/abs_fp16_n1048579 custom: 27.4100 us
+Traceback (most recent call last):
+  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/test.py", line 9, in <module>
+    raise SystemExit(main(Path(__file__).resolve().parent))
+  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 414, in main
+    return evaluate(operator, args)
+  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 292, in evaluate
+    raise ValueError(f"Missing unique trace range: {marker}")
+ValueError: Missing unique trace range: migration:abs_fp32_n257:official

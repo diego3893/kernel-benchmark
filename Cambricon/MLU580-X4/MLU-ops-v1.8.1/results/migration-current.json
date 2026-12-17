@@ -1,0 +1,31 @@
+{
+  "schema_profile": "flashinfer-trace-mlu-v1",
+  "operators": {
+    "abs": {
+      "migration_index": "../abs/migration.json",
+      "acceptance": "../abs/results/migration-20261217-v2/acceptance.json",
+      "labels": "../abs/results/migration-20261217-v2/labels.jsonl",
+      "traces": "../abs/results/migration-20261217-v2/traces.jsonl",
+      "physical_card": 0,
+      "status": "PASSED"
+    },
+    "sqrt": {
+      "migration_index": "../sqrt/migration.json",
+      "acceptance": "../sqrt/results/migration-20261217-v2/acceptance.json",
+      "labels": "../sqrt/results/migration-20261217-v2/labels.jsonl",
+      "traces": "../sqrt/results/migration-20261217-v2/traces.jsonl",
+      "physical_card": 1,
+      "status": "PASSED"
+    }
+  },
+  "totals": {
+    "operators": 2,
+    "cases": 31,
+    "labels": 62,
+    "batch_records": 310,
+    "official_gtest_labels": 31,
+    "official_gtest_batches": 155
+  },
+  "status": "PASSED",
+  "upstream_flashinfer_runner_supported": false
+}

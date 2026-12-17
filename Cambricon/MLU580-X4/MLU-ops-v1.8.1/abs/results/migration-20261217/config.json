@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "operator": "abs",
+  "protocol": {
+    "warmup": 50,
+    "batches": 5,
+    "calls_per_batch": 100,
+    "captured_calls": 10,
+    "seed": 23,
+    "atol": 0.002,
+    "rtol": 0.002
+  },
+  "cases": [
+    {
+      "case_id": "abs_fp32_n257",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n257.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 257,
+      "input_shapes": [
+        [
+          257
+        ]
+      ],
+      "output_shapes": [
+        [
+          257
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp32_n4096",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n4096.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 4096,
+      "input_shapes": [
+        [
+          4096
+        ]
+      ],
+      "output_shapes": [
+        [
+          4096
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp32_n16384",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n16384.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 16384,
+      "input_shapes": [
+        [
+          16384
+        ]
+      ],
+      "output_shapes": [
+        [
+          16384
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp32_n65536",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n65536.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 65536,
+      "input_shapes": [
+        [
+          65536
+        ]
+      ],
+      "output_shapes": [
+        [
+          65536
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp32_n262144",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n262144.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 262144,
+      "input_shapes": [
+        [
+          262144
+        ]
+      ],
+      "output_shapes": [
+        [
+          262144
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp32_n1048576",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n1048576.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 1048576,
+      "input_shapes": [
+        [
+          1048576
+        ]
+      ],
+      "output_shapes": [
+        [
+          1048576
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp32_n1048579",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n1048579.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 1048579,
+      "input_shapes": [
+        [
+          1048579
+        ]
+      ],
+      "output_shapes": [
+        [
+          1048579
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp32_n4194304",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp32_n4194304.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp32",
+      "sweep": "num_elements",
+      "num_elements": 4194304,
+      "input_shapes": [
+        [
+          4194304
+        ]
+      ],
+      "output_shapes": [
+        [
+          4194304
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp16_n257",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp16_n257.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp16",
+      "sweep": "num_elements",
+      "num_elements": 257,
+      "input_shapes": [
+        [
+          257
+        ]
+      ],
+      "output_shapes": [
+        [
+          257
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp16_n4096",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp16_n4096.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp16",
+      "sweep": "num_elements",
+      "num_elements": 4096,
+      "input_shapes": [
+        [
+          4096
+        ]
+      ],
+      "output_shapes": [
+        [
+          4096
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp16_n16384",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp16_n16384.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp16",
+      "sweep": "num_elements",
+      "num_elements": 16384,
+      "input_shapes": [
+        [
+          16384
+        ]
+      ],
+      "output_shapes": [
+        [
+          16384
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp16_n65536",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp16_n65536.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp16",
+      "sweep": "num_elements",
+      "num_elements": 65536,
+      "input_shapes": [
+        [
+          65536
+        ]
+      ],
+      "output_shapes": [
+        [
+          65536
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp16_n262144",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp16_n262144.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp16",
+      "sweep": "num_elements",
+      "num_elements": 262144,
+      "input_shapes": [
+        [
+          262144
+        ]
+      ],
+      "output_shapes": [
+        [
+          262144
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp16_n1048576",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp16_n1048576.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp16",
+      "sweep": "num_elements",
+      "num_elements": 1048576,
+      "input_shapes": [
+        [
+          1048576
+        ]
+      ],
+      "output_shapes": [
+        [
+          1048576
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    },
+    {
+      "case_id": "abs_fp16_n1048579",
+      "operator": "abs",
+      "case_path": "abs/test_case/abs_fp16_n1048579.prototxt",
+      "layout": "ARRAY",
+      "tile": null,
+      "dtype": "fp16",
+      "sweep": "num_elements",
+      "num_elements": 1048579,
+      "input_shapes": [
+        [
+          1048579
+        ]
+      ],
+      "output_shapes": [
+        [
+          1048579
+        ]
+      ],
+      "input_distribution": {
+        "uniform": [
+          -2,
+          2
+        ],
+        "seed": 23
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "cncc",
+    "--bang-mlu-arch=mtp_613",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "-std=c++14",
+    "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/mlu_/kernel.mlu",
+    "-I/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1",
+    "-L/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/lib",
+    "-lmluops",
+    "-lcnrt",
+    "-o",
+    "/home/i_kelei/zcx-kernel-benchmark/build/migration/sqrt/kernel.so",
+    "--gcc-toolchain=/home/i_kelei/cambricon-profiling-research/20261026/gcc11"
+  ],
+  "library_sha256": "7750b532dc708ec9d7c29720f5418a8291ff6c877f34857c0496720e19cff33c",
+  "upstream_commit": "9b0c8565f28ba8313cf0e6895133f3c69c305dd3",
+  "upstream_library_sha256": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b",
+  "gtest_sha256": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+  "source_sha256": {
+    "mlu_/kernel.mlu": "848ba744e14bf2a0b3cebdfcf2522774c26dc241577ef4f1971f7fb98c143279",
+    "../migration_native.h": "c64d73b007b076fa8d4124997a4e01d212bce27ae1a91f79f9d601cfb373689b"
+  }
+}
