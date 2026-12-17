@@ -1,0 +1,37 @@
+{
+  "case_id": "prediction_indice_convolution_backward_data_05_ff10f99d",
+  "physical_card": 1,
+  "case_sha256": "ff10f99deb7018c343350adaa9834582531bf23704fed02a9cd2359e99b2c4fb",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "MLUBlockScatterNdDldUpdate(void*, void*, void*, int, unsigned long, unsigned long, unsigned long, cnnlDataType_t, unsigned int, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)[U1]": 1,
+    "void MLUMatMulGepb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, int, int, int, int, int, int, int, float, float, bool, bool)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 2,
+    "void MLUUnion1TemplateKernelGatherNd<int, int, int, int, int, int, int, int, int, int, int>(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void mluKernelOperationTwoToEightNumVector<(OperationMode)0, float>(void*, GdramHub, unsigned long)[BLOCK]": 1
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "MLUBlockScatterNdDldUpdate(void*, void*, void*, int, unsigned long, unsigned long, unsigned long, cnnlDataType_t, unsigned int, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)[U1]": 1,
+    "void MLUMatMulGepb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, int, int, int, int, int, int, int, float, float, bool, bool)[U1]": 1,
+    "void MLUUnion1KernelFillHostValue<unsigned int>(void*, unsigned long, unsigned int)[U1]": 2,
+    "void MLUUnion1TemplateKernelGatherNd<int, int, int, int, int, int, int, int, int, int, int>(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void mluKernelOperationTwoToEightNumVector<(OperationMode)0, float>(void*, GdramHub, unsigned long)[BLOCK]": 1
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797525126872853896/kernels.cnperf-rep": "b986173dc20091ea982c0f6f3dbbe0d2c3465633948e94e607e6e7357ca364a7",
+    "attempt-1797525126872853896/case.xml": "d42047b13939245e01627162f5a67efd264b73cc8a4f9ac0173157fbd933b355",
+    "attempt-1797525126872853896/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797525126872853896/record.log": "baa00a4ee355a015e911fe07d9d50815da6eaf27407f3ea34628a9df9eb26088",
+    "attempt-1797525126872853896/export.log": "f3f7179923424e10d0f2cf4ff1e6b925e2d8d52b2268aa813d5662d842887514",
+    "attempt-1797525126872853896/timechart/kernels.json": "6dbac15aa2f704eca19cfeebdcf4c258dbbf22620473088c236324c49e024ed3"
+  }
+}

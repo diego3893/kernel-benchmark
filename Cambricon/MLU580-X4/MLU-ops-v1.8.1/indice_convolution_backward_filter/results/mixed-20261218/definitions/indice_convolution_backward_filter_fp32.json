@@ -1,0 +1,75 @@
+{
+  "name": "indice_convolution_backward_filter_fp32",
+  "op_type": "indice_convolution_backward_filter",
+  "tags": [
+    "compute:matrix+vector"
+  ],
+  "axes": {
+    "N": {
+      "type": "var"
+    },
+    "CI": {
+      "type": "var"
+    },
+    "CO": {
+      "type": "var"
+    },
+    "OFFSETS": {
+      "type": "var"
+    },
+    "TWO": {
+      "type": "const",
+      "value": 2
+    },
+    "ONE": {
+      "type": "const",
+      "value": 1
+    }
+  },
+  "reference": "\"\"\"Sparse convolution mathematical reference, without MLU-OPS calls.\"\"\"\nimport torch\n\ndef run(a, b, pairs, counts, output):\n    output.zero_()\n    for offset, count in enumerate(counts):\n        if count == 0:\n            continue\n        src = pairs[offset,0,:count].long()\n        dst = pairs[offset,1,:count].long()\n        shape = output.shape\n        output.reshape(len(counts),a.shape[1],b.shape[1])[offset].copy_(a[src].T @ b[dst])\n    return output\n",
+  "inputs": {
+    "a": {
+      "shape": [
+        "N",
+        "CI"
+      ],
+      "dtype": "float32"
+    },
+    "b": {
+      "shape": [
+        "N",
+        "CO"
+      ],
+      "dtype": "float32"
+    },
+    "pairs": {
+      "shape": [
+        "OFFSETS",
+        "TWO",
+        "N"
+      ],
+      "dtype": "int32"
+    },
+    "counts": {
+      "shape": [
+        "OFFSETS"
+      ],
+      "dtype": "int64"
+    }
+  },
+  "outputs": {
+    "output": {
+      "shape": [
+        "ONE",
+        "OFFSETS",
+        "CI",
+        "CO"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "mlu_extension": {
+    "symbolic_shapes": "See each workload's tensor_shapes; role fixes layout",
+    "scope": "inverse=0, sub_m=0, positive unique indices; FP32"
+  }
+}

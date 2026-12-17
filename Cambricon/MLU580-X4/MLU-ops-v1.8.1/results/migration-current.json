@@ -16,15 +16,45 @@
       "traces": "../sqrt/results/migration-20261217-v2/traces.jsonl",
       "physical_card": 1,
       "status": "PASSED"
+    },
+    "indice_convolution_forward": {
+      "migration_index": "../indice_convolution_forward/migration.json",
+      "acceptance": "../indice_convolution_forward/results/mixed-20261218-v2/acceptance.json",
+      "labels": "../indice_convolution_forward/results/mixed-20261218-v2/labels.jsonl",
+      "traces": "../indice_convolution_forward/results/mixed-20261218-v2/traces.jsonl",
+      "physical_card": 0,
+      "status": "PASSED",
+      "compute": "matrix+vector"
+    },
+    "indice_convolution_backward_data": {
+      "migration_index": "../indice_convolution_backward_data/migration.json",
+      "acceptance": "../indice_convolution_backward_data/results/mixed-20261218-v2/acceptance.json",
+      "labels": "../indice_convolution_backward_data/results/mixed-20261218-v2/labels.jsonl",
+      "traces": "../indice_convolution_backward_data/results/mixed-20261218-v2/traces.jsonl",
+      "physical_card": 1,
+      "status": "PASSED",
+      "compute": "matrix+vector"
+    },
+    "indice_convolution_backward_filter": {
+      "migration_index": "../indice_convolution_backward_filter/migration.json",
+      "acceptance": "../indice_convolution_backward_filter/results/mixed-20261218-v2/acceptance.json",
+      "labels": "../indice_convolution_backward_filter/results/mixed-20261218-v2/labels.jsonl",
+      "traces": "../indice_convolution_backward_filter/results/mixed-20261218-v2/traces.jsonl",
+      "physical_card": 2,
+      "status": "PASSED",
+      "compute": "matrix+vector"
     }
   },
   "totals": {
-    "operators": 2,
-    "cases": 31,
-    "labels": 62,
-    "batch_records": 310,
-    "official_gtest_labels": 31,
-    "official_gtest_batches": 155
+    "operators": 5,
+    "cases": 67,
+    "labels": 134,
+    "batch_records": 670,
+    "official_gtest_labels": 67,
+    "official_gtest_batches": 335,
+    "mixed_operators": 3,
+    "mixed_cases": 36,
+    "mixed_labels": 72
   },
   "status": "PASSED",
   "upstream_flashinfer_runner_supported": false

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "cncc",
+    "--bang-mlu-arch=mtp_613",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "-std=c++14",
+    "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_data/mlu_/kernel.mlu",
+    "-I/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1",
+    "-I/home/i_kelei/zcx-kernel-benchmark/tools/vendor/flaggems-root/usr/local/neuware/include",
+    "-L/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/lib",
+    "-lmluops",
+    "-lcnnl",
+    "-lcnrt",
+    "-o",
+    "/home/i_kelei/zcx-kernel-benchmark/build/migration/indice_convolution_backward_data/kernel.so",
+    "--gcc-toolchain=/home/i_kelei/cambricon-profiling-research/20261026/gcc11"
+  ],
+  "library_sha256": "bf8cca03f71867475453b1b00734690c4c23a05d205817a672bc760a5623e23f",
+  "upstream_commit": "9b0c8565f28ba8313cf0e6895133f3c69c305dd3",
+  "upstream_library_sha256": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b",
+  "source_sha256": {
+    "mlu_/kernel.mlu": "b3a4765bb23ab94a374d5e45b8fb15c9cde2f5508268f937e5c98db919e1f4eb",
+    "../sparse_native.h": "d200d4afc9549bf2379b1249b17ca55f552fa72adfe363afa34a648b7050ce23"
+  },
+  "custom_matrix_backend": "CNNL FP32 MatMul; TF32 disabled",
+  "custom_vector_backend": "independent BANG C gather/scatter/zero"
+}
