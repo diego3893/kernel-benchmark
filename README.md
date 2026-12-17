@@ -20,9 +20,11 @@ MLU-OPS的当前总索引列出77个算子的用例、标签和逐批记录。�
 
 ## 批量运行
 
+2026-12-18已新增3个混合算子迁移： [稀疏卷积正向](Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_forward/README.md) 、 [输入梯度反向](Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_data/README.md) 、 [滤波器梯度反向](Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_filter/README.md) 。各12组配置，新增72条官方/自实现标签和360条计时批次；实际追踪均包含矩阵及向量阶段。自实现使用独立BANG C向量阶段与CNNL矩阵乘，矩阵核心依赖已明确标注。 [迁移总索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/migration-current.json)
+
 abs、sqrt已迁移到逐算子YAML用例、PyTorch参考、官方DPS入口和独立BANG C实现。新格式另有62条标签及310条计时批次，官方GTest新轮另有31条标签；这些记录不并入上表的历史1222条记录。 [abs迁移与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/README.md) · [sqrt迁移与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/README.md)
 
-新格式通过 `--format flashinfer` 选择，当前支持abs、sqrt。多个指定MLU卡并行分担算子，每个算子同时验证官方和自实现。默认跳过YAML未变化且已验收的结果， `--all` 可重跑。数据组织参考FlashInfer Trace，MLU设备执行由本仓库适配，入口不依赖上游FlashInfer CUDA执行器。
+新格式通过 `--format flashinfer` 选择，当前支持abs、sqrt和上述3个混合算子。多个指定MLU卡并行分担算子，每个算子验证官方和自实现。默认跳过YAML未变化且已验收的结果， `--all` 可重跑。数据组织参考FlashInfer Trace，MLU设备执行由本仓库适配，入口不依赖上游FlashInfer CUDA执行器。
 
 ```bash
 python3 benchmark.py --platform mlu580-x4 --format flashinfer --dry-run
