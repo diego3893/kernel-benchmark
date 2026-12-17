@@ -3,19 +3,21 @@
   "operators": {
     "abs": {
       "migration_index": "../abs/migration.json",
-      "acceptance": "../abs/results/migration-20261217-v2/acceptance.json",
-      "labels": "../abs/results/migration-20261217-v2/labels.jsonl",
-      "traces": "../abs/results/migration-20261217-v2/traces.jsonl",
+      "acceptance": "../abs/results/unary-isolated-20261218-v2/acceptance.json",
+      "labels": "../abs/results/unary-isolated-20261218-v2/labels.jsonl",
+      "traces": "../abs/results/unary-isolated-20261218-v2/traces.jsonl",
       "physical_card": 0,
-      "status": "PASSED"
+      "status": "PASSED",
+      "custom_binary_isolated": true
     },
     "sqrt": {
       "migration_index": "../sqrt/migration.json",
-      "acceptance": "../sqrt/results/migration-20261217-v2/acceptance.json",
-      "labels": "../sqrt/results/migration-20261217-v2/labels.jsonl",
-      "traces": "../sqrt/results/migration-20261217-v2/traces.jsonl",
+      "acceptance": "../sqrt/results/unary-isolated-20261218-v2/acceptance.json",
+      "labels": "../sqrt/results/unary-isolated-20261218-v2/labels.jsonl",
+      "traces": "../sqrt/results/unary-isolated-20261218-v2/traces.jsonl",
       "physical_card": 1,
-      "status": "PASSED"
+      "status": "PASSED",
+      "custom_binary_isolated": true
     },
     "indice_convolution_forward": {
       "migration_index": "../indice_convolution_forward/migration.json",
@@ -23,8 +25,10 @@
       "labels": "../indice_convolution_forward/results/mixed-20261218-v2/labels.jsonl",
       "traces": "../indice_convolution_forward/results/mixed-20261218-v2/traces.jsonl",
       "physical_card": 0,
-      "status": "PASSED",
-      "compute": "matrix+vector"
+      "status": "PAUSED",
+      "compute": "matrix+vector",
+      "historical_acceptance_status": "PASSED",
+      "reason": "CNNL matrix implementation retained as historical evidence; custom kernel rewrite paused by user."
     },
     "indice_convolution_backward_data": {
       "migration_index": "../indice_convolution_backward_data/migration.json",
@@ -32,8 +36,10 @@
       "labels": "../indice_convolution_backward_data/results/mixed-20261218-v2/labels.jsonl",
       "traces": "../indice_convolution_backward_data/results/mixed-20261218-v2/traces.jsonl",
       "physical_card": 1,
-      "status": "PASSED",
-      "compute": "matrix+vector"
+      "status": "PAUSED",
+      "compute": "matrix+vector",
+      "historical_acceptance_status": "PASSED",
+      "reason": "CNNL matrix implementation retained as historical evidence; custom kernel rewrite paused by user."
     },
     "indice_convolution_backward_filter": {
       "migration_index": "../indice_convolution_backward_filter/migration.json",
@@ -41,8 +47,10 @@
       "labels": "../indice_convolution_backward_filter/results/mixed-20261218-v2/labels.jsonl",
       "traces": "../indice_convolution_backward_filter/results/mixed-20261218-v2/traces.jsonl",
       "physical_card": 2,
-      "status": "PASSED",
-      "compute": "matrix+vector"
+      "status": "PAUSED",
+      "compute": "matrix+vector",
+      "historical_acceptance_status": "PASSED",
+      "reason": "CNNL matrix implementation retained as historical evidence; custom kernel rewrite paused by user."
     }
   },
   "totals": {
@@ -56,6 +64,18 @@
     "mixed_cases": 36,
     "mixed_labels": 72
   },
-  "status": "PASSED",
-  "upstream_flashinfer_runner_supported": false
+  "status": "PARTIAL",
+  "upstream_flashinfer_runner_supported": false,
+  "totals_scope": "includes historical mixed operator results; only abs and sqrt satisfy current isolated custom implementation acceptance",
+  "active_accepted_totals": {
+    "operators": 2,
+    "cases": 31,
+    "labels": 62,
+    "batch_records": 310
+  },
+  "paused_operators": [
+    "indice_convolution_forward",
+    "indice_convolution_backward_data",
+    "indice_convolution_backward_filter"
+  ]
 }

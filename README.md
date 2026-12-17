@@ -20,16 +20,18 @@ MLU-OPS的当前总索引列出77个算子的用例、标签和逐批记录。�
 
 ## 批量运行
 
-2026-12-18已新增3个混合算子迁移： [稀疏卷积正向](Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_forward/README.md) 、 [输入梯度反向](Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_data/README.md) 、 [滤波器梯度反向](Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_filter/README.md) 。各12组配置，新增72条官方/自实现标签和360条计时批次；实际追踪均包含矩阵及向量阶段。自实现使用独立BANG C向量阶段与CNNL矩阵乘，矩阵核心依赖已明确标注。 [迁移总索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/migration-current.json)
+2026-12-18修正abs、sqrt的自实现路径：专用BANG C源码、DPS加载器与动态库均与官方API隔离；自实现仅链接CNRT，无MLU-OPS/CNNL算子调用。此前3个混合算子使用CNNL矩阵核心的版本保留为历史数据，按用户要求暂缓，不计为当前自实现迁移完成项。 [迁移总索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/migration-current.json)
 
-abs、sqrt已迁移到逐算子YAML用例、PyTorch参考、官方DPS入口和独立BANG C实现。新格式另有62条标签及310条计时批次，官方GTest新轮另有31条标签；这些记录不并入上表的历史1222条记录。 [abs迁移与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/README.md) · [sqrt迁移与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/README.md)
+abs、sqrt隔离修正版已在0、1号卡并行复测：31组用例、62条标签、310条批次；另外31组自实现DPS入口检查通过。官方GTest复用12月17日同卡已验收数据。这些新格式记录不并入上表历史1222条。 [abs说明与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/README.md) · [sqrt说明与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/README.md)
 
-新格式通过 `--format flashinfer` 选择，当前支持abs、sqrt和上述3个混合算子。多个指定MLU卡并行分担算子，每个算子验证官方和自实现。默认跳过YAML未变化且已验收的结果， `--all` 可重跑。数据组织参考FlashInfer Trace，MLU设备执行由本仓库适配，入口不依赖上游FlashInfer CUDA执行器。
+新格式通过 `--format flashinfer` 选择。当前验收范围为abs和sqrt，运行时显式选择这两项；旧混合算子入口仍保留用于历史复现。多卡并行分担算子；abs/sqrt只有YAML与实现源码指纹均未变化且已验收时才跳过， `--all` 可重跑。数据组织参考FlashInfer Trace，设备执行由本仓库MLU扩展完成。
 
 ```bash
-python3 benchmark.py --platform mlu580-x4 --format flashinfer --dry-run
 python3 benchmark.py --platform mlu580-x4 --format flashinfer \
-  --workspace "$HOME/zcx-kernel-benchmark" --devices 0 1 --all
+  --operator mluops/abs --operator mluops/sqrt --dry-run
+python3 benchmark.py --platform mlu580-x4 --format flashinfer \
+  --workspace "$HOME/zcx-kernel-benchmark" --devices 0 1 \
+  --operator mluops/abs --operator mluops/sqrt --all
 ```
 
 在对应的Linux服务器上使用Python 3.9或以上版本。 `--workspace` 指向上游源码、构建目录和环境脚本所在的工作区，卡号是服务器上的物理卡号。
