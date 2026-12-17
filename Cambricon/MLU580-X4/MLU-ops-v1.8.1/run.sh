@@ -60,7 +60,7 @@ mkdir -p "$results"
 mkdir -- "$run_dir"
 filter='abs/*:sqrt/*:nms_rotated/*:ms_deform_attn_forward/*'
 if [[ -n "$operator" ]]; then
-    python3 "$root/stage_cases.py" "$case_dir" "$root/$operator/cases.json" "$run_dir/cases" "$operator"
+    python3 "$root/stage_cases.py" "$case_dir" "${CASE_MANIFEST:-$root/$operator/cases.json}" "$run_dir/cases" "$operator"
     case_dir=$run_dir/cases
     filter="$operator/*"
     cp -- "$case_dir/manifest.json" "$run_dir/cases.json"

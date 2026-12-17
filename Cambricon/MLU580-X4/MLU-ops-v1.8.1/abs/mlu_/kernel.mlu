@@ -1,0 +1,30 @@
+// Independent BANG C implementation. No MLU-absS kernel source is copied.
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_abs_vector(const void *input, void *output, int count, int dtype){
+    __nram__ float values[4096];
+    __nram__ half halves[4096];
+    for(int start=taskId*4096; start<count; start+=taskDim*4096){
+        int actual = count-start<4096 ? count-start : 4096;
+        int aligned = (actual+127)/128*128;
+        __bang_write_value(values, 4096, 0.0f);
+        if(dtype == 0){
+            __memcpy(values, (const float *)input+start, actual*sizeof(float), GDRAM2NRAM);
+        }else{
+            __memcpy(halves, (const half *)input+start, actual*sizeof(half), GDRAM2NRAM);
+            __bang_half2float(values, halves, actual);
+        }
+        __bang_abs(values, values, aligned);
+        if(dtype == 0){
+            __memcpy((float *)output+start, values, actual*sizeof(float), NRAM2GDRAM);
+        }else{
+            __bang_float2half_rn(halves, values, aligned);
+            __memcpy((half *)output+start, halves, actual*sizeof(half), NRAM2GDRAM);
+        }
+    }
+}
+
+#define ZCX_KERNEL zcx_abs_vector
+#define ZCX_OFFICIAL(ctx, input, output) mluOpAbs(ctx->handle, ctx->desc, input, ctx->desc, output)
+#include "../../migration_native.h"

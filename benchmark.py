@@ -238,7 +238,10 @@ def run_pending(pending, args, env):
         cards = ",".join(map(str, devices))
         print(f"START {args.platform} {job.key} cards={cards}", flush=True)
         try:
-            run_job(job, args.platform, args.run_id, devices, cases, env.copy())
+            if getattr(args, "format", "legacy") == "flashinfer":
+                command("bash", MLUOPS / "run_migration.sh", job.name, devices[0], args.run_id, env=env.copy())
+            else:
+                run_job(job, args.platform, args.run_id, devices, cases, env.copy())
         except (subprocess.CalledProcessError, OSError, ValueError) as error:
             print(f"FAILED {job.key} cards={cards}: {error}", file=sys.stderr, flush=True)
             return job.key
@@ -271,6 +274,8 @@ def run_pending(pending, args, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", choices=PLATFORMS, required=True)
+    parser.add_argument("--format", choices=("legacy", "flashinfer"), default="legacy",
+                        help="flashinfer selects migrated per-op MLU suites (official and custom implementations)")
     parser.add_argument("--devices", type=int, nargs="+", help="Physical card IDs; MLU jobs share these cards")
     parser.add_argument("--replicate-mlu", action="store_true",
                         help="Run every MLU-OPS operator on each specified card sequentially")
@@ -285,6 +290,8 @@ def main():
     parser.add_argument("--trace-run", type=Path,
                         help="With --trace-only, finish traces for one existing MLU-OPS run directory without retiming")
     args = parser.parse_args()
+    if args.format == "flashinfer" and (args.platform != "mlu580-x4" or args.trace_only or args.replicate_mlu):
+        parser.error("--format flashinfer requires MLU580-X4; trace recovery/replication use the legacy entry")
     if args.trace_probe and not args.trace_only:
         parser.error("--trace-probe requires --trace-only")
     if args.trace_run and not args.trace_only:
@@ -333,6 +340,9 @@ def main():
     if args.replicate_mlu and args.platform != "mlu580-x4":
         parser.error("--replicate-mlu requires --platform mlu580-x4")
     jobs = jobs_for(args.platform)
+    if args.format == "flashinfer":
+        jobs = [job for job in jobs if job.backend == "mluops"
+                and (job.path / "test.py").is_file() and (job.path / "cases.yaml").is_file()]
     if args.operator and (missing := set(args.operator) - {job.key for job in jobs}):
         parser.error(f"Unconfigured operators for {args.platform}: {', '.join(sorted(missing))}")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run_id):
@@ -343,7 +353,19 @@ def main():
         if args.operator and job.key not in args.operator:
             continue
         cases = job.cases()
-        planned = args.all or not complete(job, cases)
+        if args.format == "flashinfer":
+            selected = job.path / "migration.json"
+            accepted = False
+            if selected.is_file():
+                migration = read_json(selected)
+                acceptance_path = job.path / migration["index"]
+                config_path = acceptance_path.parent / "cases.yaml"
+                accepted = (migration.get("status") == "accepted" and acceptance_path.is_file()
+                            and read_json(acceptance_path).get("status") == "PASSED" and config_path.is_file()
+                            and config_path.read_text(encoding="utf-8") == (job.path / "cases.yaml").read_text(encoding="utf-8"))
+            planned = args.all or not accepted
+        else:
+            planned = args.all or not complete(job, cases)
         print(f"{'RUN' if planned else 'SKIP'} {args.platform} {job.key} ({len(cases)} cases)", flush=True)
         if planned:
             pending.append((job, cases))
