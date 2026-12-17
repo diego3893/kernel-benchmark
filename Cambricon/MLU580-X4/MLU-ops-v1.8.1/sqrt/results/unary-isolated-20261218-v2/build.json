@@ -1,0 +1,63 @@
+{
+  "binary_layout": "isolated-unary-v2",
+  "commands": {
+    "custom": [
+      "cncc",
+      "--bang-mlu-arch=mtp_613",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-std=c++14",
+      "--gcc-toolchain=/home/i_kelei/cambricon-profiling-research/20261026/gcc11",
+      "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/mlu_/kernel.mlu",
+      "-lcnrt",
+      "-o",
+      "/home/i_kelei/zcx-kernel-benchmark/build/migration/sqrt/custom.so"
+    ],
+    "official": [
+      "cncc",
+      "--bang-mlu-arch=mtp_613",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-std=c++14",
+      "--gcc-toolchain=/home/i_kelei/cambricon-profiling-research/20261026/gcc11",
+      "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/official_/kernel.cpp",
+      "-I/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1",
+      "-I/home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/include",
+      "-L/home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/lib64",
+      "-L/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/lib",
+      "-lmluops",
+      "-lcnrt",
+      "-o",
+      "/home/i_kelei/zcx-kernel-benchmark/build/migration/sqrt/official.so"
+    ]
+  },
+  "library_sha256": "49514f21d19bc17647d3d0ac41bfd0495c39c684e8bd74836cb854f88df21d4b",
+  "official_library_sha256": "4adbb0f7a8a4d46ff6e851375fc4274eaba105378c99b51ebcb3ab5767fa4c3a",
+  "isolation": {
+    "status": "PASSED",
+    "needed": [
+      "libcnrt.so",
+      "libc.so.6"
+    ],
+    "dynamic_section": "\nDynamic section at offset 0x3df8 contains 26 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libcnrt.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x1000\n 0x000000000000000d (FINI)               0x133c\n 0x0000000000000019 (INIT_ARRAY)         0x4dd8\n 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x4de8\n 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)\n 0x0000000000000004 (HASH)               0x200\n 0x000000006ffffef5 (GNU_HASH)           0x250\n 0x0000000000000005 (STRTAB)             0x3c8\n 0x0000000000000006 (SYMTAB)             0x278\n 0x000000000000000a (STRSZ)              325 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x5000\n 0x0000000000000002 (PLTRELSZ)           168 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x658\n 0x0000000000000007 (RELA)               0x550\n 0x0000000000000008 (RELASZ)             264 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x530\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x50e\n 0x000000006ffffff9 (RELACOUNT)          6\n 0x0000000000000000 (NULL)               0x0\n",
+    "dynamic_symbols": "                 U __bangPopCallConfiguration\n                 U __bangPushCallConfiguration\n                 U __bangRegisterFatBinary\n                 U __bangRegisterFunction\n                 U __bangUnregisterFatBinary\n                 U cnrtGetLastError\n                 U cnrtInvokeKernel\n                 w __cxa_finalize@GLIBC_2.2.5\n                 w __gmon_start__\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n0000000000001170 T _Z15zcx_sqrt_vectorPKvPvii\n00000000000011f0 T zcx_custom_launch\n",
+    "ldd": "\tlinux-vdso.so.1 (0x00007fff0b163000)\n\tlibcnrt.so => /home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/lib64/libcnrt.so (0x00007fe045de9000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fe045bb5000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fe045989000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fe0458a2000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fe045880000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fe045ef6000)\n",
+    "forbidden_imports": []
+  },
+  "upstream_commit": "9b0c8565f28ba8313cf0e6895133f3c69c305dd3",
+  "upstream_library_sha256": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b",
+  "gtest_sha256": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+  "source_sha256": {
+    "sqrt/mlu_/kernel.mlu": "ed38ec60fdb21afb0556c387ae864610a70f35e05ef63ec155d21e1c5aee67a9",
+    "sqrt/mlu_/adapter.py": "0053e556588a3eaa3708089908fff54197acec90311b2201b55e97893b12dc2f",
+    "sqrt/official_/kernel.cpp": "83c0b430f3a8a5019c63e1e9d00a518b98571b992b965b65df3919f11ec5fc5c",
+    "sqrt/official_/adapter.py": "ff058ab0b77dfc4542670e23fa2937113adbc965b61fe33fc1cdc56768bded4a",
+    "unary_runtime.py": "18625d0add06ba6c5a19efd7b4b7175b87d0033093edee142d83f4aeae75bbfa",
+    "unary_custom_runtime.py": "aae6bfcba71bac285d499f50edeb353909eb2a24683f81c8aedf0aca0c888338",
+    "unary_official_runtime.py": "9808cab2a790cdd6dda5c44608c6886ce764d2a5cbc135a92f820137de79c15f",
+    "unary_official.h": "b92dc87a54d3def7acf8fdcb59f0caa936cfc3f5ed5f0d1696432e4c2df2e27a",
+    "migration.py": "81e96f3feb2e2bff813c91a206329f4a8cf0855f23bf341e64c5bad582a5c192"
+  }
+}

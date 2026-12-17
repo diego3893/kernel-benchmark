@@ -1,0 +1,75 @@
+{
+  "name": "abs_fp16_official_mlu580",
+  "definition": "abs_fp16_array",
+  "author": "Cambricon MLU-OPS",
+  "description": "MLU-OPS v1.8.1 API",
+  "spec": {
+    "language": "python",
+    "target_hardware": [
+      "CAMBRICON_MLU580_X4"
+    ],
+    "entry_point": "abs/official_/adapter.py::run",
+    "destination_passing_style": true,
+    "dependencies": [
+      "CNToolkit",
+      "MLU-OPS==1.8.1"
+    ]
+  },
+  "sources": [
+    {
+      "path": "abs/official_/kernel.cpp",
+      "content": "#define ZCX_OFFICIAL(ctx, input, output) mluOpAbs(ctx->handle, ctx->desc, input, ctx->desc, output)\n#include \"../../unary_official.h\"\n"
+    },
+    {
+      "path": "unary_official.h",
+      "content": "// Host adapter for the official MLU-OPS baseline only.\n#include \"mlu_op.h\"\n#include <new>\n\nstruct ZcxContext{\n    mluOpHandle_t handle = nullptr;\n    mluOpTensorDescriptor_t desc = nullptr;\n    cnrtQueue_t queue;\n    int count;\n    int dtype;\n};\n\nextern \"C\" int zcx_official_destroy(ZcxContext *ctx){\n    int status = 0;\n    if(ctx){\n        if(ctx->desc){\n            status |= (int)mluOpDestroyTensorDescriptor(ctx->desc);\n        }\n        if(ctx->handle){\n            status |= (int)mluOpDestroy(ctx->handle);\n        }\n        delete ctx;\n    }\n    return status;\n}\n\nextern \"C\" int zcx_official_create(ZcxContext **result, int count, int dtype){\n    if(count<=0 || (dtype!=0 && dtype!=1)){\n        return -1;\n    }\n    ZcxContext *ctx = new(std::nothrow) ZcxContext;\n    if(!ctx){\n        return -2;\n    }\n    ctx->count = count;\n    ctx->dtype = dtype;\n    int status = (int)mluOpCreate(&ctx->handle);\n    if(!status){\n        status = (int)mluOpCreateTensorDescriptor(&ctx->desc);\n    }\n    if(!status){\n        status = (int)mluOpSetTensorDescriptor(ctx->desc, MLUOP_LAYOUT_ARRAY,\n                    dtype==0 ? MLUOP_DTYPE_FLOAT : MLUOP_DTYPE_HALF, 1, &count);\n    }\n    if(status){\n        zcx_official_destroy(ctx);\n        return status;\n    }\n    *result = ctx;\n    return 0;\n}\n\nextern \"C\" int zcx_official_launch(ZcxContext *ctx, const void *input, void *output, void *queue){\n    if(!ctx || !input || !output || !queue){\n        return -1;\n    }\n    int status = (int)mluOpSetQueue(ctx->handle, (cnrtQueue_t)queue);\n    return status ? status : (int)ZCX_OFFICIAL(ctx, input, output);\n}\n"
+    },
+    {
+      "path": "abs/official_/adapter.py",
+      "content": "\"\"\"DPS entry with a dedicated native library; no solution selector.\"\"\"\nfrom pathlib import Path\nimport sys\nsys.path.insert(0, str(Path(__file__).resolve().parents[2]))\nfrom unary_official_runtime import run as run_native\n\ndef run(x, output):\n    return run_native(Path(__file__).resolve().parents[1], x, output)\n"
+    },
+    {
+      "path": "unary_runtime.py",
+      "content": "\"\"\"CNRT/PyTorch stream and input checks; no operator-library dispatch.\"\"\"\ndef check(status):\n    if status:\n        raise RuntimeError(f\"Unary native status {status}\")\n\n\ndef queue():\n    import torch_mlu\n    return torch_mlu._MLUC._mlu_getCurrentRawStream(0)\n\n\ndef validate(x, output):\n    import torch\n    if (x.dtype not in {torch.float32, torch.float16} or x.ndim != 1 or x.numel() <= 0\n            or not x.is_contiguous() or not output.is_contiguous()\n            or x.shape != output.shape or x.dtype != output.dtype\n            or x.device != output.device or x.device.type != \"mlu\" or x.data_ptr() == output.data_ptr()):\n        raise ValueError(\"Expected distinct contiguous 1-D fp32/fp16 tensors on the same MLU\")\n    return int(x.dtype == torch.float16)\n\n"
+    },
+    {
+      "path": "unary_official_runtime.py",
+      "content": "\"\"\"Dedicated official unary loader; no fallback to another implementation.\"\"\"\nimport atexit\nimport ctypes\nimport os\nfrom pathlib import Path\nfrom unary_runtime import check, queue, validate\n\nclass OfficialKernel:\n    def __init__(self, library, count, dtype):\n        self.lib = ctypes.CDLL(str(library))\n        ptr = ctypes.c_void_p\n        self.lib.zcx_official_create.argtypes = [ctypes.POINTER(ptr), ctypes.c_int, ctypes.c_int]\n        self.lib.zcx_official_create.restype = ctypes.c_int\n        self.lib.zcx_official_launch.argtypes = [ptr, ptr, ptr, ptr]\n        self.lib.zcx_official_launch.restype = ctypes.c_int\n        self.lib.zcx_official_destroy.argtypes = [ptr]\n        self.lib.zcx_official_destroy.restype = ctypes.c_int\n        self.context = ptr()\n        check(self.lib.zcx_official_create(ctypes.byref(self.context), count, dtype))\n\n    def launch(self, x, output):\n        check(self.lib.zcx_official_launch(self.context, x.data_ptr(), output.data_ptr(), queue()))\n\n    def close(self):\n        if self.context:\n            check(self.lib.zcx_official_destroy(self.context))\n            self.context = ctypes.c_void_p()\n\n\n_CACHE = {}\n\ndef run(operator, x, output):\n    dtype = validate(x, output)\n    workspace = Path(os.environ.get(\"BENCH_WORKSPACE\", operator.parents[4]))\n    library = workspace / \"build/migration\" / operator.name / \"official.so\"\n    key = (str(library.resolve()), str(x.device), x.numel(), dtype)\n    if key not in _CACHE:\n        _CACHE[key] = OfficialKernel(library, x.numel(), dtype)\n    _CACHE[key].launch(x, output)\n    return output\n\n@atexit.register\ndef release():\n    for entry in _CACHE.values():\n        entry.close()\n    _CACHE.clear()\n"
+    }
+  ],
+  "mlu_extension": {
+    "language": "bangc",
+    "binary": "official.so",
+    "build": {
+      "command": [
+        "cncc",
+        "--bang-mlu-arch=mtp_613",
+        "-O3",
+        "-shared",
+        "-fPIC",
+        "-std=c++14",
+        "--gcc-toolchain=/home/i_kelei/cambricon-profiling-research/20261026/gcc11",
+        "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/official_/kernel.cpp",
+        "-I/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1",
+        "-I/home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/include",
+        "-L/home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/lib64",
+        "-L/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/lib",
+        "-lmluops",
+        "-lcnrt",
+        "-o",
+        "/home/i_kelei/zcx-kernel-benchmark/build/migration/abs/official.so"
+      ],
+      "library_sha256": "f565b7fb58c7dc24204bbf2dbb897a5a671b02d665d9f4026961471e961a653b",
+      "source_sha256": {
+        "abs/official_/kernel.cpp": "2239713300d4dd127aba3cb87965b5f90fe41fb64b57c5c9b7b9e4e1b6b64741",
+        "unary_official.h": "b92dc87a54d3def7acf8fdcb59f0caa936cfc3f5ed5f0d1696432e4c2df2e27a",
+        "abs/official_/adapter.py": "ff058ab0b77dfc4542670e23fa2937113adbc965b61fe33fc1cdc56768bded4a",
+        "unary_runtime.py": "18625d0add06ba6c5a19efd7b4b7175b87d0033093edee142d83f4aeae75bbfa",
+        "unary_official_runtime.py": "9808cab2a790cdd6dda5c44608c6886ce764d2a5cbc135a92f820137de79c15f"
+      },
+      "upstream_commit": "9b0c8565f28ba8313cf0e6895133f3c69c305dd3",
+      "upstream_library_sha256": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+    },
+    "upstream_runner_supported": false
+  }
+}
