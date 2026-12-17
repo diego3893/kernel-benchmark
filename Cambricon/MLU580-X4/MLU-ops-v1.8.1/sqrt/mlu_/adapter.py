@@ -1,10 +1,8 @@
-"""DPS adapter: input and output follow the shared Definition."""
+"""DPS entry with a dedicated native library; no solution selector."""
 from pathlib import Path
 import sys
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from migration import adapter_run
-
+from unary_custom_runtime import run as run_native
 
 def run(x, output):
-    return adapter_run(Path(__file__).resolve().parents[1], 1, x, output)
+    return run_native(Path(__file__).resolve().parents[1], x, output)

@@ -129,76 +129,91 @@ def config_for(operator):
     return config
 
 
+def isolation_report(custom_library):
+    """Audit ELF dependencies and imports, not just source text or directory names."""
+    dynamic = subprocess.check_output(["readelf", "-d", str(custom_library)], text=True)
+    symbols = subprocess.check_output(["nm", "-D", str(custom_library)], text=True)
+    needed = re.findall(r"Shared library: \[(.*?)\]", dynamic)
+    forbidden = re.compile(r"mluops|cnnl|libtorch|libaten", re.I)
+    if any(forbidden.search(name) for name in needed) or re.search(r"\b(?:mluOp|cnnl)[A-Za-z0-9_]*", symbols):
+        raise ValueError("Custom binary imports an operator library")
+    linked = subprocess.check_output(["ldd", str(custom_library)], text=True)
+    if "not found" in linked or any(forbidden.search(line) for line in linked.splitlines()):
+        raise ValueError("Custom binary has unresolved or forbidden transitive dependencies")
+    if "zcx_custom_launch" not in symbols:
+        raise ValueError("Custom binary has no independent launch entry")
+    return {"status": "PASSED", "needed": needed, "dynamic_section": dynamic,
+            "dynamic_symbols": symbols, "ldd": linked, "forbidden_imports": []}
+
+
+def implementation_fingerprint(operator):
+    paths = [operator / "mlu_/kernel.mlu", operator / "mlu_/adapter.py",
+             operator / "official_/kernel.cpp", operator / "official_/adapter.py",
+             ROOT / "unary_runtime.py", ROOT / "unary_custom_runtime.py", ROOT / "unary_official_runtime.py",
+             ROOT / "unary_official.h", Path(__file__)]
+    return {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}
+
+
+def build_commands(operator, workspace):
+    source = Path(os.environ.get("MLUOPS_SOURCE", os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1")))
+    upstream_build = Path(os.environ.get("MLUOPS_BUILD", workspace / ".checks/mlu-ops-v1.8.1-configure"))
+    target = workspace / "build/migration" / operator.name
+    common = ["cncc", "--bang-mlu-arch=mtp_613", "-O3", "-shared", "-fPIC", "-std=c++14"]
+    if os.environ.get("CAMBRICON_GCC_TOOLCHAIN"):
+        common.append("--gcc-toolchain=" + os.environ["CAMBRICON_GCC_TOOLCHAIN"])
+    custom = common + [str(operator / "mlu_/kernel.mlu"), "-lcnrt", "-o", str(target / "custom.so")]
+    official = common + [str(operator / "official_/kernel.cpp"), "-I" + str(source),
+                         "-I" + str(Path(os.environ["NEUWARE_HOME"]) / "include"),
+                         "-L" + str(Path(os.environ["NEUWARE_HOME"]) / "lib64"),
+                         "-L" + str(upstream_build / "lib"), "-lmluops", "-lcnrt", "-o", str(target / "official.so")]
+    return custom, official
+
+
 def build(operator, workspace):
     source = Path(os.environ.get("MLUOPS_SOURCE", os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1")))
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     if revision != UPSTREAM:
         raise ValueError("Unexpected MLU-OPS source revision")
     subprocess.run(["git", "-C", str(source), "diff", "--quiet", "HEAD", "--"], check=True)
-    upstream_build = Path(os.environ.get("MLUOPS_BUILD", workspace / ".checks/mlu-ops-v1.8.1-configure"))
     target = workspace / "build/migration" / operator.name
     target.mkdir(parents=True, exist_ok=True)
-    library = target / "kernel.so"
-    command = ["cncc", "--bang-mlu-arch=mtp_613", "-O3", "-shared", "-fPIC", "-std=c++14",
-               str(operator / "mlu_/kernel.mlu"), "-I" + str(source),
-               "-L" + str(upstream_build / "lib"), "-lmluops", "-lcnrt", "-o", str(library)]
-    if os.environ.get("CAMBRICON_GCC_TOOLCHAIN"):
-        command.append("--gcc-toolchain=" + os.environ["CAMBRICON_GCC_TOOLCHAIN"])
+    custom, official = build_commands(operator, workspace)
     with (target / "build.log").open("w") as log:
-        subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
-    metadata = {"command": command, "library_sha256": digest(library), "upstream_commit": revision,
+        for command in (custom, official):
+            subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
+    report = isolation_report(target / "custom.so")
+    upstream_build = Path(os.environ.get("MLUOPS_BUILD", workspace / ".checks/mlu-ops-v1.8.1-configure"))
+    metadata = {"binary_layout": "isolated-unary-v2", "commands": {"custom": custom, "official": official},
+                "library_sha256": digest(target / "custom.so"), "official_library_sha256": digest(target / "official.so"),
+                "isolation": report, "upstream_commit": revision,
                 "upstream_library_sha256": digest(upstream_build / "lib/libmluops.so.1"),
                 "gtest_sha256": digest(upstream_build / "test/mluop_gtest"),
-                "source_sha256": {"mlu_/kernel.mlu": digest(operator / "mlu_/kernel.mlu"),
-                                  "../migration_native.h": digest(ROOT / "migration_native.h")}}
+                "source_sha256": implementation_fingerprint(operator)}
     write(target / "build.json", metadata)
-    return library, metadata
+    return target / "custom.so", metadata
 
 
 class Native:
+    """The evaluator selects two different libraries; kernels have no selector."""
     def __init__(self, library, case):
-        self.lib = ctypes.CDLL(str(library))
-        self.lib.zcx_create.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.c_int]
-        self.lib.zcx_create.restype = ctypes.c_int
-        self.lib.zcx_launch.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
-        self.lib.zcx_launch.restype = ctypes.c_int
-        self.lib.zcx_destroy.argtypes = [ctypes.c_void_p]
-        self.lib.zcx_destroy.restype = ctypes.c_int
-        self.context = ctypes.c_void_p()
-        self.check(self.lib.zcx_create(ctypes.byref(self.context), case["num_elements"], int(case["dtype"] == "fp16")))
-
-    @staticmethod
-    def check(status):
-        if status:
-            raise RuntimeError(f"Native MLU adapter status {status}")
+        self.library, self.case = library, case
+        self.loaded = {}
 
     def launch(self, solution, x, output):
-        import torch_mlu
-        queue = torch_mlu._MLUC._mlu_getCurrentRawStream(0)
-        self.check(self.lib.zcx_launch(self.context, solution, x.data_ptr(), output.data_ptr(), queue))
+        from unary_custom_runtime import CustomKernel
+        from unary_official_runtime import OfficialKernel
+        if solution not in {0, 1}:
+            raise ValueError("Unknown unary solution")
+        if solution not in self.loaded:
+            cls = CustomKernel if solution == 1 else OfficialKernel
+            path = self.library if solution == 1 else self.library.with_name("official.so")
+            self.loaded[solution] = cls(path, self.case["num_elements"], int(self.case["dtype"] == "fp16"))
+        self.loaded[solution].launch(x, output)
 
     def close(self):
-        if self.context:
-            self.check(self.lib.zcx_destroy(self.context))
-            self.context = ctypes.c_void_p()
-
-
-_ADAPTER_CONTEXTS = {}
-
-
-def adapter_run(operator, solution, x, output):
-    import torch
-    if x.dtype not in {torch.float32, torch.float16} or not x.is_contiguous() or output.shape != x.shape or output.dtype != x.dtype:
-        raise ValueError("Expected matching contiguous fp32/fp16 input and output")
-    if x.device != output.device or x.device.type != "mlu":
-        raise ValueError("Expected matching MLU devices")
-    workspace = Path(os.environ.get("BENCH_WORKSPACE", REPO.parent))
-    library = workspace / "build/migration" / operator.name / "kernel.so"
-    key = (str(library.resolve()), x.numel(), str(x.dtype), str(x.device))
-    if key not in _ADAPTER_CONTEXTS:
-        _ADAPTER_CONTEXTS[key] = Native(library, {"num_elements": x.numel(), "dtype": "fp32" if x.dtype == torch.float32 else "fp16"})
-    _ADAPTER_CONTEXTS[key].launch(solution, x, output)
-    return output
+        for entry in self.loaded.values():
+            entry.close()
+        self.loaded.clear()
 
 
 def reference_for(operator):
@@ -218,7 +233,7 @@ def dispatch_names(document, case_id, solution, operator):
     window = ranges[0]
     selected = {"traceEvents": [e for e in events if window["ts"] <= e.get("ts", -1) <= window["ts"] + window["dur"]]}
     names = dict(kernel_names(selected))
-    if not names or (solution == "custom" and not any("zcx_" + operator + "_vector" in n for n in names)):
+    if not names or (solution == "custom" and not all("zcx_" + operator + "_vector" in n for n in names)):
         raise ValueError(f"Missing actual kernel identity for {marker}: {names}")
     return names
 
@@ -319,6 +334,7 @@ def evaluate(operator, args):
         monitor.start()
         library, build_info = build(operator, args.workspace)
         write(output / "build.json", build_info)
+        write(output / "custom-isolation.json", build_info["isolation"])
         (output / "build.log").write_bytes(library.with_name("build.log").read_bytes())
         if args.official_gtest_index:
             upstream_index = args.official_gtest_index.resolve()
@@ -438,6 +454,7 @@ def evaluate(operator, args):
         report = verify(operator, output)
         write(output / "acceptance.json", report)
         write(operator / "migration.json", {"schema_version": 1, "status": "accepted", "run_id": args.run_id,
+                                          "implementation_sha256": implementation_fingerprint(operator),
                                           "index": f"results/{args.run_id}/acceptance.json",
                                           "labels": f"results/{args.run_id}/labels.jsonl",
                                           "traces": f"results/{args.run_id}/traces.jsonl"})
@@ -456,22 +473,28 @@ def export_solutions(operator, output, defs, build_info):
         for solution in ("official", "custom"):
             name = f"{operator.name}_{dtype}_{solution}_mlu580"
             adapter = "official_" if solution == "official" else "mlu_"
-            sources = [{"path": operator.name + "/mlu_/kernel.mlu", "content": (operator / "mlu_/kernel.mlu").read_text()},
-                       {"path": "migration_native.h", "content": (ROOT / "migration_native.h").read_text()},
-                       {"path": operator.name + "/" + adapter + "/adapter.py", "content": (operator / adapter / "adapter.py").read_text()},
-                       {"path": "migration.py", "content": Path(__file__).read_text()},
-                       {"path": "backfill_kernel_traces.py", "content": (ROOT / "backfill_kernel_traces.py").read_text()},
-                       {"path": "summarize.py", "content": (ROOT / "summarize.py").read_text()},
-                       {"path": "benchmark.py", "content": (REPO / "benchmark.py").read_text()}]
+            paths = ([operator / "mlu_/kernel.mlu"] if solution == "custom" else
+                     [operator / "official_/kernel.cpp", ROOT / "unary_official.h"])
+            paths += [operator / adapter / "adapter.py", ROOT / "unary_runtime.py",
+                      ROOT / ("unary_custom_runtime.py" if solution == "custom" else "unary_official_runtime.py")]
+            sources = [{"path": p.relative_to(ROOT).as_posix(), "content": p.read_text()} for p in paths]
+            selected_build = {"command": build_info["commands"][solution],
+                              "library_sha256": build_info["library_sha256" if solution == "custom" else "official_library_sha256"],
+                              "source_sha256": {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}}
+            if solution == "custom":
+                selected_build["isolation"] = build_info["isolation"]
+            else:
+                selected_build["upstream_commit"] = build_info["upstream_commit"]
+                selected_build["upstream_library_sha256"] = build_info["upstream_library_sha256"]
             write(output / "solutions" / (name + ".json"), {
                 "name": name, "definition": definition["name"],
                 "author": "Cambricon MLU-OPS" if solution == "official" else "kernel-benchmark",
                 "description": "MLU-OPS v1.8.1 API" if solution == "official" else "Independent BANG C vector kernel",
                 "spec": {"language": "python", "target_hardware": ["CAMBRICON_MLU580_X4"],
                          "entry_point": operator.name + "/" + adapter + "/adapter.py::run", "destination_passing_style": True,
-                         "dependencies": ["CNToolkit", "MLU-OPS==1.8.1"]},
-                "sources": sources, "mlu_extension": {"language": "bangc", "solution_selector": 0 if solution == "official" else 1,
-                                                      "build": build_info, "upstream_runner_supported": False}})
+                         "dependencies": ["CNToolkit"] + (["MLU-OPS==1.8.1"] if solution == "official" else [])},
+                "sources": sources, "mlu_extension": {"language": "bangc", "binary": "official.so" if solution == "official" else "custom.so",
+                                                      "build": selected_build, "upstream_runner_supported": False}})
 
 
 def verify(operator, output):
@@ -492,6 +515,15 @@ def verify(operator, output):
             raise ValueError("Unsafe artifact path")
         if digest(output / name) != checksum:
             raise ValueError(f"Artifact SHA-256 mismatch: {name}")
+    build_info = read(output / "build.json")
+    isolated = build_info.get("binary_layout") == "isolated-unary-v2"
+    if isolated:
+        isolation = read(output / "custom-isolation.json")
+        if (isolation != build_info["isolation"] or isolation.get("status") != "PASSED"
+                or isolation.get("forbidden_imports") != []
+                or any(re.search(r"mluops|cnnl|libtorch|libaten", item, re.I) for item in isolation["needed"])
+                or re.search(r"\b(?:mluOp|cnnl)[A-Za-z0-9_]*", isolation["dynamic_symbols"])):
+            raise ValueError("Custom library isolation evidence failed")
     document = read(output / "dispatch.chrome.json")
     for row, trace in zip(labels, traces):
         batches = [r for r in observations if (r["case_id"], r["solution"]) == (row["case_id"], row["solution"])]
@@ -528,6 +560,12 @@ def verify(operator, output):
         definition = read(output / "definitions" / (row["definition"] + ".json"))
         if solution["definition"] != definition["name"] or trace["definition"] != definition["name"]:
             raise ValueError("Definition/solution linkage mismatch")
+        if isolated and row["solution"] == "custom":
+            if solution["spec"]["dependencies"] != ["CNToolkit"]:
+                raise ValueError("Custom solution declares an operator-library dependency")
+            if any(re.search(r"mluOp|cnnl|MLUOP|ZCX_OFFICIAL|OfficialKernel|official\.so", source["content"])
+                   for source in solution["sources"]):
+                raise ValueError("Official operator code leaked into the custom solution bundle")
     samples = rows("device-monitor.jsonl")
     if not samples or any(sample["foreign_on_test_card"] for sample in samples):
         raise ValueError("Missing or contaminated device monitor samples")
@@ -548,6 +586,7 @@ def verify(operator, output):
             "missing_kernel_traces": 0, "legacy_results_preserved": True,
             "device_monitor_samples": len(samples), "foreign_process_samples": 0,
             "gtest_trace_artifacts_hashed": gtest_artifacts,
+            "custom_binary_isolated": isolated,
             "format": "flashinfer-trace-mlu-v1", "upstream_flashinfer_runner_supported": False}
 
 

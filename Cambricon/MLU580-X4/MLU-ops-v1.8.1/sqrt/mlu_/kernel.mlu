@@ -1,4 +1,4 @@
-// Independent BANG C implementation. No MLU-sqrtS kernel source is copied.
+// Standalone BANG C kernel; only CNRT is required by the launch entry.
 #include <bang.h>
 #include <cnrt.h>
 
@@ -25,6 +25,11 @@ __mlu_global__ void zcx_sqrt_vector(const void *input, void *output, int count, 
     }
 }
 
-#define ZCX_KERNEL zcx_sqrt_vector
-#define ZCX_OFFICIAL(ctx, input, output) mluOpSqrt(ctx->handle, MLUOP_COMPUTATION_HIGH_PRECISION, ctx->desc, input, ctx->desc, output)
-#include "../../migration_native.h"
+extern "C" int zcx_custom_launch(const void *input, void *output, int count, int dtype, void *queue){
+    if(!input || !output || !queue || count<=0 || (dtype!=0 && dtype!=1)){
+        return -1;
+    }
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_sqrt_vector<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)queue>>>(input, output, count, dtype);
+    return (int)cnrtGetLastError();
+}

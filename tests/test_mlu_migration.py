@@ -4,6 +4,9 @@ from pathlib import Path
 import sys
 import unittest
 import tempfile
+import types
+from unittest.mock import patch
+import re
 
 ROOT = Path(__file__).resolve().parents[1] / "Cambricon/MLU580-X4/MLU-ops-v1.8.1"
 sys.path.insert(0, str(ROOT))
@@ -11,6 +14,49 @@ import migration
 
 
 class MigrationTests(unittest.TestCase):
+    def test_unary_adapters_forward_to_dedicated_runtime(self):
+        for op in ("abs", "sqrt"):
+            for folder, runtime in (("mlu_", "unary_custom_runtime"), ("official_", "unary_official_runtime")):
+                calls = []
+                fake = types.ModuleType(runtime)
+                fake.run = lambda *args: calls.append(args) or args[-1]
+                with patch.dict(sys.modules, {runtime: fake}):
+                    spec = importlib.util.spec_from_file_location("adapter_probe", ROOT / op / folder / "adapter.py")
+                    adapter = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(adapter)
+                    x, output = object(), object()
+                    self.assertIs(adapter.run(x, output), output)
+                    self.assertEqual(calls, [(ROOT / op, x, output)])
+
+    def test_custom_kernel_and_runtime_have_no_operator_library_calls(self):
+        for op in ("abs", "sqrt"):
+            paths = [ROOT / op / "mlu_/kernel.mlu", ROOT / op / "mlu_/adapter.py",
+                     ROOT / "unary_custom_runtime.py", ROOT / "unary_runtime.py"]
+            for path in paths:
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"mluOp|cnnl|MLUOP|ZCX_OFFICIAL|migration_native|OfficialKernel|official\.so")
+            with patch.dict("os.environ", {"NEUWARE_HOME": "/sdk"}):
+                custom, official = migration.build_commands(ROOT / op, Path("/workspace"))
+            self.assertIn("-lcnrt", custom)
+            self.assertNotIn("-lmluops", custom)
+            self.assertNotIn("-lcnnl", custom)
+            self.assertNotIn("-lmluops", custom)
+            self.assertTrue(str(custom[-1]).endswith("custom.so"))
+            self.assertIn("-lmluops", official)
+            self.assertTrue(str(official[-1]).endswith("official.so"))
+
+    def test_elf_audit_rejects_direct_import_and_transitive_dependency(self):
+        good_dynamic = "Shared library: [libcnrt.so]"
+        good_symbols = "T zcx_custom_launch\nU cnrtGetLastError"
+        good_ldd = "libcnrt.so => /sdk/libcnrt.so"
+        for outputs in (["Shared library: [libmluops.so.1]", good_symbols],
+                        [good_dynamic, good_symbols + "\nU cnnlAbs"],
+                        [good_dynamic, good_symbols, good_ldd + "\nlibcnnl.so => /sdk/libcnnl.so"]):
+            with patch.object(migration.subprocess, "check_output", side_effect=outputs):
+                with self.assertRaises(ValueError):
+                    migration.isolation_report(Path("custom.so"))
+        with patch.object(migration.subprocess, "check_output", side_effect=[good_dynamic, good_symbols, good_ldd]):
+            self.assertEqual(migration.isolation_report(Path("custom.so"))["status"], "PASSED")
     def test_cases_preserve_all_original_workloads(self):
         for operator, count in (("abs", 15), ("sqrt", 16)):
             config = migration.config_for(ROOT / operator)

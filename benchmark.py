@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -363,6 +364,14 @@ def main():
                 accepted = (migration.get("status") == "accepted" and acceptance_path.is_file()
                             and read_json(acceptance_path).get("status") == "PASSED" and config_path.is_file()
                             and config_path.read_text(encoding="utf-8") == (job.path / "cases.yaml").read_text(encoding="utf-8"))
+                if accepted and job.name in {"abs", "sqrt"}:
+                    files = [job.path / "mlu_/kernel.mlu", job.path / "mlu_/adapter.py",
+                             job.path / "official_/kernel.cpp", job.path / "official_/adapter.py",
+                             MLUOPS / "unary_runtime.py", MLUOPS / "unary_custom_runtime.py",
+                             MLUOPS / "unary_official_runtime.py", MLUOPS / "unary_official.h", MLUOPS / "migration.py"]
+                    current_sources = {p.relative_to(MLUOPS).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                                       for p in files}
+                    accepted = migration.get("implementation_sha256") == current_sources
             planned = args.all or not accepted
         else:
             planned = args.all or not complete(job, cases)
