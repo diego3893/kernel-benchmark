@@ -20,11 +20,11 @@ MLU-OPS的当前总索引列出77个算子的用例、标签和逐批记录。�
 
 ## 批量运行
 
-2026-12-18修正abs、sqrt的自实现路径：专用BANG C源码、DPS加载器与动态库均与官方API隔离；自实现仅链接CNRT，无MLU-OPS/CNNL算子调用。此前3个混合算子使用CNNL矩阵核心的版本保留为历史数据，按用户要求暂缓，不计为当前自实现迁移完成项。 [迁移总索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/migration-current.json)
+2026-12-18已完成abs、sqrt及三个稀疏卷积混合算子的独立自实现修正。三个混合算子使用自写BANG C gather、矩阵分块与scatter，矩阵计算采用 `__bang_matmul` 指令原语；自实现独立编译、独立加载，无MLU-OPS/CNNL算子调用。三卡并行复测36组、72条标签、360条批次通过，另有48项自实现与36项官方DPS检查。旧CNNL矩阵代理版本保留历史，不再作为当前结果。 [迁移总索引](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/migration-current.json)
 
 abs、sqrt隔离修正版已在0、1号卡并行复测：31组用例、62条标签、310条批次；另外31组自实现DPS入口检查通过。官方GTest复用12月17日同卡已验收数据。这些新格式记录不并入上表历史1222条。 [abs说明与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/README.md) · [sqrt说明与验收](Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/README.md)
 
-新格式通过 `--format flashinfer` 选择。当前验收范围为abs和sqrt，运行时显式选择这两项；旧混合算子入口仍保留用于历史复现。多卡并行分担算子；abs/sqrt只有YAML与实现源码指纹均未变化且已验收时才跳过， `--all` 可重跑。数据组织参考FlashInfer Trace，设备执行由本仓库MLU扩展完成。
+新格式通过 `--format flashinfer` 选择，当前支持abs、sqrt和三个稀疏卷积混合算子，共67组、134条当前标签、670条批次。多卡并行分担算子；只有YAML和实现源码指纹均未变化且已验收时才跳过， `--all` 可重跑。MLU执行由本仓库扩展完成，参考FlashInfer Trace组织数据。
 
 ```bash
 python3 benchmark.py --platform mlu580-x4 --format flashinfer \

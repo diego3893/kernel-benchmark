@@ -2,7 +2,7 @@
 
 2026-12-18已完成 [abs](abs/README.md) 和 [sqrt](sqrt/README.md) 的自实现隔离修正与设备复测：31组用例、62条官方/自实现标签、310条计时批次。自实现为独立BANG C内核，专用动态库只依赖CNRT与C运行库；官方路径另编译、另加载。当前结果从各算子的 `migration.json` 读取。
 
-此前3个稀疏卷积的CNNL矩阵与BANG C向量组合版本仅保留为历史数据，不计为满足当前手写内核要求的迁移完成项；按用户要求暂缓改写。 [新格式总索引](results/migration-current.json) 标记两项已验收、三项暂缓，历史总量134条与当前有效62条分别列出。官方GTest复用12月17日已验收的31条标签、155条批次；旧1092条历史标签保持原选择。
+2026-12-18三个稀疏卷积混合算子已改为独立BANG C矩阵加向量内核，使用编译器矩阵原语 `__bang_matmul` ，自实现无MLU-OPS/CNNL算子调用。0、1、2号卡并行复测36组配置、72条标签、360条批次通过，另有48项自实现和36项官方DPS入口检查。 [前向](indice_convolution_forward/README.md) · [输入梯度](indice_convolution_backward_data/README.md) · [滤波器梯度](indice_convolution_backward_filter/README.md) 。官方GTest复用同卡原36组证据；旧CNNL组合版本仅保留历史。 [新格式总索引](results/migration-current.json) 当前5项共67组、134条标签、670条批次均已验收，旧1092条标签保持原选择。
 
 已归档77个MLU-OPS算子、930组配置，共1092条设备侧延迟标签和5460条有效批次记录。新增876条已于2026-12-14补齐实际内核追踪，全部1092条通过完整标签检查，总索引的 `protocol_complete` 为true。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
 

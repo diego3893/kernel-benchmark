@@ -21,36 +21,36 @@
     },
     "indice_convolution_forward": {
       "migration_index": "../indice_convolution_forward/migration.json",
-      "acceptance": "../indice_convolution_forward/results/mixed-20261218-v2/acceptance.json",
-      "labels": "../indice_convolution_forward/results/mixed-20261218-v2/labels.jsonl",
-      "traces": "../indice_convolution_forward/results/mixed-20261218-v2/traces.jsonl",
+      "acceptance": "../indice_convolution_forward/results/mixed-isolated-20261218-v2/acceptance.json",
+      "labels": "../indice_convolution_forward/results/mixed-isolated-20261218-v2/labels.jsonl",
+      "traces": "../indice_convolution_forward/results/mixed-isolated-20261218-v2/traces.jsonl",
       "physical_card": 0,
-      "status": "PAUSED",
+      "status": "PASSED",
       "compute": "matrix+vector",
-      "historical_acceptance_status": "PASSED",
-      "reason": "CNNL matrix implementation retained as historical evidence; custom kernel rewrite paused by user."
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul"
     },
     "indice_convolution_backward_data": {
       "migration_index": "../indice_convolution_backward_data/migration.json",
-      "acceptance": "../indice_convolution_backward_data/results/mixed-20261218-v2/acceptance.json",
-      "labels": "../indice_convolution_backward_data/results/mixed-20261218-v2/labels.jsonl",
-      "traces": "../indice_convolution_backward_data/results/mixed-20261218-v2/traces.jsonl",
+      "acceptance": "../indice_convolution_backward_data/results/mixed-isolated-20261218-v2/acceptance.json",
+      "labels": "../indice_convolution_backward_data/results/mixed-isolated-20261218-v2/labels.jsonl",
+      "traces": "../indice_convolution_backward_data/results/mixed-isolated-20261218-v2/traces.jsonl",
       "physical_card": 1,
-      "status": "PAUSED",
+      "status": "PASSED",
       "compute": "matrix+vector",
-      "historical_acceptance_status": "PASSED",
-      "reason": "CNNL matrix implementation retained as historical evidence; custom kernel rewrite paused by user."
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul"
     },
     "indice_convolution_backward_filter": {
       "migration_index": "../indice_convolution_backward_filter/migration.json",
-      "acceptance": "../indice_convolution_backward_filter/results/mixed-20261218-v2/acceptance.json",
-      "labels": "../indice_convolution_backward_filter/results/mixed-20261218-v2/labels.jsonl",
-      "traces": "../indice_convolution_backward_filter/results/mixed-20261218-v2/traces.jsonl",
+      "acceptance": "../indice_convolution_backward_filter/results/mixed-isolated-20261218-v2/acceptance.json",
+      "labels": "../indice_convolution_backward_filter/results/mixed-isolated-20261218-v2/labels.jsonl",
+      "traces": "../indice_convolution_backward_filter/results/mixed-isolated-20261218-v2/traces.jsonl",
       "physical_card": 2,
-      "status": "PAUSED",
+      "status": "PASSED",
       "compute": "matrix+vector",
-      "historical_acceptance_status": "PASSED",
-      "reason": "CNNL matrix implementation retained as historical evidence; custom kernel rewrite paused by user."
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul"
     }
   },
   "totals": {
@@ -64,18 +64,14 @@
     "mixed_cases": 36,
     "mixed_labels": 72
   },
-  "status": "PARTIAL",
+  "status": "PASSED",
   "upstream_flashinfer_runner_supported": false,
-  "totals_scope": "includes historical mixed operator results; only abs and sqrt satisfy current isolated custom implementation acceptance",
+  "totals_scope": "current accepted operator indices; previous runs remain historical",
   "active_accepted_totals": {
-    "operators": 2,
-    "cases": 31,
-    "labels": 62,
-    "batch_records": 310
+    "operators": 5,
+    "cases": 67,
+    "labels": 134,
+    "batch_records": 670
   },
-  "paused_operators": [
-    "indice_convolution_forward",
-    "indice_convolution_backward_data",
-    "indice_convolution_backward_filter"
-  ]
+  "paused_operators": []
 }
