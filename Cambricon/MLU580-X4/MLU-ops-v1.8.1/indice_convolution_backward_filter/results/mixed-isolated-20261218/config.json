@@ -1,0 +1,1155 @@
+{
+  "schema_version": 1,
+  "operator": "indice_convolution_backward_filter",
+  "role": 2,
+  "protocol": {
+    "warmup": 50,
+    "batches": 5,
+    "calls_per_batch": 100,
+    "captured_calls": 10,
+    "atol": 0.003,
+    "rtol": 0.003
+  },
+  "cases": [
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_00_cc6de713",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_00_cc6de713.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          1,
+          2,
+          8
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          8,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            8,
+            8
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            8,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            8
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "cc6de713817c9f26f3a405c8d86d3ef6b33fb0833cee0417c234a1117f1beef7",
+      "prediction_variant": 0,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "8"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_01_d93b0846",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_01_d93b0846.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          8,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          1,
+          2,
+          8
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          16,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            8,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            8,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            8
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            16,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "d93b08461d411c87e114d32c782f76b03558ae087e05df752e50c90d58ec5116",
+      "prediction_variant": 1,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "8"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_02_c7628750",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_02_c7628750.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          1,
+          2,
+          16
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          8,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            16,
+            8
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            16,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "c76287502f60c7016b43d8014ab0702ee5cc82b456aae2b0e774515a33dd5349",
+      "prediction_variant": 2,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "16"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_03_9d9ea1ec",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_03_9d9ea1ec.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          1,
+          2,
+          16
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          16,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            16,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            16,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            16,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "9d9ea1ec1171c6869c3fa8c3d7d888e3192e5df92587bda1b954334e4e9512ab",
+      "prediction_variant": 3,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "16"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_04_0cdef6cf",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_04_0cdef6cf.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          32,
+          8
+        ],
+        [
+          32,
+          16
+        ],
+        [
+          1,
+          2,
+          32
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          8,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            32,
+            8
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            32,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            32
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "0cdef6cfd274d27ba6d33d2ee2a8da986af676099091ed0d13738322561978bb",
+      "prediction_variant": 4,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "32"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_05_90229e49",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_05_90229e49.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          32,
+          16
+        ],
+        [
+          32,
+          16
+        ],
+        [
+          1,
+          2,
+          32
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          16,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            32,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            32,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            32
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            16,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "90229e492894d6ff383d5dccc3cc8ab7e10e3b114b7241d38642f9601ece1f5c",
+      "prediction_variant": 5,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "32"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_06_2dddb72b",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_06_2dddb72b.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          64,
+          8
+        ],
+        [
+          64,
+          16
+        ],
+        [
+          1,
+          2,
+          64
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          8,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            64,
+            8
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            64,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            64
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "2dddb72b1644d3f166ce172b4daa959d3b05c9a25b1d23cb4eafd61bb04fce63",
+      "prediction_variant": 6,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "64"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_07_cf277688",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_07_cf277688.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          64,
+          16
+        ],
+        [
+          64,
+          16
+        ],
+        [
+          1,
+          2,
+          64
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          16,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            64,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            64,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            64
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            16,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "cf277688cbea1b7f32d32a280f2ea73a6cd4975fdb19be3d350f6a230b02fcbb",
+      "prediction_variant": 7,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "64"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_08_f709861e",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_08_f709861e.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          128,
+          8
+        ],
+        [
+          128,
+          16
+        ],
+        [
+          1,
+          2,
+          128
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          8,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            128,
+            8
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            128,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            128
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "f709861ec2cefeff4a30b14ad8d48d72ae552a9fa9c8f118a2c282d430930010",
+      "prediction_variant": 8,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "128"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_09_43029a2d",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_09_43029a2d.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          128,
+          16
+        ],
+        [
+          128,
+          16
+        ],
+        [
+          1,
+          2,
+          128
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          16,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            128,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            128,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            128
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            16,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "43029a2dc15ac7a9a19e01cc29307258a6a415a7bb4f78010dd99f550bf7af61",
+      "prediction_variant": 9,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "128"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_10_8df1ae5b",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_10_8df1ae5b.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          256,
+          8
+        ],
+        [
+          256,
+          16
+        ],
+        [
+          1,
+          2,
+          256
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          8,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            256,
+            8
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            256,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            256
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            8,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "8df1ae5be41a0acb9c884da0f45a531938992ebaac4109637e3e0e54618fac0f",
+      "prediction_variant": 10,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "256"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    },
+    {
+      "case_id": "prediction_indice_convolution_backward_filter_11_54d51961",
+      "operator": "indice_convolution_backward_filter",
+      "case_path": "indice_convolution_backward_filter/test_case/prediction_indice_convolution_backward_filter_11_54d51961.prototxt",
+      "dtype": "fp32+int32",
+      "layout": "ARRAY+HWCN",
+      "tile": null,
+      "input_shapes": [
+        [
+          256,
+          16
+        ],
+        [
+          256,
+          16
+        ],
+        [
+          1,
+          2,
+          256
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          1,
+          16,
+          16
+        ]
+      ],
+      "inputs": [
+        {
+          "id": "features",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            256,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "output_grad",
+          "dtype": "fp32",
+          "layout": "ARRAY",
+          "shape": [
+            256,
+            16
+          ],
+          "stride": []
+        },
+        {
+          "id": "indice_pairs",
+          "dtype": "int32",
+          "layout": "ARRAY",
+          "shape": [
+            1,
+            2,
+            256
+          ],
+          "stride": []
+        }
+      ],
+      "outputs": [
+        {
+          "id": "filters_grad",
+          "dtype": "fp32",
+          "layout": "HWCN",
+          "shape": [
+            1,
+            1,
+            16,
+            16
+          ],
+          "stride": []
+        }
+      ],
+      "api": "mluOpIndiceConvolutionBackwardFilter",
+      "source_dir": "kernels/sparse_conv/indice_convolution_backward_filter",
+      "case_origin": "generated",
+      "upstream_case": null,
+      "case_sha256": "54d519616a84d5f151380d3370ffe8da66599c751845444ea784af2bbfc2bb8d",
+      "prediction_variant": 11,
+      "template_upstream_case": null,
+      "parameters": {
+        "indice_convolution_backward_param": {
+          "inverse": "0",
+          "sub_m": "0",
+          "indice_num": [
+            "256"
+          ]
+        }
+      },
+      "validation": "protobuf_and_shape_checked_device_pending"
+    }
+  ]
+}
