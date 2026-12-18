@@ -372,6 +372,14 @@ def main():
                     current_sources = {p.relative_to(MLUOPS).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                                        for p in files}
                     accepted = migration.get("implementation_sha256") == current_sources
+                if accepted and job.name.startswith("indice_convolution_"):
+                    files = [job.path / "mlu_/kernel.mlu", job.path / "mlu_/adapter.py",
+                             job.path / "official_/kernel.cpp", job.path / "official_/adapter.py"]
+                    files += [MLUOPS / name for name in ("sparse_custom.h", "sparse_official.h", "sparse_common.py",
+                              "sparse_custom_runtime.py", "sparse_official_runtime.py", "sparse_migration.py")]
+                    current_sources = {p.relative_to(MLUOPS).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                                       for p in files}
+                    accepted = migration.get("implementation_sha256") == current_sources
             planned = args.all or not accepted
         else:
             planned = args.all or not complete(job, cases)

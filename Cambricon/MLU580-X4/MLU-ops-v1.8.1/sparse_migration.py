@@ -1,4 +1,4 @@
-"""Sparse convolution suites: own vector kernels and CNNL GEMM vs official MLU-OPS."""
+"""Sparse convolution: isolated BANG C matrix/vector kernels vs official MLU-OPS."""
 import argparse
 import ctypes
 from datetime import datetime, timezone
@@ -78,90 +78,54 @@ def reference(operator):
     return module.run
 
 
+def implementation_fingerprint(operator):
+    paths = [operator/"mlu_/kernel.mlu", operator/"mlu_/adapter.py", operator/"official_/kernel.cpp", operator/"official_/adapter.py"]
+    paths += [ROOT/name for name in ["sparse_custom.h", "sparse_official.h", "sparse_common.py", "sparse_custom_runtime.py", "sparse_official_runtime.py", "sparse_migration.py"]]
+    return {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}
+
+
 def build(operator, workspace):
-    source = Path(os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1"))
+    from migration import isolation_report
+    source = Path(os.environ.get("ZCX_MLU_OPS_SOURCE", workspace/"mlu-ops-v1.8.1"))
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
-    if revision != UPSTREAM:
-        raise ValueError("Wrong upstream commit")
+    if revision != UPSTREAM: raise ValueError("Wrong upstream commit")
     subprocess.run(["git", "-C", str(source), "diff", "--quiet", "HEAD", "--"], check=True)
-    upstream = workspace / ".checks/mlu-ops-v1.8.1-configure"
-    target = workspace / "build/migration" / operator.name
-    target.mkdir(parents=True, exist_ok=True)
-    library = target / "kernel.so"
-    cnnl_headers = list((workspace / "tools").rglob("cnnl.h"))
-    if not cnnl_headers:
-        raise ValueError("Missing CNNL header")
-    command = ["cncc", "--bang-mlu-arch=mtp_613", "-O3", "-shared", "-fPIC", "-std=c++14",
-               str(operator / "mlu_/kernel.mlu"), "-I" + str(source), "-I" + str(cnnl_headers[0].parent),
-               "-L" + str(upstream / "lib"), "-lmluops", "-lcnnl", "-lcnrt", "-o", str(library)]
-    if os.environ.get("CAMBRICON_GCC_TOOLCHAIN"):
-        command.append("--gcc-toolchain=" + os.environ["CAMBRICON_GCC_TOOLCHAIN"])
-    with (target / "build.log").open("w") as log:
-        subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
-    metadata = {"command": command, "library_sha256": digest(library), "upstream_commit": revision,
-                "upstream_library_sha256": digest(upstream / "lib/libmluops.so.1"),
-                "source_sha256": {"mlu_/kernel.mlu": digest(operator / "mlu_/kernel.mlu"), "../sparse_native.h": digest(ROOT / "sparse_native.h")},
-                "custom_matrix_backend": "CNNL FP32 MatMul; TF32 disabled", "custom_vector_backend": "independent BANG C gather/scatter/zero"}
-    linked = subprocess.check_output(["ldd", str(library)], text=True)
-    if "not found" in linked:
-        raise ValueError("Unresolved native runtime library")
-    metadata["linked_libraries"] = {name: {"path": path, "sha256": digest(Path(path))}
-                                     for name, path in re.findall(r"(lib(?:cnnl|cnrt|mluops)[^\s]*)\s+=>\s+(/\S+)", linked)}
-    metadata["cncc_version"] = subprocess.check_output(["cncc", "--version"], text=True).strip()
-    write(target / "build.json", metadata)
-    return library, metadata
+    upstream = workspace/".checks/mlu-ops-v1.8.1-configure"
+    target = workspace/"build/migration"/operator.name; target.mkdir(parents=True, exist_ok=True)
+    sdk = Path(os.environ["NEUWARE_HOME"])
+    flags = ["cncc", "--bang-mlu-arch=mtp_613", "-O3", "-shared", "-fPIC", "-std=c++14"]
+    if os.environ.get("CAMBRICON_GCC_TOOLCHAIN"): flags.append("--gcc-toolchain="+os.environ["CAMBRICON_GCC_TOOLCHAIN"])
+    commands = {"custom": flags+[str(operator/"mlu_/kernel.mlu"), "-lcnrt", "-o", str(target/"custom.so")],
+                "official": flags+[str(operator/"official_/kernel.cpp"), "-I"+str(source), "-I"+str(sdk/"include"), "-L"+str(sdk/"lib64"), "-L"+str(upstream/"lib"), "-lmluops", "-lcnrt", "-o", str(target/"official.so")]}
+    with (target/"build.log").open("w") as log:
+        for command in commands.values(): subprocess.run(command, check=True, stdout=log, stderr=subprocess.STDOUT)
+    metadata = {"binary_layout": "isolated-sparse-v1", "commands": commands, "library_sha256": {v:digest(target/(v+".so")) for v in commands},
+                "upstream_commit": revision, "upstream_library_sha256": digest(upstream/"lib/libmluops.so.1"),
+                "source_sha256": implementation_fingerprint(operator), "isolation": isolation_report(target/"custom.so"),
+                "custom_matrix_backend": "BANG C FP32 __bang_matmul", "custom_vector_backend": "BANG C gather/scatter/zero",
+                "matrix_tile": {"M":16, "N":64, "K":64}, "cncc_version": subprocess.check_output(["cncc", "--version"], text=True).strip()}
+    write(target/"build.json", metadata)
+    return target/"custom.so", metadata
 
 
 class Native:
     def __init__(self, library, case, role):
-        self.lib = ctypes.CDLL(str(library))
-        p = ctypes.c_void_p
-        self.lib.sparse_create.argtypes = [ctypes.POINTER(p), ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_int64)]
-        self.lib.sparse_launch.argtypes = [p, ctypes.c_int, p, p, p, p, p]
-        self.lib.sparse_destroy.argtypes = [p]
-        self.context = p()
-        n, ci, co, counts = dimensions(case, role)
-        self.counts = (ctypes.c_int64 * len(counts))(*counts)
-        self.check(self.lib.sparse_create(ctypes.byref(self.context), n, ci, co, len(counts), self.counts))
-
-    @staticmethod
-    def check(status):
-        if status:
-            raise RuntimeError(f"Sparse native status {status}")
-
+        self.library, self.case, self.role, self.loaded = library, case, role, {}
     def launch(self, selector, tensors, output):
-        import torch_mlu
-        queue = torch_mlu._MLUC._mlu_getCurrentRawStream(0)
-        self.check(self.lib.sparse_launch(self.context, selector, *(t.data_ptr() for t in tensors), output.data_ptr(), queue))
-
+        if selector not in (0, 1): raise ValueError("Invalid solution")
+        if selector not in self.loaded:
+            if selector:
+                from sparse_custom_runtime import Kernel
+            else:
+                from sparse_official_runtime import Kernel
+            self.loaded[selector] = Kernel(self.library.with_name(Kernel.filename), self.case, self.role)
+        self.loaded[selector].launch(tensors, output)
     def close(self):
-        self.check(self.lib.sparse_destroy(self.context))
+        for value in self.loaded.values(): value.close()
+        self.loaded.clear()
 
 
-_CACHE = {}
-
-
-def adapter_run(operator, selector, a, b, pairs, counts, output):
-    import torch
-    if hasattr(counts, "device"):
-        if counts.device.type != "cpu":
-            raise ValueError("counts is host metadata; pass a CPU int64 tensor or list")
-        counts = counts.tolist()
-    if a.dtype!=torch.float32 or b.dtype!=torch.float32 or pairs.dtype!=torch.int32 or output.dtype!=torch.float32:
-        raise ValueError("Expected fp32 tensors and int32 indices")
-    if any(not t.is_contiguous() or t.device!=a.device or t.device.type!="mlu" for t in (a,b,pairs,output)):
-        raise ValueError("Expected contiguous tensors on one MLU device")
-    case = {"input_shapes": [list(a.shape),list(b.shape),list(pairs.shape)], "output_shapes": [list(output.shape)],
-            "parameters": {"param": {"indice_num": counts}}}
-    key = (operator.name, str(a.device), tuple(a.shape),tuple(b.shape),tuple(output.shape),tuple(counts))
-    if key not in _CACHE:
-        workspace = Path(os.environ.get("BENCH_WORKSPACE", REPO.parent))
-        _CACHE[key] = Native(workspace / "build/migration" / operator.name / "kernel.so", case, OPS.index(operator.name))
-    _CACHE[key].launch(selector, [a,b,pairs], output)
-    return output
-
-
-def collect_dispatch(document, marker, custom):
+def collect_dispatch(document, marker, custom, isolated=False):
     events = document["traceEvents"]
     ranges = [e for e in events if e.get("name")==marker and e.get("cat")=="user_annotation" and e.get("ph")=="X"]
     if len(ranges)!=1:
@@ -174,6 +138,9 @@ def collect_dispatch(document, marker, custom):
         raise ValueError(f"Mixed matrix/vector dispatch not established: {names}")
     if custom and not all(any(prefix in name for name in names) for prefix in ["zcx_sparse_gather", "zcx_sparse_scatter"]):
         raise ValueError("Missing custom vector kernels")
+    if custom and isolated:
+        if not any("zcx_sparse_matmul" in name for name in names) or not all("zcx_sparse_" in name for name in names):
+            raise ValueError("Non-custom kernel in isolated solution")
     return names
 
 
@@ -191,6 +158,7 @@ def evaluate(operator, args):
             wait_idle(args.device, output / f"idle-before-{i}.log"); time.sleep(1)
         library, metadata = build(operator, args.workspace)
         write(output / "build.json", metadata)
+        write(output / "custom-isolation.json", metadata["isolation"])
         (output / "build.log").write_bytes(library.with_name("build.log").read_bytes())
         import benchmark
         job = benchmark.Job("mluops", operator)
@@ -283,7 +251,7 @@ def evaluate(operator, args):
                 native.close()
         profiler.export_chrome_trace(str(output/"dispatch.chrome.json"));document=read(output/"dispatch.chrome.json")
         for row in labels:
-            row["kernel_trace"]=collect_dispatch(document,"mixed:"+row["case_id"]+":"+row["solution"],row["solution"]=="custom")
+            row["kernel_trace"]=collect_dispatch(document,"mixed:"+row["case_id"]+":"+row["solution"],row["solution"]=="custom", True)
             row["kernel_trace_source"]="pytorch_mlu_activity"
             traces.append({"definition":definition["name"],"solution":row["solution_id"],"workload":row["workload"],"evaluation":{"status":"PASSED","log":"CPU reference and independent mixed-kernel dispatch passed; "+row["case_id"],
                            "correctness":{"max_absolute_error":row["max_absolute_error"],"max_relative_error":row["max_relative_error"]},
@@ -291,20 +259,21 @@ def evaluate(operator, args):
                            "environment":environment,"timestamp":datetime.now(timezone.utc).isoformat()}})
         jsonl(output/"labels.jsonl",labels);jsonl(output/"traces.jsonl",traces)
         for selector,solution in enumerate(["official","custom"]):
-            sources=[]
-            for p in [operator/"mlu_/kernel.mlu",operator/("official_" if selector==0 else "mlu_")/"adapter.py",ROOT/"sparse_native.h",Path(__file__),ROOT/"migration.py",ROOT/"backfill_kernel_traces.py",ROOT/"summarize.py",REPO/"benchmark.py"]:
-                if p == REPO / "benchmark.py":
-                    sources.append({"path":"benchmark.py","content":p.read_text()})
-                    continue
-                sources.append({"path":p.relative_to(ROOT).as_posix(),"content":p.read_text()})
-            write(output/"solutions"/(operator.name+"_"+solution+"_mlu580.json"),{"name":operator.name+"_"+solution+"_mlu580","definition":definition["name"],"author":"Cambricon" if selector==0 else "kernel-benchmark",
-                  "spec":{"language":"python","target_hardware":["CAMBRICON_MLU580_X4"],"entry_point":operator.name+"/"+("official_" if selector==0 else "mlu_")+"/adapter.py::run","destination_passing_style":True,"dependencies":["CNNL","MLU-OPS==1.8.1"]},
-                  "sources":sources,"mlu_extension":{"custom_matrix_backend":"CNNL FP32 MatMul, TF32 disabled","custom_vector_backend":"independent BANG C","upstream_runner_supported":False}})
+            folder = "mlu_" if selector else "official_"
+            paths = [operator/folder/("kernel.mlu" if selector else "kernel.cpp"), operator/folder/"adapter.py",
+                     ROOT/("sparse_"+solution+".h"), ROOT/("sparse_"+solution+"_runtime.py"), ROOT/"sparse_common.py"]
+            write(output/"solutions"/(operator.name+"_"+solution+"_mlu580.json"), {
+                "name":operator.name+"_"+solution+"_mlu580", "definition":definition["name"], "author":"Cambricon" if selector==0 else "kernel-benchmark",
+                "spec":{"language":"python", "target_hardware":["CAMBRICON_MLU580_X4"], "entry_point":operator.name+"/"+folder+"/adapter.py::run",
+                        "destination_passing_style":True, "dependencies":["CNToolkit"]+([] if selector else ["MLU-OPS==1.8.1"])},
+                "sources":[{"path":p.relative_to(ROOT).as_posix(), "content":p.read_text()} for p in paths],
+                "mlu_extension":{"backend":metadata["custom_matrix_backend"] if selector else "MLU-OPS API", "build_command":metadata["commands"][solution],
+                                 "library_sha256":metadata["library_sha256"][solution], "upstream_runner_supported":False}})
         monitor.stop();monitor.check()
         write(output/"protocol.json",{**protocol,"timing_method":"mlu_graph_events","latency_ms_statistic":"mean_of_batch_means","device_latency_us_statistic":"median_of_batch_means","refresh_cache":False,"allocation_in_timing":False})
         write(output/"artifacts.sha256.json",{p.relative_to(output).as_posix():digest(p) for p in output.rglob('*') if p.is_file()})
         report=verify(operator,output);write(output/"acceptance.json",report)
-        write(operator/"migration.json",{"status":"accepted","run_id":args.run_id,"index":f"results/{args.run_id}/acceptance.json","labels":f"results/{args.run_id}/labels.jsonl","traces":f"results/{args.run_id}/traces.jsonl"})
+        write(operator/"migration.json",{"status":"accepted","run_id":args.run_id,"implementation_sha256":implementation_fingerprint(operator),"index":f"results/{args.run_id}/acceptance.json","labels":f"results/{args.run_id}/labels.jsonl","traces":f"results/{args.run_id}/traces.jsonl"})
         return 0
     except Exception as error:
         write(output/"failure.json",{"status":"FAILED","error":repr(error)});raise
@@ -321,18 +290,29 @@ def verify(operator,output):
     labels=rows("labels.jsonl");obs=rows("observations.jsonl");traces=rows("traces.jsonl")
     expected={(c['case_id'],s) for c in config['cases'] for s in ['official','custom']}
     if {(r['case_id'],r['solution']) for r in labels}!=expected or len(labels)!=len(expected) or len(obs)!=len(labels)*5 or len(traces)!=len(labels):raise ValueError("Incomplete sparse result grid")
+    build_info = read(output/"build.json")
+    isolated = build_info.get("binary_layout") == "isolated-sparse-v1"
+    if isolated:
+        evidence = read(output/"custom-isolation.json")
+        if evidence != build_info["isolation"] or evidence["status"]!="PASSED" or evidence["forbidden_imports"]:
+            raise ValueError("Isolation evidence failed")
+        if any(re.search(r"mluops|cnnl|libtorch|libaten", name, re.I) for name in evidence["needed"]): raise ValueError("Forbidden dependency")
+        if re.search(r"\b(?:mluOp|cnnl)[A-Za-z0-9_]*", evidence["dynamic_symbols"]): raise ValueError("Forbidden symbol")
     document=read(output/"dispatch.chrome.json")
     for row,trace in zip(labels,traces):
         matches=[o for o in obs if (o['case_id'],o['solution'])==(row['case_id'],row['solution'])];means=[o['device_mean_us'] for o in matches]
         if len(means)!=5 or statistics.median(means)!=row['device_latency_us'] or statistics.mean(means)!=row['device_mean_latency_us']:raise ValueError("Timing inconsistency")
         if {o['batch'] for o in matches}!=set(range(1,6)) or any(o['calls']!=100 or o['correctness']!='passed' or not math.isfinite(o['device_mean_us']) or o['device_mean_us']<=0 for o in matches):raise ValueError('Invalid batch protocol')
-        if collect_dispatch(document,'mixed:'+row['case_id']+':'+row['solution'],row['solution']=='custom')!=row['kernel_trace']:raise ValueError("Mixed dispatch mismatch")
+        if collect_dispatch(document,'mixed:'+row['case_id']+':'+row['solution'],row['solution']=='custom',isolated)!=row['kernel_trace']:raise ValueError("Mixed dispatch mismatch")
         if trace['workload']!=row['workload'] or trace['solution']!=row['solution_id'] or trace['evaluation']['performance']['latency_ms']!=statistics.mean(means)/1000:raise ValueError("Trace link mismatch")
         if trace['evaluation']['status']!='PASSED' or row['correctness']!='passed':raise ValueError('Incorrect solution status')
         if not all(math.isfinite(row[k]) and row[k]>=0 for k in ['max_absolute_error','max_relative_error']):raise ValueError('Invalid error metrics')
         if row['max_absolute_error']>config['protocol']['atol'] and row['max_relative_error']>config['protocol']['rtol']:raise ValueError("Numerical check failed")
         solution=read(output/'solutions'/(row['solution_id']+'.json'));definition=read(output/'definitions'/(row['definition']+'.json'))
         if trace['definition']!=definition['name'] or solution['definition']!=definition['name']:raise ValueError('Definition linkage mismatch')
+        if isolated and row['solution']=='custom':
+            if solution['spec']['dependencies'] != ['CNToolkit'] or any(re.search(r"cnnl|mluOp|sparse_official|sparse_native", source['content']) for source in solution['sources']):
+                raise ValueError("Official code leaked into custom bundle")
         blobs={desc['path'] for desc in row['workload']['inputs'].values()}
         if len(blobs)!=1:raise ValueError('Expected one immutable tensor bundle')
         blob=next(iter(blobs))
@@ -351,7 +331,7 @@ def verify(operator,output):
     g=read(output/'official-gtest.json');index=(output/g['index']).resolve()
     if digest(index)!=g['sha256']:raise ValueError("GTest index changed")
     count=audit_gtest(index,config)
-    return {'status':'PASSED','operator':operator.name,'cases':len(config['cases']),'labels':len(labels),'batch_records':len(obs),'traces':len(traces),'mixed_dispatch_labels':len(labels),'gtest_trace_artifacts_hashed':count,'monitor_samples':len(samples),'foreign_process_samples':0,'custom_matrix_backend':'CNNL FP32 MatMul','custom_vector_backend':'independent BANG C','upstream_flashinfer_runner_supported':False}
+    return {'status':'PASSED','operator':operator.name,'cases':len(config['cases']),'labels':len(labels),'batch_records':len(obs),'traces':len(traces),'mixed_dispatch_labels':len(labels),'gtest_trace_artifacts_hashed':count,'monitor_samples':len(samples),'foreign_process_samples':0,'custom_binary_isolated':isolated,'custom_matrix_backend':build_info['custom_matrix_backend'],'custom_vector_backend':'independent BANG C','upstream_flashinfer_runner_supported':False}
 
 
 def main(operator):

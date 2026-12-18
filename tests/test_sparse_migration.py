@@ -2,6 +2,8 @@ import importlib.util
 from pathlib import Path
 import sys
 import unittest
+import types
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1] / "Cambricon/MLU580-X4/MLU-ops-v1.8.1"
 sys.path.insert(0, str(ROOT))
@@ -47,6 +49,32 @@ class SparseTests(unittest.TestCase):
         for subset in ([kernels[0],kernels[2]], [kernels[1]]):
             with self.assertRaises(ValueError):
                 sparse.collect_dispatch({'traceEvents':[marker,*subset]}, 'case', True)
+
+    def test_isolated_source_bundles_and_matrix_primitive(self):
+        for op in sparse.OPS:
+            for path in [ROOT/op/'mlu_/kernel.mlu', ROOT/op/'mlu_/adapter.py', ROOT/'sparse_custom.h', ROOT/'sparse_custom_runtime.py', ROOT/'sparse_common.py']:
+                self.assertNotRegex(path.read_text(), r'cnnl|mluOp|sparse_official|sparse_native')
+            text=(ROOT/'sparse_custom.h').read_text()
+            self.assertIn('__bang_matmul', text)
+            self.assertIn('__wram__', text)
+
+    def test_adapters_forward_all_inputs(self):
+        for op in sparse.OPS:
+            for folder, variant in [('mlu_', 'custom'), ('official_', 'official')]:
+                runtime='sparse_'+variant+'_runtime'; fake=types.ModuleType(runtime); calls=[]
+                fake.run=lambda *args: calls.append(args) or args[-1]
+                with patch.dict(sys.modules, {runtime:fake}):
+                    spec=importlib.util.spec_from_file_location('probe', ROOT/op/folder/'adapter.py')
+                    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+                    args=tuple(object() for _ in range(5))
+                    self.assertIs(module.run(*args), args[-1]);self.assertEqual(calls, [(ROOT/op, *args)])
+
+    def test_isolated_dispatch_rejects_library_matrix_kernel(self):
+        marker={'name':'case', 'cat':'user_annotation', 'ph':'X', 'ts':0, 'dur':20}
+        def doc(matrix):
+            return {'traceEvents':[marker]+[{'name':name, 'cat':'kernel', 'ph':'X', 'ts':i+1, 'dur':1} for i,name in enumerate(['zcx_sparse_gather', matrix, 'zcx_sparse_scatter'])]}
+        self.assertEqual(len(sparse.collect_dispatch(doc('zcx_sparse_matmul'), 'case', True, True)), 3)
+        with self.assertRaises(ValueError): sparse.collect_dispatch(doc('cnnl_gemm'), 'case', True, True)
 
     def test_entry_point_signatures(self):
         import inspect
