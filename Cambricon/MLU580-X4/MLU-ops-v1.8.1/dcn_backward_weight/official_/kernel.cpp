@@ -1,0 +1,2 @@
+#define ZCX_ROLE 2
+#include "../../dcn_official.h"

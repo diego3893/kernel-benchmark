@@ -380,6 +380,16 @@ def main():
                     current_sources = {p.relative_to(MLUOPS).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                                        for p in files}
                     accepted = migration.get("implementation_sha256") == current_sources
+                if accepted and job.name in {"dcn_forward", "dcn_backward_data", "dcn_backward_weight",
+                                             "ms_deform_attn_forward", "ms_deform_attn_backward"}:
+                    files = [job.path / "mlu_/kernel.mlu", job.path / "mlu_/adapter.py",
+                             job.path / "official_/kernel.cpp", job.path / "official_/adapter.py"]
+                    files += [MLUOPS / name for name in ("dcn_custom.h", "dcn_official.h", "msda_custom.h",
+                              "msda_official.h", "mixed_common.py", "mixed_custom_runtime.py",
+                              "mixed_official_runtime.py", "mixed_migration.py")]
+                    current_sources = {p.relative_to(MLUOPS).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                                       for p in files}
+                    accepted = migration.get("implementation_sha256") == current_sources
             planned = args.all or not accepted
         else:
             planned = args.all or not complete(job, cases)
