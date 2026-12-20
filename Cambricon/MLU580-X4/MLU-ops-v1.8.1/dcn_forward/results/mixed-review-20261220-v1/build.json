@@ -1,0 +1,75 @@
+{
+  "binary_layout": "isolated-mixed-v1",
+  "commands": {
+    "custom": [
+      "cncc",
+      "--bang-mlu-arch=mtp_613",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-std=c++14",
+      "--gcc-toolchain=/home/i_kelei/cambricon-profiling-research/20261026/gcc11",
+      "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_forward/mlu_/kernel.mlu",
+      "-lcnrt",
+      "-o",
+      "/home/i_kelei/zcx-kernel-benchmark/build/migration/dcn_forward/custom.so"
+    ],
+    "official": [
+      "cncc",
+      "--bang-mlu-arch=mtp_613",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-std=c++14",
+      "--gcc-toolchain=/home/i_kelei/cambricon-profiling-research/20261026/gcc11",
+      "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_forward/official_/kernel.cpp",
+      "-I/home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1",
+      "-I/home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/include",
+      "-L/home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/lib64",
+      "-L/home/i_kelei/zcx-kernel-benchmark/.checks/mlu-ops-v1.8.1-configure/lib",
+      "-lmluops",
+      "-lcnrt",
+      "-o",
+      "/home/i_kelei/zcx-kernel-benchmark/build/migration/dcn_forward/official.so"
+    ]
+  },
+  "library_sha256": {
+    "custom": "20358d1793ea9f244ff65bc2058a8bd7bbdc27b2e5cdf2b353386549ac09156f",
+    "official": "388414b635dd37111452c0681ee61b1476ee105d8bd67713042f4100d6fb0c35"
+  },
+  "upstream_commit": "9b0c8565f28ba8313cf0e6895133f3c69c305dd3",
+  "upstream_library_sha256": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b",
+  "source_sha256": {
+    "dcn_forward/mlu_/kernel.mlu": "b54a6ca336c17ea0d3911ffbb16a8ebf9fab98ccd1064a26c0b8c0e8f5820b70",
+    "dcn_forward/mlu_/adapter.py": "af67231d1a458122d9b932eabfe08a2e95773898e4ec900539b31401f7c569cc",
+    "dcn_forward/official_/kernel.cpp": "1e478e943ce27ede04a9491249e4b08183d8bc178fd700c36f2f8103f535157f",
+    "dcn_forward/official_/adapter.py": "0835224d1a30e91d8fcadfcc97b2f6ba88d9e2c703d8d07d51e1aa519804d2ad",
+    "dcn_custom.h": "5181bcd95a66122c42366870ed8f0fe138c83505f4cfd0d5f91b0e9772051bb6",
+    "dcn_official.h": "4f69f286ea8b29619e516b68bd8285ba9e485911794f993a59c8400ea7bdf339",
+    "msda_custom.h": "26422f4b4a068fe0fc37b595020d84c0be4a986e350c55f18b8af517e79f726b",
+    "msda_official.h": "b18a222fc58e1a8024360ac63e83650bb0a8d1d670a0df28a9bd20442a4d79f6",
+    "mixed_common.py": "6502b53df3dac051b78c36b2cdebeb33aef8a8070f5a7ff307377536699f6350",
+    "mixed_custom_runtime.py": "9bed88028cdac71513951ed432077823202ca2da8f9d1da2648a53bceb84b039",
+    "mixed_official_runtime.py": "6f2fb9e668f885be355d02803571f9df73009081fde66e55b3d630eb03827b0e",
+    "mixed_migration.py": "d5ee1ce1dc977483a948e468f8ded27934765f888950573139f1119a18d3ec8e"
+  },
+  "isolation": {
+    "status": "PASSED",
+    "needed": [
+      "libcnrt.so",
+      "libc.so.6"
+    ],
+    "dynamic_section": "\nDynamic section at offset 0x4dd0 contains 26 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libcnrt.so]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x1000\n 0x000000000000000d (FINI)               0x1f5c\n 0x0000000000000019 (INIT_ARRAY)         0x5db0\n 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x5dc0\n 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)\n 0x0000000000000004 (HASH)               0x200\n 0x000000006ffffef5 (GNU_HASH)           0x2b0\n 0x0000000000000005 (STRTAB)             0x550\n 0x0000000000000006 (SYMTAB)             0x2f8\n 0x000000000000000a (STRSZ)              572 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000003 (PLTGOT)             0x6000\n 0x0000000000000002 (PLTRELSZ)           264 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x960\n 0x0000000000000007 (RELA)               0x7e0\n 0x0000000000000008 (RELASZ)             384 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x7c0\n 0x000000006fffffff (VERNEEDNUM)         1\n 0x000000006ffffff0 (VERSYM)             0x78c\n 0x000000006ffffff9 (RELACOUNT)          6\n 0x0000000000000000 (NULL)               0x0\n",
+    "dynamic_symbols": "                 U __bangPopCallConfiguration\n                 U __bangPushCallConfiguration\n                 U __bangRegisterFatBinary\n                 U __bangRegisterFunction\n                 U __bangUnregisterFatBinary\n                 U cnrtFree\n                 U cnrtGetLastError\n                 U cnrtInvokeKernel\n                 U cnrtMalloc\n                 w __cxa_finalize@GLIBC_2.2.5\n                 w __gmon_start__\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n00000000000011b0 T _Z12zcx_dcn_zeroPfi\n0000000000001320 T _Z14zcx_dcn_gatherPKfS0_S0_Pfiiiiiiiiiiii\n0000000000001470 T _Z14zcx_dcn_matmulPKfS0_Pfiiiiiiiiiiiiiii\n00000000000015e0 T _Z15zcx_dcn_scatterPKfS0_S0_PfS1_iiiiiiiiii\n0000000000001220 T _Z16zcx_dcn_bias_addPfPKfii\n00000000000012a0 T _Z16zcx_dcn_bwd_biasPKfPfii\n0000000000001720 T zcx_custom_create\n0000000000001df0 T zcx_custom_destroy\n0000000000001900 T zcx_custom_launch\n                 U _ZdlPv\n                 U _Znwm\n",
+    "ldd": "\tlinux-vdso.so.1 (0x00007fffe294f000)\n\tlibcnrt.so => /home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/lib64/libcnrt.so (0x00007efec3eca000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007efec3c96000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007efec3a6a000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007efec3983000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007efec3961000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007efec3fd8000)\n",
+    "forbidden_imports": []
+  },
+  "custom_matrix_backend": "BANG C FP32 __bang_matmul",
+  "custom_vector_backend": "BANG C gather/scatter/zero/bias",
+  "matrix_tile": {
+    "M": 16,
+    "N": 64,
+    "K": 64
+  },
+  "cncc_version": "cncc 5.7.2 mlvm 1.4 clang version 11.1.0\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /home/i_kelei/cambricon-profiling-research/20261027-toolkit472/sdkroot/usr/local/neuware/bin"
+}

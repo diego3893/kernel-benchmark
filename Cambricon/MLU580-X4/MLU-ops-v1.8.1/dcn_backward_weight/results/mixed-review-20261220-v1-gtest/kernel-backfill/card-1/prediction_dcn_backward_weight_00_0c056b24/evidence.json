@@ -1,0 +1,33 @@
+{
+  "case_id": "prediction_dcn_backward_weight_00_0c056b24",
+  "physical_card": 1,
+  "case_sha256": "0c056b2467d7cd774988b62954a648e974a66feb1f354d131c9b27071855bdb8",
+  "build_sha256": {
+    "mluop_gtest": "b92f5f431d157b1d7f6cc2f84a1c598ed85370c1f0be27050d8eea33deb067e5",
+    "libmluops.so.1": "2205ead0ae456c040fd255a2da837e035f47cc37e1bff92a87447ff05908326b"
+  },
+  "kernels": {
+    "void MLUMatMulGebb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, bool, bool, int, int, int, int, int, float, float)[U1]": 1,
+    "void MluUnion1DcnIm2ColWithRemapDld<float, true, true, true>(float const*, float const*, float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void reduceKernelAdd<float, float, float>(void*, void*, void*, void*, long, long, long, int, int, int, float, float, float, bool, bool, int, int, long, bool, cnnlReduceIndices_t, cnnlIndicesType_t, bool)[U1]": 1
+  },
+  "all_device_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1,
+    "void MLUMatMulGebb<float, float, float, float, float, float>(void*, void*, void*, void*, float, float, int, int, int, bool, bool, int, int, int, int, int, float, float)[U1]": 1,
+    "void MluUnion1DcnIm2ColWithRemapDld<float, true, true, true>(float const*, float const*, float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)[U1]": 1,
+    "void reduceKernelAdd<float, float, float>(void*, void*, void*, void*, long, long, long, int, int, int, float, float, float, bool, bool, int, int, long, bool, cnnlReduceIndices_t, cnnlIndicesType_t, bool)[U1]": 1
+  },
+  "harness_kernels": {
+    "MLUBlockKernelFillRam(nram_value)[U1]": 1
+  },
+  "classification": "exclude_gtest_fill_ram_v1",
+  "collector": "cnperf_activity",
+  "raw_files": {
+    "attempt-1797769193448767060/kernels.cnperf-rep": "18d4272ef8641d2c3f856ba27dd37bee3c31ac1089ef9ff5ecd7cbb954cdd4ad",
+    "attempt-1797769193448767060/case.xml": "c99b0f88baf7ed501a1f28360d1faa5d9e6aa498a03aca629b0f80d369c30a43",
+    "attempt-1797769193448767060/cnperf-version.txt": "63167f819e14f4b6091f1fe421c70eb5d7bbb51d79f9c49db7d5106cf5fc2006",
+    "attempt-1797769193448767060/record.log": "9b80e8af9f73711a14d8e6438772390d3867acfe1c8d3ce113e1460f7f299e4f",
+    "attempt-1797769193448767060/export.log": "3251eb4a453404af8a3afd19cf7b00901520490d50fd84be23cd585a8e1fbba5",
+    "attempt-1797769193448767060/timechart/kernels.json": "67e74d436f3ebb888987c411c9a77d7fa7a780816d4920558601dcf526e9c6b0"
+  }
+}

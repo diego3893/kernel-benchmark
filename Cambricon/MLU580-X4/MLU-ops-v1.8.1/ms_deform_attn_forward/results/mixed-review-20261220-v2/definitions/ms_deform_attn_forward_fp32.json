@@ -1,0 +1,95 @@
+{
+  "name": "ms_deform_attn_forward_fp32",
+  "op_type": "ms_deform_attn_forward",
+  "tags": [
+    "compute:matrix+vector"
+  ],
+  "axes": {
+    "B": {
+      "type": "var"
+    },
+    "KEYS": {
+      "type": "var"
+    },
+    "HEADS": {
+      "type": "var"
+    },
+    "CHANNELS": {
+      "type": "var"
+    },
+    "LEVELS": {
+      "type": "var"
+    },
+    "QUERIES": {
+      "type": "var"
+    },
+    "POINTS": {
+      "type": "var"
+    },
+    "TWO": {
+      "type": "const",
+      "value": 2
+    }
+  },
+  "reference": "\"\"\"Multi-scale deformable attention forward mathematical reference, without MLU-OPS calls.\"\"\"\nimport torch\n\n\ndef forward_core(value, spatial_shapes, level_start_index, sampling_loc, attn_weight):\n    batch, num_keys, heads, channels = value.shape\n    levels = spatial_shapes.shape[0]\n    queries = sampling_loc.shape[1]\n    points = sampling_loc.shape[4]\n    device = value.device\n    dtype = value.dtype\n    value_flat = value.reshape(-1)\n    acc = value.new_zeros((batch, queries, heads, channels))\n    b_view = torch.arange(batch, device=device, dtype=torch.long).view(batch, 1, 1, 1, 1, 1)\n    h_view = torch.arange(heads, device=device, dtype=torch.long).view(1, 1, heads, 1, 1, 1)\n    c_view = torch.arange(channels, device=device, dtype=torch.long).view(1, 1, 1, 1, 1, channels)\n    for l in range(levels):\n        h_sp = spatial_shapes[l, 0].to(torch.long)\n        w_sp = spatial_shapes[l, 1].to(torch.long)\n        start = level_start_index[l].to(torch.long)\n        h_f = h_sp.to(dtype)\n        w_f = w_sp.to(dtype)\n        loc = sampling_loc[:, :, :, l, :, :]\n        aw = attn_weight[:, :, :, l, :]\n        h_im = loc[..., 1]*h_f-0.5\n        w_im = loc[..., 0]*w_f-0.5\n        outer = (h_im > -1) & (h_im < h_f) & (w_im > -1) & (w_im < w_f)\n        h_low = torch.floor(h_im)\n        w_low = torch.floor(w_im)\n        lh = h_im-h_low\n        lw = w_im-w_low\n        hh = 1.0-lh\n        hw = 1.0-lw\n        h_high = h_low+1\n        w_high = w_low+1\n        h_stack = torch.stack([h_low, h_low, h_high, h_high], dim=-1)\n        w_stack = torch.stack([w_low, w_high, w_low, w_high], dim=-1)\n        coef = torch.stack([hh*hw, hh*lw, lh*hw, lh*lw], dim=-1)\n        valid = torch.stack([\n            outer & (h_low >= 0) & (w_low >= 0),\n            outer & (h_low >= 0) & (w_high < w_f),\n            outer & (h_high < h_f) & (w_low >= 0),\n            outer & (h_high < h_f) & (w_high < w_f),\n        ], dim=-1)\n        key = start+h_stack.to(torch.long)*w_sp+w_stack.to(torch.long)\n        key = key.clamp(0, num_keys-1)\n        flat_idx = ((b_view*num_keys+key.unsqueeze(-1))*heads+h_view)*channels+c_view\n        vals = value_flat[flat_idx]*valid.unsqueeze(-1).to(dtype)\n        weight = coef*aw.unsqueeze(-1)*valid.to(dtype)\n        acc = acc+(vals*weight.unsqueeze(-1)).sum(dim=(3, 4))\n    return acc\n\n\ndef run(value, spatial_shapes, level_start_index, sampling_loc, attn_weight, output):\n    result = forward_core(value, spatial_shapes, level_start_index, sampling_loc, attn_weight)\n    output.copy_(result)\n    return output\n",
+  "inputs": {
+    "value": {
+      "shape": [
+        "B",
+        "KEYS",
+        "HEADS",
+        "CHANNELS"
+      ],
+      "dtype": "float32"
+    },
+    "spatial_shapes": {
+      "shape": [
+        "LEVELS",
+        "TWO"
+      ],
+      "dtype": "int32"
+    },
+    "level_start_index": {
+      "shape": [
+        "LEVELS"
+      ],
+      "dtype": "int32"
+    },
+    "sampling_loc": {
+      "shape": [
+        "B",
+        "QUERIES",
+        "HEADS",
+        "LEVELS",
+        "POINTS",
+        "TWO"
+      ],
+      "dtype": "float32"
+    },
+    "attn_weight": {
+      "shape": [
+        "B",
+        "QUERIES",
+        "HEADS",
+        "LEVELS",
+        "POINTS"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "output": {
+      "shape": [
+        "B",
+        "QUERIES",
+        "HEADS",
+        "CHANNELS"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "mlu_extension": {
+    "host_inputs": [],
+    "scope": "FP32 MS deformable attention; im2col_step=1"
+  }
+}

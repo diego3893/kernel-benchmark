@@ -51,27 +51,89 @@
       "compute": "matrix+vector",
       "custom_binary_isolated": true,
       "custom_matrix_backend": "BANG C FP32 __bang_matmul"
+    },
+    "dcn_forward": {
+      "migration_index": "../dcn_forward/migration.json",
+      "acceptance": "../dcn_forward/results/mixed-review-20261220-v2/acceptance.json",
+      "labels": "../dcn_forward/results/mixed-review-20261220-v2/labels.jsonl",
+      "traces": "../dcn_forward/results/mixed-review-20261220-v2/traces.jsonl",
+      "physical_card": 2,
+      "status": "PASSED",
+      "compute": "matrix+vector",
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul",
+      "official_dispatch_classification": "matrix+vector"
+    },
+    "dcn_backward_data": {
+      "migration_index": "../dcn_backward_data/migration.json",
+      "acceptance": "../dcn_backward_data/results/mixed-review-20261220-v2/acceptance.json",
+      "labels": "../dcn_backward_data/results/mixed-review-20261220-v2/labels.jsonl",
+      "traces": "../dcn_backward_data/results/mixed-review-20261220-v2/traces.jsonl",
+      "physical_card": 0,
+      "status": "PASSED",
+      "compute": "matrix+vector",
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul",
+      "official_dispatch_classification": "matrix+vector"
+    },
+    "dcn_backward_weight": {
+      "migration_index": "../dcn_backward_weight/migration.json",
+      "acceptance": "../dcn_backward_weight/results/mixed-review-20261220-v2/acceptance.json",
+      "labels": "../dcn_backward_weight/results/mixed-review-20261220-v2/labels.jsonl",
+      "traces": "../dcn_backward_weight/results/mixed-review-20261220-v2/traces.jsonl",
+      "physical_card": 1,
+      "status": "PASSED",
+      "compute": "matrix+vector",
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul",
+      "official_dispatch_classification": "matrix+vector"
+    },
+    "ms_deform_attn_forward": {
+      "migration_index": "../ms_deform_attn_forward/migration.json",
+      "acceptance": "../ms_deform_attn_forward/results/mixed-review-20261220-v2/acceptance.json",
+      "labels": "../ms_deform_attn_forward/results/mixed-review-20261220-v2/labels.jsonl",
+      "traces": "../ms_deform_attn_forward/results/mixed-review-20261220-v2/traces.jsonl",
+      "physical_card": 4,
+      "status": "PASSED",
+      "compute": "matrix+vector",
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul",
+      "official_dispatch_classification": "official_vector_path"
+    },
+    "ms_deform_attn_backward": {
+      "migration_index": "../ms_deform_attn_backward/migration.json",
+      "acceptance": "../ms_deform_attn_backward/results/mixed-review-20261220-v2/acceptance.json",
+      "labels": "../ms_deform_attn_backward/results/mixed-review-20261220-v2/labels.jsonl",
+      "traces": "../ms_deform_attn_backward/results/mixed-review-20261220-v2/traces.jsonl",
+      "physical_card": 3,
+      "status": "PASSED",
+      "compute": "matrix+vector",
+      "custom_binary_isolated": true,
+      "custom_matrix_backend": "BANG C FP32 __bang_matmul",
+      "official_dispatch_classification": "matrix+vector"
     }
   },
   "totals": {
-    "operators": 5,
-    "cases": 67,
-    "labels": 134,
-    "batch_records": 670,
-    "official_gtest_labels": 67,
-    "official_gtest_batches": 335,
-    "mixed_operators": 3,
-    "mixed_cases": 36,
-    "mixed_labels": 72
+    "operators": 10,
+    "cases": 126,
+    "labels": 252,
+    "batch_records": 1260,
+    "official_gtest_labels": 126,
+    "official_gtest_batches": 630,
+    "mixed_operators": 8,
+    "mixed_cases": 95,
+    "mixed_labels": 179,
+    "official_vector_path_labels": 11
   },
   "status": "PASSED",
   "upstream_flashinfer_runner_supported": false,
   "totals_scope": "current accepted operator indices; previous runs remain historical",
   "active_accepted_totals": {
-    "operators": 5,
-    "cases": 67,
-    "labels": 134,
-    "batch_records": 670
+    "operators": 10,
+    "cases": 126,
+    "labels": 252,
+    "batch_records": 1260
   },
-  "paused_operators": []
+  "paused_operators": [],
+  "mixed_count_scope": "operators/cases with matrix+vector custom paths; mixed_labels counts actual matrix+vector dispatch labels"
 }

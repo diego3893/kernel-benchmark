@@ -1,0 +1,72 @@
+test_failed_trace_can_resume_without_retiming_or_premature_publication (test_benchmark_pipeline.PipelineTests) ... ok
+test_invalid_trace_cards_rejected_before_subprocess (test_benchmark_pipeline.PipelineTests) ... usage: benchmark [-h] --platform {a100-80gb,a100-40gb,mlu580-x4}
+                 [--format {legacy,flashinfer}]
+                 [--devices DEVICES [DEVICES ...]] [--replicate-mlu]
+                 [--operator OPERATOR] [--run-id RUN_ID]
+                 [--workspace WORKSPACE] [--build] [--all] [--dry-run]
+                 [--trace-only] [--trace-probe] [--trace-run TRACE_RUN]
+benchmark: error: Supply distinct, nonnegative physical card IDs
+usage: benchmark [-h] --platform {a100-80gb,a100-40gb,mlu580-x4}
+                 [--format {legacy,flashinfer}]
+                 [--devices DEVICES [DEVICES ...]] [--replicate-mlu]
+                 [--operator OPERATOR] [--run-id RUN_ID]
+                 [--workspace WORKSPACE] [--build] [--all] [--dry-run]
+                 [--trace-only] [--trace-probe] [--trace-run TRACE_RUN]
+benchmark: error: Supply distinct, nonnegative physical card IDs
+usage: benchmark [-h] --platform {a100-80gb,a100-40gb,mlu580-x4}
+                 [--format {legacy,flashinfer}]
+                 [--devices DEVICES [DEVICES ...]] [--replicate-mlu]
+                 [--operator OPERATOR] [--run-id RUN_ID]
+                 [--workspace WORKSPACE] [--build] [--all] [--dry-run]
+                 [--trace-only] [--trace-probe] [--trace-run TRACE_RUN]
+benchmark: error: MLU580-X4 physical card IDs must be within 0–7
+ok
+test_missing_batch_prevents_publication (test_benchmark_pipeline.PipelineTests) ... ok
+test_missing_timing_case_rejected_before_tracing (test_benchmark_pipeline.PipelineTests) ... ok
+test_mlu_workers_still_run_on_distinct_cards_concurrently (test_benchmark_pipeline.PipelineTests) ... Run traces complete. Original timing files and published indices were preserved.
+START mlu580-x4 mluops/first cards=3
+START mlu580-x4 mluops/second cards=5
+DONE mluops/second cards=5
+DONE mluops/first cards=3
+ok
+test_nonfinite_and_boolean_kernel_counts_are_not_evidence (test_benchmark_pipeline.PipelineTests) ... ok
+test_normal_run_publishes_derived_labels_after_trace_collection (test_benchmark_pipeline.PipelineTests) ... ok
+test_normal_runner_disables_empty_cnpapi_and_traces_before_publication (test_benchmark_pipeline.PipelineTests) ... ok
+test_repair_updates_official_only_when_it_points_to_same_run (test_benchmark_pipeline.PipelineTests) ... ok
+test_trace_run_cli_uses_original_cards_and_keeps_older_official (test_benchmark_pipeline.PipelineTests) ... ok
+test_adapters_forward_and_signatures (test_mixed_migration.MixedTests) ... ok
+test_build_commands_keep_custom_library_separate (test_mixed_migration.MixedTests) ... ok
+test_custom_sources_are_isolated_and_use_matrix_instructions (test_mixed_migration.MixedTests) ... ok
+test_dcn_references_match_autograd_and_boundary_offsets (test_mixed_migration.MixedTests) ... ok
+test_dispatch_requires_matrix_and_vector_for_custom_and_dcn_official (test_mixed_migration.MixedTests) ... ok
+test_inputs_are_deterministic_and_match_case_metadata (test_mixed_migration.MixedTests) ... ok
+test_msda_native_abi_keeps_unused_forward_slots_and_queue (test_mixed_migration.MixedTests) ... ok
+test_msda_references_match_autograd_on_multilevel_boundaries (test_mixed_migration.MixedTests) ... ok
+test_official_msda_dispatch_evidence_is_not_overclaimed (test_mixed_migration.MixedTests) ... ok
+test_real_tensor_contract_validation_uses_global_operator_roles (test_mixed_migration.MixedTests) ... ok
+test_run_migration_and_benchmark_wire_mixed_operators (test_mixed_migration.MixedTests) ... ok
+test_yaml_preserves_original_cases_and_layouts (test_mixed_migration.MixedTests) ... ok
+test_cases_preserve_all_original_workloads (test_mlu_migration.MigrationTests) ... ok
+test_cpu_marker_is_not_confused_with_duplicate_gpu_annotation (test_mlu_migration.MigrationTests) ... ok
+test_custom_kernel_and_runtime_have_no_operator_library_calls (test_mlu_migration.MigrationTests) ... ok
+test_elf_audit_rejects_direct_import_and_transitive_dependency (test_mlu_migration.MigrationTests) ... ok
+test_missing_kernel_never_counts_as_a_passing_trace (test_mlu_migration.MigrationTests) ... ok
+test_references_cover_zero_and_dtype_boundary_values (test_mlu_migration.MigrationTests) ... ok
+test_solution_entry_points_match_definition_signature (test_mlu_migration.MigrationTests) ... ok
+test_unary_adapters_forward_to_dedicated_runtime (test_mlu_migration.MigrationTests) ... ok
+test_yaml_generates_identical_official_gtest_inputs (test_mlu_migration.MigrationTests) ... ok
+test_adapters_forward_all_inputs (test_sparse_migration.SparseTests) ... ok
+test_dispatch_requires_both_matrix_and_vector_stages (test_sparse_migration.SparseTests) ... ok
+test_entry_point_signatures (test_sparse_migration.SparseTests) ... ok
+test_isolated_dispatch_rejects_library_matrix_kernel (test_sparse_migration.SparseTests) ... ok
+test_isolated_source_bundles_and_matrix_primitive (test_sparse_migration.SparseTests) ... ok
+test_reference_handles_permutations_partial_pairs_and_offset_accumulation (test_sparse_migration.SparseTests) ... ok
+test_yaml_preserves_twelve_cases_per_operator (test_sparse_migration.SparseTests) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 4.374s
+
+OK
+Run traces complete. Original timing files and published indices were preserved.
+Run traces complete. Original timing files and published indices were preserved.
+Run traces complete. Original timing files and published indices were preserved.

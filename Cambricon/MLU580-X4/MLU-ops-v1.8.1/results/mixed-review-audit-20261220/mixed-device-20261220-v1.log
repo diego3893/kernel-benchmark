@@ -1,0 +1,203 @@
+RUN mlu580-x4 mluops/dcn_backward_data (12 cases)
+RUN mlu580-x4 mluops/dcn_backward_weight (12 cases)
+RUN mlu580-x4 mluops/dcn_forward (12 cases)
+RUN mlu580-x4 mluops/ms_deform_attn_backward (12 cases)
+RUN mlu580-x4 mluops/ms_deform_attn_forward (11 cases)
+START mlu580-x4 mluops/dcn_backward_data cards=0
+START mlu580-x4 mluops/dcn_backward_weight cards=1
+START mlu580-x4 mluops/dcn_forward cards=2
+START mlu580-x4 mluops/ms_deform_attn_backward cards=3
+START mlu580-x4 mluops/ms_deform_attn_forward cards=4
+Traceback (most recent call last):
+  File "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/ms_deform_attn_forward/test.py", line 6, in <module>
+    raise SystemExit(main(Path(__file__).resolve().parent))
+  File "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/mixed_migration.py", line 677, in main
+    return evaluate(operator, args)
+  File "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/mixed_migration.py", line 398, in evaluate
+    if digest(original) != case["case_sha256"]:
+KeyError: 'case_sha256'
+FAILED mluops/ms_deform_attn_forward cards=4: Command '['bash', '/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/run_migration.sh', 'ms_deform_attn_forward', '4', 'mixed-review-20261220-v1']' returned non-zero exit status 1.
+Physical card 0 batch-01 at 12:19:42 UTC operator=dcn_backward_data
+Physical card 2 batch-01 at 12:19:42 UTC operator=dcn_forward
+Physical card 1 batch-01 at 12:19:43 UTC operator=dcn_backward_weight
+Physical card 3 batch-01 at 12:19:43 UTC operator=ms_deform_attn_backward
+Physical card 2 batch-02 at 12:19:45 UTC operator=dcn_forward
+Physical card 3 batch-02 at 12:19:45 UTC operator=ms_deform_attn_backward
+Physical card 1 batch-02 at 12:19:45 UTC operator=dcn_backward_weight
+Physical card 0 batch-02 at 12:19:45 UTC operator=dcn_backward_data
+Physical card 2 batch-03 at 12:19:47 UTC operator=dcn_forward
+Physical card 3 batch-03 at 12:19:47 UTC operator=ms_deform_attn_backward
+Physical card 1 batch-03 at 12:19:47 UTC operator=dcn_backward_weight
+Physical card 0 batch-03 at 12:19:49 UTC operator=dcn_backward_data
+Physical card 2 batch-04 at 12:19:50 UTC operator=dcn_forward
+Physical card 3 batch-04 at 12:19:50 UTC operator=ms_deform_attn_backward
+Physical card 1 batch-04 at 12:19:50 UTC operator=dcn_backward_weight
+Physical card 2 batch-05 at 12:19:52 UTC operator=dcn_forward
+Physical card 3 batch-05 at 12:19:52 UTC operator=ms_deform_attn_backward
+Physical card 0 batch-04 at 12:19:52 UTC operator=dcn_backward_data
+Physical card 1 batch-05 at 12:19:52 UTC operator=dcn_backward_weight
+{"cases": 12, "physical_cards": ["3"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"ms_deform_attn_backward": 12}, "labels_with_kernel_trace": 0}
+Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/ms_deform_attn_backward/results/mixed-review-20261220-v1-gtest
+{"cases": 12, "physical_cards": ["2"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"dcn_forward": 12}, "labels_with_kernel_trace": 0}
+Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_forward/results/mixed-review-20261220-v1-gtest
+{"cases": 12, "physical_cards": ["1"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"dcn_backward_weight": 12}, "labels_with_kernel_trace": 0}
+Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_weight/results/mixed-review-20261220-v1-gtest
+Physical card 0 batch-05 at 12:19:54 UTC operator=dcn_backward_data
+{"cases": 12, "physical_cards": ["0"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"dcn_backward_data": 12}, "labels_with_kernel_trace": 0}
+Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_data/results/mixed-review-20261220-v1-gtest
+TRACED dcn_forward/prediction_dcn_forward_00_5a393cf7 card=2 kernels=2
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_00_4c7c3a4d card=3 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_00_0c056b24 card=1 kernels=3
+TRACED dcn_forward/prediction_dcn_forward_01_2a9a7bff card=2 kernels=2
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_01_fe45c16e card=3 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_01_9e401f32 card=1 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_00_94618d69 card=0 kernels=3
+TRACED dcn_forward/prediction_dcn_forward_02_877c36ac card=2 kernels=2
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_02_a8a07389 card=3 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_02_c3b0c8d3 card=1 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_01_35778285 card=0 kernels=3
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_03_f5d60e58 card=3 kernels=2
+TRACED dcn_forward/prediction_dcn_forward_03_868baacb card=2 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_03_95d41875 card=1 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_02_2ce1dd60 card=0 kernels=3
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_04_a2291e3c card=3 kernels=2
+TRACED dcn_forward/prediction_dcn_forward_04_0e45876f card=2 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_04_25b11a8e card=1 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_03_447645ec card=0 kernels=3
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_05_5a4daf3e card=3 kernels=2
+TRACED dcn_forward/prediction_dcn_forward_05_3239f343 card=2 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_05_e7fd284e card=1 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_04_2586fa99 card=0 kernels=3
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_06_f2aedc54 card=3 kernels=2
+TRACED dcn_forward/prediction_dcn_forward_06_2d1389cf card=2 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_06_99b5d8fc card=1 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_05_1ff1bce3 card=0 kernels=3
+TRACED dcn_forward/prediction_dcn_forward_07_1ef27cd9 card=2 kernels=2
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_07_8588ec22 card=3 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_07_1bb6a575 card=1 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_06_b30481d5 card=0 kernels=3
+TRACED dcn_forward/prediction_dcn_forward_08_1bc2bb50 card=2 kernels=2
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_08_10240002 card=3 kernels=2
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_08_edee1d83 card=1 kernels=3
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_09_8d72a925 card=3 kernels=2
+TRACED dcn_forward/prediction_dcn_forward_09_ce7fe7df card=2 kernels=2
+TRACED dcn_backward_data/prediction_dcn_backward_data_07_514cdd6d card=0 kernels=3
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_09_045717a2 card=1 kernels=3
+TRACED dcn_forward/prediction_dcn_forward_10_d1331b52 card=2 kernels=2
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_10_f98f66fb card=3 kernels=2
+TRACED dcn_backward_data/prediction_dcn_backward_data_08_387ae4fb card=0 kernels=3
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_10_a67f5067 card=1 kernels=3
+TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_11_cb467243 card=3 kernels=2
+TRACED dcn_forward/prediction_dcn_forward_11_cedb839f card=2 kernels=2
+Run traces complete. Original timing files and published indices were preserved.
+Run traces complete. Original timing files and published indices were preserved.
+TRACED dcn_backward_weight/prediction_dcn_backward_weight_11_9e014064 card=1 kernels=3
+Run traces complete. Original timing files and published indices were preserved.
+TRACED dcn_backward_data/prediction_dcn_backward_data_09_d0b5a166 card=0 kernels=3
+TRACED dcn_backward_data/prediction_dcn_backward_data_10_ac5e50c4 card=0 kernels=3
+[2026-12-20 20:20:18.310912][CNNL][WARNING][41909][Card:0]: [cnnlFill_v3] is deprecated and will be removed in the future release, Use [cnnlFill_v4] instead.
+TRACED dcn_backward_data/prediction_dcn_backward_data_11_010553b4 card=0 kernels=3
+Run traces complete. Original timing files and published indices were preserved.
+PASSED prediction_ms_deform_attn_backward_00_4c7c3a4d official 22.1800 us
+PASSED prediction_ms_deform_attn_backward_00_4c7c3a4d custom 110.1400 us
+PASSED prediction_ms_deform_attn_backward_01_fe45c16e official 23.0300 us
+PASSED prediction_dcn_forward_00_5a393cf7 official 9.8700 us
+PASSED prediction_ms_deform_attn_backward_01_fe45c16e custom 140.2500 us
+PASSED prediction_dcn_backward_weight_00_0c056b24 official 10.3300 us
+PASSED prediction_dcn_forward_00_5a393cf7 custom 216.1300 us
+PASSED prediction_dcn_backward_weight_00_0c056b24 custom 175.2900 us
+PASSED prediction_ms_deform_attn_backward_02_a8a07389 official 24.5200 us
+PASSED prediction_ms_deform_attn_backward_02_a8a07389 custom 172.2700 us
+PASSED prediction_ms_deform_attn_backward_03_f5d60e58 official 26.7500 us
+PASSED prediction_ms_deform_attn_backward_03_f5d60e58 custom 205.5600 us
+PASSED prediction_dcn_forward_01_2a9a7bff official 8.7700 us
+PASSED prediction_dcn_backward_weight_01_9e401f32 official 10.5200 us
+PASSED prediction_dcn_forward_01_2a9a7bff custom 433.8700 us
+PASSED prediction_dcn_backward_weight_01_9e401f32 custom 609.8300 us
+PASSED prediction_ms_deform_attn_backward_04_a2291e3c official 30.1100 us
+PASSED prediction_ms_deform_attn_backward_04_a2291e3c custom 296.9300 us
+PASSED prediction_ms_deform_attn_backward_05_5a4daf3e official 32.8500 us
+PASSED prediction_ms_deform_attn_backward_05_5a4daf3e custom 340.8600 us
+PASSED prediction_dcn_forward_02_877c36ac official 9.6200 us
+PASSED prediction_dcn_backward_weight_02_c3b0c8d3 official 10.2300 us
+PASSED prediction_dcn_forward_02_877c36ac custom 443.0400 us
+PASSED prediction_dcn_backward_weight_02_c3b0c8d3 custom 308.6600 us
+PASSED prediction_ms_deform_attn_backward_06_f2aedc54 official 44.4800 us
+PASSED prediction_ms_deform_attn_backward_06_f2aedc54 custom 565.4700 us
+PASSED prediction_dcn_backward_data_00_94618d69 official 19.7500 us
+PASSED prediction_dcn_backward_data_00_94618d69 custom 230.5700 us
+PASSED prediction_ms_deform_attn_backward_07_8588ec22 official 45.8300 us
+PASSED prediction_dcn_forward_03_868baacb official 9.9500 us
+PASSED prediction_ms_deform_attn_backward_07_8588ec22 custom 620.7600 us
+PASSED prediction_dcn_backward_weight_03_95d41875 official 10.3300 us
+PASSED prediction_dcn_forward_03_868baacb custom 868.7000 us
+PASSED prediction_dcn_backward_weight_03_95d41875 custom 1120.1200 us
+PASSED prediction_ms_deform_attn_backward_08_10240002 official 73.1400 us
+PASSED prediction_ms_deform_attn_backward_08_10240002 custom 1047.3600 us
+PASSED prediction_dcn_forward_04_0e45876f official 9.6100 us
+PASSED prediction_ms_deform_attn_backward_09_8d72a925 official 72.0400 us
+PASSED prediction_dcn_backward_data_01_35778285 official 29.9400 us
+PASSED prediction_dcn_backward_weight_04_25b11a8e official 10.4800 us
+PASSED prediction_dcn_forward_04_0e45876f custom 1039.9300 us
+PASSED prediction_dcn_backward_weight_04_25b11a8e custom 418.0800 us
+PASSED prediction_ms_deform_attn_backward_09_8d72a925 custom 1095.9200 us
+PASSED prediction_dcn_backward_data_01_35778285 custom 1115.1100 us
+PASSED prediction_ms_deform_attn_backward_10_f98f66fb official 139.9700 us
+PASSED prediction_dcn_forward_05_3239f343 official 9.8500 us
+PASSED prediction_dcn_backward_weight_05_e7fd284e official 10.7600 us
+PASSED prediction_ms_deform_attn_backward_10_f98f66fb custom 2134.9600 us
+PASSED prediction_dcn_backward_weight_05_e7fd284e custom 1547.8500 us
+PASSED prediction_dcn_forward_05_3239f343 custom 1887.6601 us
+PASSED prediction_dcn_backward_data_02_2ce1dd60 official 18.2200 us
+PASSED prediction_ms_deform_attn_backward_11_cb467243 official 136.5600 us
+PASSED prediction_dcn_backward_data_02_2ce1dd60 custom 367.5700 us
+PASSED prediction_dcn_backward_weight_06_99b5d8fc official 11.1100 us
+PASSED prediction_dcn_forward_06_2d1389cf official 7.9800 us
+PASSED prediction_ms_deform_attn_backward_11_cb467243 custom 2097.0900 us
+PASSED prediction_dcn_backward_weight_06_99b5d8fc custom 619.7400 us
+DONE mluops/ms_deform_attn_backward cards=3
+PASSED prediction_dcn_forward_06_2d1389cf custom 2787.0801 us
+PASSED prediction_dcn_backward_weight_07_1bb6a575 official 11.7300 us
+PASSED prediction_dcn_backward_data_03_447645ec official 21.2900 us
+PASSED prediction_dcn_backward_data_03_447645ec custom 1447.7499 us
+PASSED prediction_dcn_forward_07_1ef27cd9 official 9.9700 us
+PASSED prediction_dcn_backward_weight_07_1bb6a575 custom 2283.6800 us
+PASSED prediction_dcn_backward_weight_08_edee1d83 official 12.2400 us
+PASSED prediction_dcn_forward_07_1ef27cd9 custom 4518.1400 us
+PASSED prediction_dcn_backward_weight_08_edee1d83 custom 1532.5101 us
+PASSED prediction_dcn_backward_data_04_2586fa99 official 16.0800 us
+PASSED prediction_dcn_backward_data_04_2586fa99 custom 530.9300 us
+PASSED prediction_dcn_forward_08_1bc2bb50 official 8.8800 us
+PASSED prediction_dcn_backward_weight_09_045717a2 official 13.3300 us
+PASSED prediction_dcn_backward_data_05_1ff1bce3 official 18.4300 us
+PASSED prediction_dcn_backward_data_05_1ff1bce3 custom 2001.1700 us
+PASSED prediction_dcn_backward_weight_09_045717a2 custom 5533.8000 us
+PASSED prediction_dcn_forward_08_1bc2bb50 custom 8541.0101 us
+PASSED prediction_dcn_backward_weight_10_a67f5067 official 14.7600 us
+PASSED prediction_dcn_backward_data_06_b30481d5 official 14.6400 us
+PASSED prediction_dcn_forward_09_ce7fe7df official 10.4000 us
+PASSED prediction_dcn_backward_data_06_b30481d5 custom 992.7700 us
+PASSED prediction_dcn_backward_weight_10_a67f5067 custom 4745.9000 us
+PASSED prediction_dcn_backward_weight_11_9e014064 official 18.0500 us
+PASSED prediction_dcn_backward_data_07_514cdd6d official 18.0500 us
+PASSED prediction_dcn_backward_data_07_514cdd6d custom 3653.8699 us
+PASSED prediction_dcn_forward_09_ce7fe7df custom 12119.6106 us
+PASSED prediction_dcn_forward_10_d1331b52 official 10.8100 us
+PASSED prediction_dcn_backward_data_08_387ae4fb official 14.5300 us
+PASSED prediction_dcn_backward_data_08_387ae4fb custom 1823.5400 us
+PASSED prediction_dcn_backward_weight_11_9e014064 custom 17723.1799 us
+[W1220 20:21:01.900874150 collection.cpp:659] Warning: Free (function operator())
+PASSED prediction_dcn_backward_data_09_d0b5a166 official 20.6100 us
+DONE mluops/dcn_backward_weight cards=1
+PASSED prediction_dcn_backward_data_09_d0b5a166 custom 7202.6001 us
+PASSED prediction_dcn_forward_10_d1331b52 custom 16985.6201 us
+PASSED prediction_dcn_forward_11_cedb839f official 13.6600 us
+PASSED prediction_dcn_backward_data_10_ac5e50c4 official 16.7300 us
+PASSED prediction_dcn_backward_data_10_ac5e50c4 custom 5262.5897 us
+PASSED prediction_dcn_backward_data_11_010553b4 official 24.6900 us
+PASSED prediction_dcn_forward_11_cedb839f custom 24937.0093 us
+DONE mluops/dcn_forward cards=2
+PASSED prediction_dcn_backward_data_11_010553b4 custom 17037.0801 us
+[W1220 20:21:25.974225714 collection.cpp:659] Warning: Free (function operator())
+DONE mluops/dcn_backward_data cards=0
+Failed operators: mluops/ms_deform_attn_forward
