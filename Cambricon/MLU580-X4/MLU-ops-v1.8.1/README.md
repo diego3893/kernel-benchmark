@@ -1,8 +1,10 @@
 # MLU-OPS 1.8.1 性能预测基准
 
+2026-12-20新增DCN前向、输入反向、权重反向及可变形注意力前向/反向5项迁移，59组配置、118条官方/自实现标签、590条批次均通过设备和本地离线验收。独立DPS入口官方、自实现各69项通过；自实现动态库仅依赖CNRT与C运行库。注意力官方前向为向量路径。新格式总量现为10项、126组、252条标签、1260批；自实现当前较慢，尚未优化。 [本轮验收摘要](results/mixed-review-audit-20261220/summary.json)
+
 2026-12-18已完成 [abs](abs/README.md) 和 [sqrt](sqrt/README.md) 的自实现隔离修正与设备复测：31组用例、62条官方/自实现标签、310条计时批次。自实现为独立BANG C内核，专用动态库只依赖CNRT与C运行库；官方路径另编译、另加载。当前结果从各算子的 `migration.json` 读取。
 
-2026-12-18三个稀疏卷积混合算子已改为独立BANG C矩阵加向量内核，使用编译器矩阵原语 `__bang_matmul` ，自实现无MLU-OPS/CNNL算子调用。0、1、2号卡并行复测36组配置、72条标签、360条批次通过，另有48项自实现和36项官方DPS入口检查。 [前向](indice_convolution_forward/README.md) · [输入梯度](indice_convolution_backward_data/README.md) · [滤波器梯度](indice_convolution_backward_filter/README.md) 。官方GTest复用同卡原36组证据；旧CNNL组合版本仅保留历史。 [新格式总索引](results/migration-current.json) 当前5项共67组、134条标签、670条批次均已验收，旧1092条标签保持原选择。
+2026-12-18三个稀疏卷积混合算子已改为独立BANG C矩阵加向量内核，使用编译器矩阵原语 `__bang_matmul` ，自实现无MLU-OPS/CNNL算子调用。0、1、2号卡并行复测36组配置、72条标签、360条批次通过，另有48项自实现和36项官方DPS入口检查。 [前向](indice_convolution_forward/README.md) · [输入梯度](indice_convolution_backward_data/README.md) · [滤波器梯度](indice_convolution_backward_filter/README.md) 。官方GTest复用同卡原36组证据；旧CNNL组合版本仅保留历史。 [新格式总索引](results/migration-current.json) 当时5项共67组、134条标签、670条批次均已验收，旧1092条标签保持原选择。
 
 已归档77个MLU-OPS算子、930组配置，共1092条设备侧延迟标签和5460条有效批次记录。新增876条已于2026-12-14补齐实际内核追踪，全部1092条通过完整标签检查，总索引的 `protocol_complete` 为true。上游版本锁定为 `v1.8.1` 和提交 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。 [MLU-OPS源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1) · [当前77算子总索引](results/current.json)
 
