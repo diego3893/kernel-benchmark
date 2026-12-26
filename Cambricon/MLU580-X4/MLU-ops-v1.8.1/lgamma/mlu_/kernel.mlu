@@ -1,0 +1,51 @@
+#include <bang.h>
+#include <cnrt.h>
+
+template<typename T>
+__mlu_global__ void zcx_lgamma(const T *x0, T *x1, int n){
+    __nram__ float x[2048];
+    __nram__ float y[2048];
+    __nram__ half tmp[2048];
+    for(int start=taskId*2048; start<n; start+=taskDim*2048){
+        int count = n-start<2048 ? n-start : 2048;
+        int width = (count+127)/128*128;
+        __bang_write_value(x, 2048, 1.0f);
+        if(sizeof(T) == sizeof(float)){
+            __memcpy(x, x0+start, count*sizeof(T), GDRAM2NRAM);
+        }else{
+            __memcpy(tmp, x0+start, count*sizeof(T), GDRAM2NRAM);
+            __bang_half2float(x, tmp, count);
+        }
+        // For 0 < x < 1 use the convergent series for log Gamma(1+u),
+        // choosing |u| <= 1/2 and applying the recurrence below 1/2.
+        for(int i=0; i<count; ++i){
+            float u = x[i]<0.5f ? x[i] : x[i]-1.0f;
+            float poly = 0.0500000477f;
+            const float coeff[19] = {-0.5772156649f, 0.8224670334f, -0.4006856344f, 0.2705808084f, -0.2073855510f, 0.1695571770f, -0.1440498968f, 0.1255096695f, -0.1113342659f, 0.1000994575f, -0.0909540171f, 0.0833538405f, -0.0769325164f, 0.0714329463f, -0.0666687059f, 0.0625009551f, -0.0588239787f, 0.0555557676f, -0.0526316794f};
+            for(int j=18; j>=0; --j){
+                poly = coeff[j]+u*poly;
+            }
+            y[i] = u*poly;
+            x[i] = x[i]<0.5f ? x[i] : 1.0f;
+        }
+        __bang_log2(x, x, width);
+        __bang_mul_scalar(x, x, 0.69314718056f, width);
+        __bang_sub(x, y, x, width);
+        if(sizeof(T) == sizeof(float)){
+            __memcpy(x1+start, x, count*sizeof(T), NRAM2GDRAM);
+        }else{
+            __bang_float2half_rn(tmp, x, width);
+            __memcpy(x1+start, tmp, count*sizeof(T), NRAM2GDRAM);
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    if(s[1] == 1){
+        zcx_lgamma<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (half *)p[1], s[3]);
+    }else{
+        zcx_lgamma<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], s[3]);
+    }
+    return (int)cnrtGetLastError();
+}

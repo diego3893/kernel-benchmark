@@ -1,0 +1,27 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+
+__mlu_global__ void zcx_fft(const float *x0, float *x1, int b, int n, float scale){
+    // Direct real DFT baseline. Reduce the angle before evaluating sin and cos.
+    int bins = n/2+1;
+    for(int i=taskId; i<b*bins; i+=taskDim){
+        float re = 0.0f;
+        float im = 0.0f;
+        for(int j=0; j<n; ++j){
+            float angle = 6.28318530718f*((i%bins*j)%n)/n;
+            float sample = x0[i/bins*n+j];
+            re += sample*cosf(angle);
+            im -= sample*sinf(angle);
+        }
+        x1[2*i] = scale*re;
+        x1[2*i+1] = scale*im;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_fft<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], s[3], s[4], a[0]);
+    return (int)cnrtGetLastError();
+}

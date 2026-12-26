@@ -1,0 +1,44 @@
+#include <bang.h>
+#include <cnrt.h>
+
+template<typename T>
+__mlu_global__ void zcx_div(const T *x0, const T *x1, T *x2, int n){
+    __nram__ float x[2048];
+    __nram__ float y[2048];
+    __nram__ half tmp[2048];
+    for(int start=taskId*2048; start<n; start+=taskDim*2048){
+        int count = n-start<2048 ? n-start : 2048;
+        int width = (count+127)/128*128;
+        __bang_write_value(x, 2048, 1.0f);
+        if(sizeof(T) == sizeof(float)){
+            __memcpy(x, x0+start, count*sizeof(T), GDRAM2NRAM);
+        }else{
+            __memcpy(tmp, x0+start, count*sizeof(T), GDRAM2NRAM);
+            __bang_half2float(x, tmp, count);
+        }
+        __bang_write_value(y, 2048, 1.0f);
+        if(sizeof(T) == sizeof(float)){
+            __memcpy(y, x1+start, count*sizeof(T), GDRAM2NRAM);
+        }else{
+            __memcpy(tmp, x1+start, count*sizeof(T), GDRAM2NRAM);
+            __bang_half2float(y, tmp, count);
+        }
+        __bang_div(x, x, y, width);
+        if(sizeof(T) == sizeof(float)){
+            __memcpy(x2+start, x, count*sizeof(T), NRAM2GDRAM);
+        }else{
+            __bang_float2half_rn(tmp, x, width);
+            __memcpy(x2+start, tmp, count*sizeof(T), NRAM2GDRAM);
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    if(s[1] == 1){
+        zcx_div<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (half *)p[1], (half *)p[2], s[3]);
+    }else{
+        zcx_div<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3]);
+    }
+    return (int)cnrtGetLastError();
+}
