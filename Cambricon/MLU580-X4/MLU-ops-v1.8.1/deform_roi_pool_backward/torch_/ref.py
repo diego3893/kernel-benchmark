@@ -28,6 +28,11 @@ def pool(image, rois, ph, pw, ratio, scale, aligned, rotated=False, clockwise=Fa
             xx, yy = xx+dx*gamma*rw, yy+dy*gamma*rh
         xx, yy = xx+x, yy+y
         ok = (xx >= -1) & (xx <= w) & (yy >= -1) & (yy <= h)
+        # The upstream offset formula uses high-low, which vanishes when
+        # either neighbor pair collapses. Keep image gradients at the edge.
+        interior = (xx < w-1) & (yy < h-1)
+        xx = torch.where(interior, xx, xx.detach())
+        yy = torch.where(interior, yy, yy.detach())
         grid = torch.stack(((2*xx+1)/w-1, (2*yy+1)/h-1), -1)
         sampled = torch.nn.functional.grid_sample(image[batch:batch+1].permute(0,3,1,2),
                 grid[None], padding_mode="border", align_corners=False)
