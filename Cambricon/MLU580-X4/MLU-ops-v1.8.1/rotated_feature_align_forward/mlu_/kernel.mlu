@@ -9,13 +9,32 @@ __mlu_global__ void zcx_rotated_feature_align_forward(const half *x0, const half
 
         for(int j=0; j<b*h*w; ++j){
             const half *r = x1+j*5;
-            float angle = (float)r[4];
+            // Round the rotated offsets and each addition before checking bounds.
+            half cx = r[1]*(half)scale;
+            half cy = r[0]*(half)scale;
+            half wx = 0, wy = 0, hx = 0, hy = 0;
+            if(points == 5){
+                half cs = (half)cosf((float)r[4]);
+                half sn = (half)sinf((float)r[4]);
+                half u = r[2]*(half)scale*(half)0.5f;
+                half v = r[3]*(half)scale*(half)0.5f;
+                wx = u*cs;
+                wy = u*sn;
+                hx = -v*sn;
+                hy = v*cs;
+            }
             float value = (float)x0[j*c+ch];
             for(int t=0; t<points; ++t){
-                float u = t ? (float)r[2]*scale*(t==1 || t==4 ? 0.5f : -0.5f) : 0.0f;
-                float v = t ? (float)r[3]*scale*(t<=2 ? 0.5f : -0.5f) : 0.0f;
+                half px = cx, py = cy;
+                if(t > 0){
+                    bool plus = t==1 || t==4;
+                    px = plus ? cx+wx : cx-wx;
+                    py = plus ? cy+wy : cy-wy;
+                    px = t<=2 ? px+hx : px-hx;
+                    py = t<=2 ? py+hy : py-hy;
+                }
                 Bilinear nb;
-                neighbors(&nb, (float)r[0]*scale+u*sinf(angle)+v*cosf(angle), (float)r[1]*scale+u*cosf(angle)-v*sinf(angle), h, w);
+                neighbors(&nb, (float)py, (float)px, h, w);
                 for(int k=0; k<4; ++k){
                     int idx = (j/(h*w)*h*w+nb.pos[k])*c+ch;
                     value += (float)x0[idx]*nb.weight[k];
