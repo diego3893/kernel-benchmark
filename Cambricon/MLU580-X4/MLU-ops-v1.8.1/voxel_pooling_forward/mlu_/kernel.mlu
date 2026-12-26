@@ -1,0 +1,33 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_voxel_pooling_forward(const int *x0, const float *x1, float *x2, int *x3, int batch, int n, int channels, int w, int h, int depth){
+    // Each channel has a single owner, even when points share a voxel.
+    for(int i=taskId; i<batch*channels; i+=taskDim){
+        int b = i/channels;
+        int ch = i%channels;
+        for(int j=0; j<h*w; ++j){
+            x2[(b*h*w+j)*channels+ch] = 0.0f;
+        }
+        for(int j=b*n; j<(b+1)*n; ++j){
+            int x = x0[j*3];
+            int y = x0[j*3+1];
+            int z = x0[j*3+2];
+            bool valid = x>=0 && x<w && y>=0 && y<h && z>=0 && z<depth;
+            if(ch == 0){
+                x3[j*3] = valid ? b : -1;
+                x3[j*3+1] = valid ? y : -1;
+                x3[j*3+2] = valid ? x : -1;
+            }
+            if(valid){
+                x2[((b*h+y)*w+x)*channels+ch] += x1[j*channels+ch];
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_voxel_pooling_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((int *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[13], s[21], s[20], (int)a[0]);
+    return (int)cnrtGetLastError();
+}

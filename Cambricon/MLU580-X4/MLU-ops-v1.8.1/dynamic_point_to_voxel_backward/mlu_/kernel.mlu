@@ -1,0 +1,24 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+
+__mlu_global__ void zcx_dynamic_point_to_voxel_backward(const float *x0, const float *x1, const float *x2, const int *x3, const int *x4, const int *x5, float *x6, int n, int c, int m){
+    for(int i=taskId; i<n*c; i+=taskDim){
+        int id = x3[i/c];
+        int j = id*c+i%c;
+        bool winner = id>=0 && id<m && id<x5[0] && x1[i]==x2[j];
+        for(int k=i%c; k<i && winner; k+=c){
+            if(x3[k]==id && x1[k]==x1[i]){
+                winner = false;
+            }
+        }
+        x6[i] = winner ? x0[j] : 0.0f;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_dynamic_point_to_voxel_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], (int *)p[4], (int *)p[5], (float *)p[6], s[11], s[12], s[3]);
+    return (int)cnrtGetLastError();
+}

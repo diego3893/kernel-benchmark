@@ -1,0 +1,41 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+__mlu_func__ bool inside(const float *p, const float *box, float *local){
+    float c = cosf(box[6]);
+    float s = sinf(box[6]);
+    float dx = p[0]-box[0];
+    float dy = p[1]-box[1];
+    local[0] = dx*c+dy*s;
+    local[1] = dy*c-dx*s;
+    local[2] = p[2]-box[2];
+    return fabsf(local[0])<box[3]*0.5f && fabsf(local[1])<box[4]*0.5f && local[2]>=0 && local[2]<=box[5];
+}
+
+__mlu_global__ void zcx_roipoint_pool3d(const float *x0, const float *x1, const float *x2, float *x3, int *x4, int b, int n, int c, int m, int k){
+    for(int i=taskId; i<b*m; i+=taskDim){
+        int count = 0;
+        float *dst = x3+i*k*(3+c);
+        for(int j=0; j<n && count<k; ++j){
+            int p = i/m*n+j;
+            float local[3];
+            if(inside(x0+p*3, x2+i*7, local)){
+                for(int t=0; t<3+c; ++t){
+                    dst[count*(3+c)+t] = t<3 ? x0[p*3+t] : x1[p*c+t-3];
+                }
+                ++count;
+            }
+        }
+        x4[i] = count==0;
+        for(int t=count*(3+c); t<k*(3+c); ++t){
+            dst[t] = count ? dst[t%(count*(3+c))] : 0.0f;
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_roipoint_pool3d<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (int *)p[4], s[3], s[4], s[13], s[20], s[29]);
+    return (int)cnrtGetLastError();
+}

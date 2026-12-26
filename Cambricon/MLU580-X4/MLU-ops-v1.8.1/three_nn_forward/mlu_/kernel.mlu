@@ -1,0 +1,37 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_three_nn_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int m, int n){
+    for(int i=taskId; i<b*m; i+=taskDim){
+        float best[3] = {3.4028234e38f, 3.4028234e38f, 3.4028234e38f};
+        int ids[3] = {0, 0, 0};
+        for(int j=0; j<n; ++j){
+            int q = (i/m*n+j)*3;
+            float dx = x0[i*3]-x1[q];
+            float dy = x0[i*3+1]-x1[q+1];
+            float dz = x0[i*3+2]-x1[q+2];
+            float d = dx*dx+dy*dy+dz*dz;
+            for(int k=0; k<3; ++k){
+                if(d < best[k]){
+                    for(int l=2; l>k; --l){
+                        best[l] = best[l-1];
+                        ids[l] = ids[l-1];
+                    }
+                    best[k] = d;
+                    ids[k] = j;
+                    break;
+                }
+            }
+        }
+        for(int k=0; k<3; ++k){
+            x2[i*3+k] = best[k];
+            x3[i*3+k] = ids[k];
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_three_nn_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[12]);
+    return (int)cnrtGetLastError();
+}

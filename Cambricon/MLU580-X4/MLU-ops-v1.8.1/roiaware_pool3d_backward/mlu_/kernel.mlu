@@ -1,0 +1,27 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+
+__mlu_global__ void zcx_roiaware_pool3d_backward(const int *x0, const int *x1, const float *x2, float *x3, int n, int c, int cells, int limit, int avg){
+    for(int ch=taskId; ch<c; ch+=taskDim){
+        for(int j=0; j<n; ++j){
+            x3[j*c+ch] = 0.0f;
+        }
+        for(int i=0; i<cells; ++i){
+            int count = avg ? x0[i*limit] : 1;
+            for(int k=0; k<count && k<limit-1; ++k){
+                int id = avg ? x0[i*limit+k+1] : x1[i*c+ch];
+                if(id>=0 && id<n){
+                    x3[id*c+ch] += x2[i*c+ch]/count;
+                }
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_roiaware_pool3d_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((int *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[27], s[15], s[3]*s[4]*s[5]*s[6], s[7], (int)a[0]);
+    return (int)cnrtGetLastError();
+}

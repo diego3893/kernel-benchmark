@@ -1,0 +1,28 @@
+#include <bang.h>
+#include <cnrt.h>
+
+template<typename T>
+__mlu_global__ void zcx_three_interpolate_forward(const T *x0, const int *x1, const T *x2, T *x3, int batch, int channels, int n, int m){
+    for(int i=taskId; i<batch*channels*n; i+=taskDim){
+        int row = i/n;
+        int offset = (row/channels*n+i%n)*3;
+        float sum = 0.0f;
+        for(int k=0; k<3; ++k){
+            int j = x1[offset+k];
+            if(j>=0 && j<m){
+                sum += (float)x0[row*m+j]*(float)x2[offset+k];
+            }
+        }
+        x3[i] = (T)sum;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    if(s[1] == 1){
+        zcx_three_interpolate_forward<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (int *)p[1], (half *)p[2], (half *)p[3], s[3], s[4], s[12], s[5]);
+    }else{
+        zcx_three_interpolate_forward<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[3], s[4], s[12], s[5]);
+    }
+    return (int)cnrtGetLastError();
+}

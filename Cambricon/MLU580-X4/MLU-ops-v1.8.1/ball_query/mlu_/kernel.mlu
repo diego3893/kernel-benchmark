@@ -1,0 +1,29 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_ball_query(const float *x0, const float *x1, int *x2, int b, int m, int n, float lo, float hi, int k){
+    for(int i=taskId; i<b*m; i+=taskDim){
+        int found = 0;
+        for(int j=0; j<n && found<k; ++j){
+            int q = (i/m*n+j)*3;
+            float dx = x0[i*3]-x1[q];
+            float dy = x0[i*3+1]-x1[q+1];
+            float dz = x0[i*3+2]-x1[q+2];
+            float d = dx*dx+dy*dy+dz*dz;
+            if(d==0 || (d>=lo*lo && d<hi*hi)){
+                x2[i*k+found] = j;
+                ++found;
+            }
+        }
+        int fill = found ? x2[i*k] : 0;
+        for(int j=found; j<k; ++j){
+            x2[i*k+j] = fill;
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_ball_query<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], s[3], s[4], s[12], a[0], a[1], s[21]);
+    return (int)cnrtGetLastError();
+}

@@ -1,0 +1,31 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+
+__mlu_global__ void zcx_points_in_boxes(const float *x0, const float *x1, int *x2, int b, int m, int n){
+    for(int i=taskId; i<b*m; i+=taskDim){
+        int hit = -1;
+        for(int j=0; j<n; ++j){
+            const float *box = x1+(i/m*n+j)*7;
+            float dx = x0[i*3]-box[0];
+            float dy = x0[i*3+1]-box[1];
+            float dz = x0[i*3+2]-box[2];
+            if(fabsf(dz) > box[5]*0.5f){
+                continue;
+            }
+            float c = cosf(box[6]);
+            float s = sinf(box[6]);
+            if(fabsf(dx*c+dy*s)<box[3]*0.5f+1e-5f && fabsf(dy*c-dx*s)<box[4]*0.5f+1e-5f){
+                hit = j;
+                break;
+            }
+        }
+        x2[i] = hit;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_points_in_boxes<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], s[3], s[4], s[12]);
+    return (int)cnrtGetLastError();
+}

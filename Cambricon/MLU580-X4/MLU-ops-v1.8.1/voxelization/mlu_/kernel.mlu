@@ -1,0 +1,58 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+
+__mlu_global__ void zcx_voxelization(const float *x0, const float *x1, const float *x2, float *x3, int *x4, int *x5, int *x6, int n, int c, int limit, int m){
+    // Serial insertion preserves point order at both capacity limits.
+    for(int j=0; j<m; ++j){
+        x5[j] = 0;
+        for(int k=0; k<3; ++k){
+            x4[3*j+k] = 0;
+        }
+        for(int k=0; k<c*limit; ++k){
+            x3[j*c*limit+k] = 0.0f;
+        }
+    }
+    int used = 0;
+    for(int i=0; i<n; ++i){
+        int coord[3];
+        bool valid = true;
+        for(int k=0; k<3; ++k){
+            int size = (int)roundf((x2[3+k]-x2[k])/x1[k]);
+            int v = (int)floorf((x0[i*c+k]-x2[k])/x1[k]);
+            valid = valid && v>=0 && v<size;
+            coord[2-k] = v;
+        }
+        if(!valid){
+            continue;
+        }
+        int j = 0;
+        while(j<used && (x4[j*3]!=coord[0] || x4[j*3+1]!=coord[1] || x4[j*3+2]!=coord[2])){
+            ++j;
+        }
+        if(j == m){
+            continue;
+        }
+        if(j == used){
+            ++used;
+            for(int k=0; k<3; ++k){
+                x4[j*3+k] = coord[k];
+            }
+        }
+        if(x5[j] < limit){
+            int dst = (j*limit+x5[j])*c;
+            ++x5[j];
+            for(int k=0; k<c; ++k){
+                x3[dst+k] = x0[i*c+k];
+            }
+        }
+    }
+    x6[0] = used;
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {1, 1, 1};
+    zcx_voxelization<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (int *)p[4], (int *)p[5], (int *)p[6], s[3], s[4], s[28], s[27]);
+    return (int)cnrtGetLastError();
+}
