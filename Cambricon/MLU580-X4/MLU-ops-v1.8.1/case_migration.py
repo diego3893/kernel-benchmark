@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 
 def build(root, workspace):
     from migration import UPSTREAM, build_commands, digest, isolation_report
-    source = Path(os.environ.get("MLUOPS_SOURCE", os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1")))
+    source = Path(os.environ.get("MLUOPS_SOURCE", workspace / "mlu-ops-v1.8.1"))
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     if revision != UPSTREAM:
         raise ValueError("Unexpected MLU-OPS source revision")
@@ -27,10 +27,6 @@ def build(root, workspace):
     sources = [root / name for name in ("cases.json", "mlu_/kernel.mlu", "mlu_/adapter.py",
                "official_/kernel.cpp", "official_/adapter.py", "torch_/ref.py")]
     sources += [ROOT / name for name in ("case_native.py", "case_official.h", "case_migration.py")]
-    kernel = (root / "mlu_/kernel.mlu").read_text(encoding="utf-8")
-    for header in ("case_bilinear.h", "case_polygon.h"):
-        if f'#include "../../{header}"' in kernel:
-            sources.append(ROOT / header)
     report = {"commands": commands, "upstream_commit": revision,
               "isolation": isolation_report(target / "custom.so"),
               "source_sha256": {str(p.relative_to(ROOT)): digest(p) for p in sources},

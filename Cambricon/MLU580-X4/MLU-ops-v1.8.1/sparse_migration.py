@@ -80,13 +80,13 @@ def reference(operator):
 
 def implementation_fingerprint(operator):
     paths = [operator/"mlu_/kernel.mlu", operator/"mlu_/adapter.py", operator/"official_/kernel.cpp", operator/"official_/adapter.py"]
-    paths += [ROOT/name for name in ["sparse_custom.h", "sparse_official.h", "sparse_common.py", "sparse_custom_runtime.py", "sparse_official_runtime.py", "sparse_migration.py"]]
+    paths += [ROOT/name for name in ["sparse_official.h", "sparse_common.py", "sparse_custom_runtime.py", "sparse_official_runtime.py", "sparse_migration.py"]]
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}
 
 
 def build(operator, workspace):
     from migration import isolation_report
-    source = Path(os.environ.get("ZCX_MLU_OPS_SOURCE", workspace/"mlu-ops-v1.8.1"))
+    source = Path(os.environ.get("MLUOPS_SOURCE", workspace/"mlu-ops-v1.8.1"))
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     if revision != UPSTREAM: raise ValueError("Wrong upstream commit")
     subprocess.run(["git", "-C", str(source), "diff", "--quiet", "HEAD", "--"], check=True)
@@ -136,10 +136,10 @@ def collect_dispatch(document, marker, custom, isolated=False):
     vector = any(re.search(r"gather|scatter|fill|zero|transpose|add", name, re.I) for name in names)
     if not names or not matrix or not vector:
         raise ValueError(f"Mixed matrix/vector dispatch not established: {names}")
-    if custom and not all(any(prefix in name for name in names) for prefix in ["zcx_sparse_gather", "zcx_sparse_scatter"]):
+    if custom and not all(any(prefix in name for name in names) for prefix in ["bench_sparse_gather", "bench_sparse_scatter"]):
         raise ValueError("Missing custom vector kernels")
     if custom and isolated:
-        if not any("zcx_sparse_matmul" in name for name in names) or not all("zcx_sparse_" in name for name in names):
+        if not any("bench_sparse_matmul" in name for name in names) or not all("bench_sparse_" in name for name in names):
             raise ValueError("Non-custom kernel in isolated solution")
     return names
 
@@ -261,7 +261,7 @@ def evaluate(operator, args):
         for selector,solution in enumerate(["official","custom"]):
             folder = "mlu_" if selector else "official_"
             paths = [operator/folder/("kernel.mlu" if selector else "kernel.cpp"), operator/folder/"adapter.py",
-                     ROOT/("sparse_"+solution+".h"), ROOT/("sparse_"+solution+"_runtime.py"), ROOT/"sparse_common.py"]
+                     *([ROOT/"sparse_official.h"] if not selector else []), ROOT/("sparse_"+solution+"_runtime.py"), ROOT/"sparse_common.py"]
             write(output/"solutions"/(operator.name+"_"+solution+"_mlu580.json"), {
                 "name":operator.name+"_"+solution+"_mlu580", "definition":definition["name"], "author":"Cambricon" if selector==0 else "kernel-benchmark",
                 "spec":{"language":"python", "target_hardware":["CAMBRICON_MLU580_X4"], "entry_point":operator.name+"/"+folder+"/adapter.py::run",

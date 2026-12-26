@@ -5,7 +5,7 @@ repo=$(cd -- "$root/../.." && pwd)
 workspace=$(realpath -- "${BENCH_WORKSPACE:-$(dirname -- "$repo")}")
 source_dir=${CUTLASS_SOURCE:-$workspace/sources/cutlass}
 build_dir=${CUTLASS_BUILD:-$workspace/build/cutlass-sm80}
-cuda_home=${ZCX_CUDA_HOME:-/usr/local/cuda-12.6}
+cuda_home=${CUDA_HOME:-/usr/local/cuda-12.6}
 pin=ad7b2f5e84fcfa124cb02b91d5bd26d238c0459e
 [[ $(git -C "$source_dir" rev-parse HEAD) == "$pin" ]]
 git -C "$source_dir" diff --quiet HEAD --

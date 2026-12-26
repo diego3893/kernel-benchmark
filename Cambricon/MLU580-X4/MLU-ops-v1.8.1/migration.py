@@ -140,7 +140,7 @@ def isolation_report(custom_library):
     linked = subprocess.check_output(["ldd", str(custom_library)], text=True)
     if "not found" in linked or any(forbidden.search(line) for line in linked.splitlines()):
         raise ValueError("Custom binary has unresolved or forbidden transitive dependencies")
-    if "zcx_custom_launch" not in symbols:
+    if "bench_custom_launch" not in symbols:
         raise ValueError("Custom binary has no independent launch entry")
     return {"status": "PASSED", "needed": needed, "dynamic_section": dynamic,
             "dynamic_symbols": symbols, "ldd": linked, "forbidden_imports": []}
@@ -155,7 +155,7 @@ def implementation_fingerprint(operator):
 
 
 def build_commands(operator, workspace):
-    source = Path(os.environ.get("MLUOPS_SOURCE", os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1")))
+    source = Path(os.environ.get("MLUOPS_SOURCE", workspace / "mlu-ops-v1.8.1"))
     upstream_build = Path(os.environ.get("MLUOPS_BUILD", workspace / ".checks/mlu-ops-v1.8.1-configure"))
     target = workspace / "build/migration" / operator.name
     common = ["cncc", "--bang-mlu-arch=mtp_613", "-O3", "-shared", "-fPIC", "-std=c++14"]
@@ -170,7 +170,7 @@ def build_commands(operator, workspace):
 
 
 def build(operator, workspace):
-    source = Path(os.environ.get("MLUOPS_SOURCE", os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1")))
+    source = Path(os.environ.get("MLUOPS_SOURCE", workspace / "mlu-ops-v1.8.1"))
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     if revision != UPSTREAM:
         raise ValueError("Unexpected MLU-OPS source revision")
@@ -233,7 +233,7 @@ def dispatch_names(document, case_id, solution, operator):
     window = ranges[0]
     selected = {"traceEvents": [e for e in events if window["ts"] <= e.get("ts", -1) <= window["ts"] + window["dur"]]}
     names = dict(kernel_names(selected))
-    if not names or (solution == "custom" and not all("zcx_" + operator + "_vector" in n for n in names)):
+    if not names or (solution == "custom" and not all("bench_" + operator + "_vector" in n for n in names)):
         raise ValueError(f"Missing actual kernel identity for {marker}: {names}")
     return names
 
@@ -563,7 +563,7 @@ def verify(operator, output):
         if isolated and row["solution"] == "custom":
             if solution["spec"]["dependencies"] != ["CNToolkit"]:
                 raise ValueError("Custom solution declares an operator-library dependency")
-            if any(re.search(r"mluOp|cnnl|MLUOP|ZCX_OFFICIAL|OfficialKernel|official\.so", source["content"])
+            if any(re.search(r"mluOp|cnnl|MLUOP|BENCH_OFFICIAL|OfficialKernel|official\.so", source["content"])
                    for source in solution["sources"]):
                 raise ValueError("Official operator code leaked into the custom solution bundle")
     samples = rows("device-monitor.jsonl")

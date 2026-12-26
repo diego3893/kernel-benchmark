@@ -2,7 +2,7 @@
 #include <cnrt.h>
 #include <math.h>
 
-__mlu_global__ void zcx_roi_pooling_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int h, int w, int c, int n, int ph, int pw, float scale){
+__mlu_global__ void bench_roi_pooling_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int h, int w, int c, int n, int ph, int pw, float scale){
     for(int i=taskId; i<n*ph*pw*c; i+=taskDim){
         int bin = i/c;
         int u = bin%pw;
@@ -33,8 +33,8 @@ __mlu_global__ void zcx_roi_pooling_forward(const float *x0, const float *x1, fl
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_roi_pooling_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[5], s[6], s[11], s[20], s[21], a[0]);
+    bench_roi_pooling_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[5], s[6], s[11], s[20], s[21], a[0]);
     return (int)cnrtGetLastError();
 }

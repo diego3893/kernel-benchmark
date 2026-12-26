@@ -1,6 +1,6 @@
 # MLU-OPS 1.8.1 性能预测基准
 
-新增的本地源码见 [迁移说明](LOCAL_PORTS.md) 和 [未验收清单](local_ports.json) 。本批尚未编译或测试，不计入下方验收统计。
+[Active测试归档](results/archive/active01/README.md) 覆盖77个算子和930个用例。各算子的计算与启动代码均在本目录下对应的 `mlu_/kernel.mlu` 中。下文为早期测试记录与复现说明。
 
 2026-12-20新增DCN前向、输入反向、权重反向及可变形注意力前向/反向5项迁移，59组配置、118条官方/自实现标签、590条批次均通过设备和本地离线验收。独立DPS入口官方、自实现各69项通过；自实现动态库仅依赖CNRT与C运行库。注意力官方前向为向量路径。新格式总量现为10项、126组、252条标签、1260批；自实现当前较慢，尚未优化。 [本轮验收摘要](results/mixed-review-audit-20261220/summary.json)
 
@@ -58,7 +58,7 @@ v1.8.1根据相对路径读取 `gtest_config/test_list` 。运行脚本在每次
 
 ```bash
 cd Cambricon/MLU580-X4/MLU-ops-v1.8.1
-export BENCH_WORKSPACE="$HOME/zcx-kernel-benchmark"
+export BENCH_WORKSPACE="$HOME/benchmark-workspace"
 DEVICES='4 5 6 7' REQUIRE_IDLE=1 TRACE_KERNELS=0 RUN_ID=reproduction bash run.sh
 ```
 
@@ -96,55 +96,6 @@ DEVICES='0 1 2 3' REQUIRE_IDLE=1 TRACE_KERNELS=0 RUN_ID=reproduction bash run.sh
 `kernel_trace` 和 `kernel_trace_source` 来自同一卡上单独运行时记录的调度日志，四张卡的原始 `dispatch.log` 、校验 `dispatch.xml` 及解析结果 `dispatch.csv` 与计时原始记录同目录。 `tile` 保持空值。训练集和测试集可按 `case_id` 分组，避免同一输入在不同卡上的测量值分别进入两边。
 
 已有的GTest XML和调度日志可以离线汇总。在运行目录的副本上执行 `python3 summarize.py <运行目录>` ，脚本会重新写出标签、逐批记录、排除表和摘要。
-
-### 4.1 批量准备剩余算子的用例
-
-[prepare_remaining_cases.py](prepare_remaining_cases.py) 可在本地运行。它读取锁定版本的GTest执行器和Protobuf定义，为首批四项之外的73个算子生成各自的 `cases.json` 和共享 `cases/<算子>/test_case/` 下的输入文件。脚本导入102份官方样例，并为没有公开样例的 `adam_w` 、 `indice_convolution_forward` 、 `indice_convolution_backward_filter` 、 `voxel_pooling_forward` 和 `voxelization` 各生成2份基础用例。覆盖范围以GTest执行器为准。 [v1.8.1 GTest源码](https://github.com/Cambricon/mlu-ops/tree/v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo)
-
-从 benchmark 仓库根目录执行以下命令。已有 v1.8.1 源码时，可直接传入该目录，并确认其 schema 子模块已初始化。
-
-```bash
-git -c core.longpaths=true clone --depth 1 --branch v1.8.1 --recurse-submodules \
-  https://github.com/Cambricon/mlu-ops.git ../mlu-ops-v1.8.1
-python -m pip install grpcio-tools
-python Cambricon/MLU580-X4/MLU-ops-v1.8.1/prepare_remaining_cases.py ../mlu-ops-v1.8.1 --dry-run
-python Cambricon/MLU580-X4/MLU-ops-v1.8.1/prepare_remaining_cases.py ../mlu-ops-v1.8.1
-python benchmark.py --platform mlu580-x4 --dry-run
-```
-
-覆盖报告 `case_coverage.json` 按算子记录用例来源和跳过原因。默认跳过 `box_iou_rotated` 的零元素用例，因为它走提前返回路径。已有用例文件内容不同会报错。官方样例和补充用例构成本轮的初始覆盖，性能建模需要的尺寸和参数扫点可继续追加。用例准备会检查Protobuf结构，设备端正确性和计时结果须在MLU机器上验证。
-
-将生成的用例同步到服务器仓库后，使用 `benchmark.py --platform mlu580-x4 --devices <空闲物理卡号> --workspace <服务器工作区> --build` 编译并运行待测算子。
-
-批量入口把待测算子分给指定的卡并行测量，每个算子只分配一张卡。空闲检查按目标卡执行，卡号写入标签，卡池写入 `protocol.txt` 。需要让每个算子在所有指定卡上依次复测时，在批量入口加 `--replicate-mlu` 。
-
-### 4.2 每个剩余算子生成12组预测用例
-
-[generate_prediction_cases.py](generate_prediction_cases.py) 为首批四项以外的73个算子各生成12组配置，共876组。它从锁定版本的官方样例及已有的补充样例构造输入，具体变化规则集中在 [prediction_case_profiles.py](prediction_case_profiles.py) 。
-
-- 逐元素计算主要扫描元素数以及FP32/FP16，稀疏卷积和点云类扫描点数、通道数或查询数。
-- 池化、ROI、注意力、归一化及卷积类按关联维度共同调整输入和输出。NMS、proposal、优化器等也包含阈值、重叠、采样或权重衰减参数的变化。各算子扫描的范围以规则文件为准。
-- 每个算子的当前清单变为12组预测配置，旧清单按内容哈希备份到 `case_manifest_history/<算子>/` 。旧轮的结果目录仍保存当时的用例快照。首批四项的清单由原生成器维护。
-- 每条清单记录张量形状、dtype、布局、算子参数、模板来源和Prototxt哈希。生成器检查Protobuf字段、正维度、显式数据长度及配置去重，默认限制单个张量最多16M个元素。正确性及实际硬件支持由GTest在设备上验证。
-
-在仓库根目录运行。源码目录和依赖准备方法沿用上一节，服务器已有的 `.case-generator-deps` 也可以继续使用。
-
-```bash
-export PYTHONPATH="$HOME/zcx-kernel-benchmark/.case-generator-deps${PYTHONPATH:+:$PYTHONPATH}"
-python3 Cambricon/MLU580-X4/MLU-ops-v1.8.1/generate_prediction_cases.py \
-  "$HOME/zcx-kernel-benchmark/mlu-ops-v1.8.1" --dry-run
-python3 Cambricon/MLU580-X4/MLU-ops-v1.8.1/generate_prediction_cases.py \
-  "$HOME/zcx-kernel-benchmark/mlu-ops-v1.8.1"
-python3 benchmark.py --platform mlu580-x4 --dry-run
-python3 benchmark.py --platform mlu580-x4 \
-  --workspace "$HOME/zcx-kernel-benchmark" --devices 0 1 2 3 4 5 6 7
-```
-
-需要限定生成范围时，加 `--operator <算子名>` ，可重复指定。指定 `--output <目录>` 可在独立目录检查生成结果。生成器保留上游的精度配置格式，采用 `evaluation_criterion` 的样例继续使用该格式，采用 `test_param` 的样例须包含完整的精度函数和阈值。生成器可重复运行，已一致的清单直接复用，原子替换前会保留旧清单。请在设备测试结束后更新输入清单。
-
-大部分算子由GTest计算CPU参考结果。FFT的v1.8.1执行器未实现 `cpuCompute()` ，生成器使用Python双精度直接DFT计算RFFT参考结果，再舍入为FP32。输入和参考输出显式写入Prototxt，通过GTest的 `device: GPU` 字段启用存储参考值模式。此模式的参考来源记录为 `reference_backend` ，可在没有CUDA设备的寒武纪服务器上使用。FFT沿用上游实部和虚部的精度阈值。
-
-测试入口继续使用 `benchmark.py` ，指定的卡同时分担不同算子，每个算子的12组配置在分配到的卡上完成。修改清单后会自动重新测该算子；上述73项已编入GTest的情况下可以复用现有构建。结果保存在 `<算子>/results/<run-id>/` ，该轮 `index.json` 指向新的标签和批次记录。批量运行生成轮次索引，归档核验后将各算子的 `results/official.json` 更新到选定的完整轮。
 
 ## 5 正式结果与历史归档
 
@@ -212,9 +163,9 @@ FP16 `abs` 的4194304元素规格在修正输入保留配置后，改用空闲�
 补采使用 `benchmark.py --trace-only` ，实现位于 [backfill_kernel_traces.py](backfill_kernel_traces.py) 。先加载原工作区环境，在仓库根目录验证一个case。
 
 ```bash
-source "$HOME/zcx-kernel-benchmark/env.sh"
+source "$HOME/benchmark-workspace/env.sh"
 python3 benchmark.py --platform mlu580-x4 --trace-only --trace-probe \
-  --workspace "$HOME/zcx-kernel-benchmark" --devices 4 5 6 7 \
+  --workspace "$HOME/benchmark-workspace" --devices 4 5 6 7 \
   --operator mluops/adam_w
 ```
 
@@ -226,7 +177,7 @@ python3 benchmark.py --platform mlu580-x4 --trace-only --trace-probe \
 
 ```bash
 python3 benchmark.py --platform mlu580-x4 --trace-only \
-  --workspace "$HOME/zcx-kernel-benchmark" --devices 4 5 6 7
+  --workspace "$HOME/benchmark-workspace" --devices 4 5 6 7
 ```
 
 每个case的报告、导出JSON、执行日志、正确性XML和指纹保存在原运行目录的 `kernel-backfill/card-<卡号>/<case_id>/` 。完整采集后生成 `labels.with-traces.csv` ，只补内核字段，并核对其他字段与原表相同。原计时表及逐批数据保留，更新后的轮次索引、算子索引及总索引指向新表。内核来源标记为 `cnperf_activity` 。补采有物理卡锁及索引发布锁。

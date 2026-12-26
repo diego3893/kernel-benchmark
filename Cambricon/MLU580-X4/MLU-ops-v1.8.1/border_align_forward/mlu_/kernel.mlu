@@ -2,9 +2,33 @@
 #include <cnrt.h>
 #include <math.h>
 #include <stdint.h>
-#include "../../case_bilinear.h"
+// Out-of-range samples contribute zero. The one-pixel halo replicates the edge.
+struct Bilinear{
+    int pos[4];
+    float weight[4];
+    float dx[4];
+    float dy[4];
+};
 
-__mlu_global__ void zcx_border_align_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int h, int w, int c, int n, int steps){
+__mlu_func__ void neighbors(Bilinear *v, float y, float x, int h, int w){
+    bool valid = x>=-1 && x<=w && y>=-1 && y<=h;
+    x = fminf(w-1, fmaxf(0, x));
+    y = fminf(h-1, fmaxf(0, y));
+    int l = (int)x;
+    int t = (int)y;
+    for(int k=0; k<4; ++k){
+        int row = t+(k/2 && t+1<h);
+        int col = l+(k%2 && l+1<w);
+        float wx = k%2 ? x-l : 1.0f-(x-l);
+        float wy = k/2 ? y-t : 1.0f-(y-t);
+        v->pos[k] = row*w+col;
+        v->weight[k] = valid ? wx*wy : 0.0f;
+        v->dx[k] = valid ? (k%2 ? wy : -wy) : 0.0f;
+        v->dy[k] = valid ? (k/2 ? wx : -wx) : 0.0f;
+    }
+}
+
+__mlu_global__ void bench_border_align_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int h, int w, int c, int n, int steps){
     for(int col=taskId; col<4*c; col+=taskDim){
         int side = col/c;
 
@@ -39,8 +63,8 @@ __mlu_global__ void zcx_border_align_forward(const float *x0, const float *x1, f
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_border_align_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[5], s[6]/4, s[12], (int)a[0]);
+    bench_border_align_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[5], s[6]/4, s[12], (int)a[0]);
     return (int)cnrtGetLastError();
 }

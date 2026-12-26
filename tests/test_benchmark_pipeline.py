@@ -36,6 +36,15 @@ def write_csv(path, rows):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_custom_kernels_are_self_contained(self):
+        for manifest in MLUOPS.glob("*/cases.json"):
+            with self.subTest(operator=manifest.parent.name):
+                source = (manifest.parent / "mlu_/kernel.mlu").read_text(encoding="utf-8")
+                self.assertNotRegex(source, r'(?m)^\s*#\s*include\s*["<]\.\.')
+                self.assertIn("__mlu_global__", source)
+                self.assertIn("bench_custom_launch", source)
+                self.assertIn("<<<", source)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

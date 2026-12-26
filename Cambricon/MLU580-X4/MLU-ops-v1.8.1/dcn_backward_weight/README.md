@@ -44,9 +44,9 @@ PyTorch数学参考位于 `torch_/ref.py` 。官方 `official.so` 调用锁定�
 在服务器工作区加载环境后，从仓库根目录运行；卡号应替换为当前空闲卡。
 
 ```bash
-source "$HOME/zcx-kernel-benchmark/env.sh"
+source "$HOME/benchmark-workspace/env.sh"
 python3 benchmark.py --platform mlu580-x4 --format flashinfer \
-  --operator mluops/dcn_backward_weight --workspace "$HOME/zcx-kernel-benchmark" \
+  --operator mluops/dcn_backward_weight --workspace "$HOME/benchmark-workspace" \
   --devices 0 --run-id new-run-id --all
 python3 Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_weight/test.py \
   --verify Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_weight/results/mixed-review-20261220-v2

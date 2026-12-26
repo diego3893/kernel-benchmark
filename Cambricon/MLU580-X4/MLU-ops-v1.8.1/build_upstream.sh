@@ -11,7 +11,7 @@ if [[ -f "$env_file" ]]; then
     source "$env_file"
     set -u
 fi
-source_tree=${MLUOPS_SOURCE:-${ZCX_MLU_OPS_SOURCE:-$workspace/mlu-ops-v1.8.1}}
+source_tree=${MLUOPS_SOURCE:-$workspace/mlu-ops-v1.8.1}
 build=${MLUOPS_BUILD:-$workspace/.checks/mlu-ops-v1.8.1-configure}
 if [[ ! -e "$source_tree" ]]; then
     git clone --branch v1.8.1 --depth 1 https://github.com/Cambricon/mlu-ops.git "$source_tree"
@@ -30,7 +30,7 @@ args=(
     '-DMLUOP_SYMBOL_VIS_FILE=symbol_visibility.map'
     '-DMLUOP_BUILD_GTEST=ON'
 )
-sysroot=${BENCH_SYSROOT:-${ZCX_MLU_SYSROOT:-}}
+sysroot=${BENCH_SYSROOT:-}
 fmt_dir=${BENCH_FMT_DIR:-}
 if [[ -z "$fmt_dir" && -d "$workspace/tools/fmt-prefix/lib/cmake/fmt" ]]; then
     fmt_dir=$workspace/tools/fmt-prefix/lib/cmake/fmt

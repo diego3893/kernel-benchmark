@@ -36,7 +36,7 @@ if [[ -f "$env_file" ]]; then
     source "$env_file"
     set -u
 fi
-source_tree=${MLUOPS_SOURCE:-${ZCX_MLU_OPS_SOURCE:-$workspace/mlu-ops-v1.8.1}}
+source_tree=${MLUOPS_SOURCE:-$workspace/mlu-ops-v1.8.1}
 build=${MLUOPS_BUILD:-$workspace/.checks/mlu-ops-v1.8.1-configure}
 source_tree=$(realpath -- "$source_tree")
 build=$(realpath -- "$build")
@@ -135,8 +135,8 @@ monitor_devices() {
     awk '/^(CMAKE_BUILD_TYPE|MLUOP_BUILD_GTEST|MLUOP_BUILD_SPECIFIC_OP|MLUOP_MLU_ARCH_LIST):/' "$build/CMakeCache.txt"
     cnnl=$(awk '$1 == "libcnnl.so.2" { print $3 }' "$run_dir/ldd.txt")
     [[ -z "$cnnl" ]] || printf 'CNNL_library=%s\n' "$(basename -- "$(readlink -f -- "$cnnl")")"
-    if [[ -n ${ZCX_MLU_RUNTIME_ROOT:-} && -r "$ZCX_MLU_RUNTIME_ROOT/include/cnnl.h" ]]; then
-        grep -E '^#define CNNL_(MAJOR|MINOR|PATCHLEVEL)[[:space:]]' "$ZCX_MLU_RUNTIME_ROOT/include/cnnl.h" || true
+    if [[ -n ${MLU_RUNTIME_ROOT:-} && -r "$MLU_RUNTIME_ROOT/include/cnnl.h" ]]; then
+        grep -E '^#define CNNL_(MAJOR|MINOR|PATCHLEVEL)[[:space:]]' "$MLU_RUNTIME_ROOT/include/cnnl.h" || true
     fi
     snapshot_devices
 } > "$run_dir/environment.txt"

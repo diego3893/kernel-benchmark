@@ -93,17 +93,17 @@ def trace_dispatch(cases, output):
             a, b = make_inputs(case)
             torch.mlu.synchronize()
             with flag_gems.use_gems(include=[case["operation"]]):
-                with torch.profiler.record_function("zcx_case:" + case["case_id"]):
+                with torch.profiler.record_function("bench_case:" + case["case_id"]):
                     getattr(torch, case["operation"])(a, b)
                     torch.mlu.synchronize()
     prof.export_chrome_trace(str(output / "dispatch.chrome.json"))
     events = prof.events()
     device_events = [(e.time_range.start, e.name) for e in events
-                     if e.device_type == torch.autograd.DeviceType.PrivateUse1 and not e.name.startswith("zcx_case:")]
+                     if e.device_type == torch.autograd.DeviceType.PrivateUse1 and not e.name.startswith("bench_case:")]
     dispatch = {}
     for event in events:
-        if event.name.startswith("zcx_case:") and event.device_type == torch.autograd.DeviceType.CPU:
-            dispatch[event.name[len("zcx_case:"):]] = list(dict.fromkeys(
+        if event.name.startswith("bench_case:") and event.device_type == torch.autograd.DeviceType.CPU:
+            dispatch[event.name[len("bench_case:"):]] = list(dict.fromkeys(
                 name for start, name in device_events if event.time_range.start <= start <= event.time_range.end))
     (output / "dispatch.json").write_text(json.dumps(dispatch, indent=2) + "\n", encoding="utf-8")
     print("traced cases", sum(bool(names) for names in dispatch.values()), flush=True)

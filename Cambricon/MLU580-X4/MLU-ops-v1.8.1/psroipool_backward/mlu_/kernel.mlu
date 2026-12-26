@@ -2,7 +2,7 @@
 #include <cnrt.h>
 #include <math.h>
 
-__mlu_global__ void zcx_psroipool_backward(const float *x0, const int *x1, const float *x2, float *x3, int b, int h, int w, int c, int n, int ph, int pw, int out, float scale){
+__mlu_global__ void bench_psroipool_backward(const float *x0, const int *x1, const float *x2, float *x3, int b, int h, int w, int c, int n, int ph, int pw, int out, float scale){
     // Partition channels so overlapping ROIs accumulate on a single task.
     for(int i=taskId; i<c; i+=taskDim){
         for(int j=0; j<b*h*w; ++j){
@@ -44,8 +44,8 @@ __mlu_global__ void zcx_psroipool_backward(const float *x0, const int *x1, const
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_psroipool_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[27], s[28], s[29], s[30], s[3], s[4], s[5], s[6], a[0]);
+    bench_psroipool_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[27], s[28], s[29], s[30], s[3], s[4], s[5], s[6], a[0]);
     return (int)cnrtGetLastError();
 }

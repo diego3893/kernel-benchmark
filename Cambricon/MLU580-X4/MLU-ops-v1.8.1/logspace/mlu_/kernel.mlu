@@ -1,7 +1,7 @@
 #include <bang.h>
 #include <cnrt.h>
 
-__mlu_global__ void zcx_logspace(float *x0, int n, float lo, float hi, float base){
+__mlu_global__ void bench_logspace(float *x0, int n, float lo, float hi, float base){
     __nram__ float values[2048];
     float scale = base==2.0f ? 1.0f : 3.32192809489f;
     for(int start=taskId*2048; start<n; start+=taskDim*2048){
@@ -17,8 +17,8 @@ __mlu_global__ void zcx_logspace(float *x0, int n, float lo, float hi, float bas
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_logspace<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], s[3], a[0], a[1], a[2]);
+    bench_logspace<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], s[3], a[0], a[1], a[2]);
     return (int)cnrtGetLastError();
 }

@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdint.h>
 
-__mlu_global__ void zcx_sync_batchnorm_gather_stats_with_counts(const float *x0, const float *x1, const float *x2, const float *x3, const float *x4, const float *x5, float *x6, float *x7, int n, int c){
+__mlu_global__ void bench_sync_batchnorm_gather_stats_with_counts(const float *x0, const float *x1, const float *x2, const float *x3, const float *x4, const float *x5, float *x6, float *x7, int n, int c){
     // The archived contract returns only mean and inverse standard deviation.
     for(int j=taskId; j<c; j+=taskDim){
         float count = 0.0f;
@@ -26,8 +26,8 @@ __mlu_global__ void zcx_sync_batchnorm_gather_stats_with_counts(const float *x0,
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_sync_batchnorm_gather_stats_with_counts<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (float *)p[5], (float *)p[6], (float *)p[7], s[11], s[12]);
+    bench_sync_batchnorm_gather_stats_with_counts<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (float *)p[5], (float *)p[6], (float *)p[7], s[11], s[12]);
     return (int)cnrtGetLastError();
 }

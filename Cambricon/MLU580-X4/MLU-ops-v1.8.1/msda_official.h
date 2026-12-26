@@ -7,7 +7,7 @@ struct MsdaContext{
     int batch, num_keys, heads, channels, levels, queries, points, im2col_step;
 };
 #define CHECK(call) do{ int status = (int)(call); if(status){ return status; } }while(0)
-extern "C" int zcx_official_create(MsdaContext **result,
+extern "C" int bench_official_create(MsdaContext **result,
                                    int batch, int num_keys, int heads, int channels,
                                    int levels, int queries, int points, int im2col_step){
     MsdaContext *ctx = new MsdaContext;
@@ -28,7 +28,7 @@ extern "C" int zcx_official_create(MsdaContext **result,
     CHECK(mluOpSetTensorDescriptor(ctx->d[2], MLUOP_LAYOUT_ARRAY, MLUOP_DTYPE_INT32, 1, level_dims));
     CHECK(mluOpSetTensorDescriptor(ctx->d[3], MLUOP_LAYOUT_ARRAY, MLUOP_DTYPE_FLOAT, 6, loc_dims));
     CHECK(mluOpSetTensorDescriptor(ctx->d[4], MLUOP_LAYOUT_ARRAY, MLUOP_DTYPE_FLOAT, 5, attn_dims));
-    if(ZCX_ROLE == 0){
+    if(BENCH_ROLE == 0){
         CHECK(mluOpSetTensorDescriptor(ctx->d[5], MLUOP_LAYOUT_ARRAY, MLUOP_DTYPE_FLOAT, 4, output_dims));
     }else{
         CHECK(mluOpSetTensorDescriptor(ctx->d[5], MLUOP_LAYOUT_ARRAY, MLUOP_DTYPE_FLOAT, 4, output_dims));
@@ -38,14 +38,14 @@ extern "C" int zcx_official_create(MsdaContext **result,
     }
     return 0;
 }
-extern "C" int zcx_official_launch(MsdaContext *ctx, const float *value,
+extern "C" int bench_official_launch(MsdaContext *ctx, const float *value,
                                    const int *spatial_shapes, const int *level_start,
                                    const float *sampling_loc, const float *attn_weight,
                                    const float *grad_output, float *out0, float *out1, float *out2,
                                    void *raw_queue){
     cnrtQueue_t queue = (cnrtQueue_t)raw_queue;
     CHECK(mluOpSetQueue(ctx->handle, queue));
-    if(ZCX_ROLE == 0){
+    if(BENCH_ROLE == 0){
         CHECK(mluOpMsDeformAttnForward(ctx->handle, ctx->d[0], value, ctx->d[1], spatial_shapes,
             ctx->d[2], level_start, ctx->d[3], sampling_loc, ctx->d[4], attn_weight,
             ctx->im2col_step, ctx->d[5], out0));
@@ -57,7 +57,7 @@ extern "C" int zcx_official_launch(MsdaContext *ctx, const float *value,
     }
     return 0;
 }
-extern "C" int zcx_official_destroy(MsdaContext *ctx){
+extern "C" int bench_official_destroy(MsdaContext *ctx){
     if(ctx){
         for(int i=0; i<9; ++i){
             if(ctx->d[i]){ mluOpDestroyTensorDescriptor(ctx->d[i]); }

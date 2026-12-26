@@ -2,8 +2,6 @@
 *.py text eol=lf
 *.md text eol=lf
 *.yaml text eol=lf
-migration_native.h text eol=lf
-sparse_native.h text eol=lf
 unary_official.h text eol=lf
 *.cpp text eol=lf
 *.mlu -text
@@ -13,7 +11,6 @@ results/** -text
 **/cases/** -text
 case_manifest_history/** -text
 
-sparse_custom.h text eol=lf
 sparse_official.h text eol=lf
 
 # Preserve byte fingerprints of the hardware-accepted DCN/MSDA wrappers.
@@ -32,7 +29,5 @@ ms_deform_attn_forward/official_/kernel.cpp -text
 ms_deform_attn_backward/mlu_/adapter.py -text
 ms_deform_attn_backward/official_/adapter.py -text
 ms_deform_attn_backward/official_/kernel.cpp -text
-dcn_custom.h text eol=lf
 dcn_official.h text eol=lf
-msda_custom.h text eol=lf
 msda_official.h text eol=lf

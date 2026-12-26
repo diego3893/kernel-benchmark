@@ -1,7 +1,7 @@
 #include <bang.h>
 #include <cnrt.h>
 
-__mlu_global__ void zcx_moe_dispatch_backward_gate(const int *x0, const int *x1, const float *x2, const float *x3, float *x4, int samples, int capacity, int hidden, int experts){
+__mlu_global__ void bench_moe_dispatch_backward_gate(const int *x0, const int *x1, const float *x2, const float *x3, float *x4, int samples, int capacity, int hidden, int experts){
     for(int i=taskId; i<samples; i+=taskDim){
         int e = x0[i];
         int slot = x1[i];
@@ -16,8 +16,8 @@ __mlu_global__ void zcx_moe_dispatch_backward_gate(const int *x0, const int *x1,
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_moe_dispatch_backward_gate<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((int *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (int)a[0], (int)a[1], (int)a[2], (int)a[3]);
+    bench_moe_dispatch_backward_gate<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((int *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (int)a[0], (int)a[1], (int)a[2], (int)a[3]);
     return (int)cnrtGetLastError();
 }

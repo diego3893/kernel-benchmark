@@ -11,7 +11,7 @@ struct DcnContext{
     int dg, g, im2col_step, use_mask, use_bias;
 };
 #define CHECK(call) do{ int status = (int)(call); if(status){ return status; } }while(0)
-extern "C" int zcx_official_create(DcnContext **result,
+extern "C" int bench_official_create(DcnContext **result,
                                    int n_size, int hi, int wi, int ci, int ho, int wo, int co,
                                    int kh, int kw, int pad_h, int pad_w, int stride_h, int stride_w,
                                    int dil_h, int dil_w, int dg, int g, int im2col_step,
@@ -38,14 +38,14 @@ extern "C" int zcx_official_create(DcnContext **result,
     int bias_dims[1] = {co};
     CHECK(mluOpSetTensorDescriptor(ctx->d[0], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, input_dims));
     CHECK(mluOpSetTensorDescriptor(ctx->d[1], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, offset_dims));
-    if(ZCX_ROLE == 0){
+    if(BENCH_ROLE == 0){
         CHECK(mluOpSetTensorDescriptor(ctx->d[2], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, mask_dims));
         CHECK(mluOpSetTensorDescriptor(ctx->d[3], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, weight_dims));
         CHECK(mluOpSetTensorDescriptor(ctx->d[4], MLUOP_LAYOUT_ARRAY, MLUOP_DTYPE_FLOAT, 1, bias_dims));
         CHECK(mluOpSetTensorDescriptor(ctx->d[5], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, output_dims));
         CHECK(mluOpGetDCNForwardWorkspaceSize(ctx->handle, ctx->dcn_desc, ctx->d[0], ctx->d[1],
             ctx->d[2], ctx->d[3], ctx->d[4], ctx->d[5], &ctx->official_bytes));
-    }else if(ZCX_ROLE == 1){
+    }else if(BENCH_ROLE == 1){
         CHECK(mluOpSetTensorDescriptor(ctx->d[2], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, weight_dims));
         CHECK(mluOpSetTensorDescriptor(ctx->d[3], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, output_dims));
         CHECK(mluOpSetTensorDescriptor(ctx->d[4], MLUOP_LAYOUT_NHWC, MLUOP_DTYPE_FLOAT, 4, input_dims));
@@ -63,16 +63,16 @@ extern "C" int zcx_official_create(DcnContext **result,
     CHECK(cnrtMalloc(&ctx->workspace, ctx->official_bytes>0 ? ctx->official_bytes : 1));
     return 0;
 }
-extern "C" int zcx_official_launch(DcnContext *ctx, const float *p0, const float *p1,
+extern "C" int bench_official_launch(DcnContext *ctx, const float *p0, const float *p1,
                                    const float *p2, const float *p3, float *p4, float *p5,
                                    void *raw_queue){
     cnrtQueue_t queue = (cnrtQueue_t)raw_queue;
     CHECK(mluOpSetQueue(ctx->handle, queue));
-    if(ZCX_ROLE == 0){
+    if(BENCH_ROLE == 0){
         CHECK(mluOpDCNForward(ctx->handle, ctx->dcn_desc, ctx->d[0], p0, ctx->d[1], p1,
             ctx->d[2], p2, ctx->d[3], p3, ctx->d[4], p4, ctx->workspace, ctx->official_bytes,
             ctx->d[5], p5));
-    }else if(ZCX_ROLE == 1){
+    }else if(BENCH_ROLE == 1){
         CHECK(mluOpDCNBackwardData(ctx->handle, ctx->dcn_desc, ctx->d[0], p0, ctx->d[1], p1,
             nullptr, nullptr, ctx->d[2], p2, ctx->d[3], p3, ctx->workspace, ctx->official_bytes,
             ctx->d[4], p4, ctx->d[5], p5, nullptr, nullptr));
@@ -83,7 +83,7 @@ extern "C" int zcx_official_launch(DcnContext *ctx, const float *p0, const float
     }
     return 0;
 }
-extern "C" int zcx_official_destroy(DcnContext *ctx){
+extern "C" int bench_official_destroy(DcnContext *ctx){
     if(ctx){
         for(int i=0; i<6; ++i){
             if(ctx->d[i]){ mluOpDestroyTensorDescriptor(ctx->d[i]); }

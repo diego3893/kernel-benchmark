@@ -3,7 +3,7 @@ from mixed_common import adapter
 
 
 class Kernel:
-    prefix = "zcx_custom"
+    prefix = "bench_custom"
     filename = "custom.so"
 
 

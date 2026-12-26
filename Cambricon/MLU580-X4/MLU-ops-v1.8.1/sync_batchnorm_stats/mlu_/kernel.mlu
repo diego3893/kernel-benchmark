@@ -2,7 +2,7 @@
 #include <cnrt.h>
 #include <math.h>
 
-__mlu_global__ void zcx_sync_batchnorm_stats(const float *x0, float *x1, float *x2, int n, int c, float eps){
+__mlu_global__ void bench_sync_batchnorm_stats(const float *x0, float *x1, float *x2, int n, int c, float eps){
     for(int j=taskId; j<c; j+=taskDim){
         float mean = 0.0f;
         float m2 = 0.0f;
@@ -17,8 +17,8 @@ __mlu_global__ void zcx_sync_batchnorm_stats(const float *x0, float *x1, float *
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_sync_batchnorm_stats<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3]*s[4]*s[5], s[6], a[0]);
+    bench_sync_batchnorm_stats<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3]*s[4]*s[5], s[6], a[0]);
     return (int)cnrtGetLastError();
 }

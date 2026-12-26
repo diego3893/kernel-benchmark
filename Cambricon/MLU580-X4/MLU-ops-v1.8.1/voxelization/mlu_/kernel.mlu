@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdint.h>
 
-__mlu_global__ void zcx_voxelization(const float *x0, const float *x1, const float *x2, float *x3, int *x4, int *x5, int *x6, int n, int c, int limit, int m){
+__mlu_global__ void bench_voxelization(const float *x0, const float *x1, const float *x2, float *x3, int *x4, int *x5, int *x6, int n, int c, int limit, int m){
     // Serial insertion preserves point order at both capacity limits.
     for(int j=0; j<m; ++j){
         x5[j] = 0;
@@ -51,8 +51,8 @@ __mlu_global__ void zcx_voxelization(const float *x0, const float *x1, const flo
     x6[0] = used;
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {1, 1, 1};
-    zcx_voxelization<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (int *)p[4], (int *)p[5], (int *)p[6], s[3], s[4], s[28], s[27]);
+    bench_voxelization<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (int *)p[4], (int *)p[5], (int *)p[6], s[3], s[4], s[28], s[27]);
     return (int)cnrtGetLastError();
 }

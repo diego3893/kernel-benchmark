@@ -10,7 +10,7 @@ __mlu_func__ bool before(float x, float y, float u, float v){
     return (y>0 && v<0) || (y>0 && v>0 && diff>1e-8f) || (y<0 && v<0 && diff<1e-8f);
 }
 
-__mlu_global__ void zcx_diff_iou_rotated_sort_vertices_forward(const float *x0, const bool *x1, const int *x2, int *x3, int n, int m){
+__mlu_global__ void bench_diff_iou_rotated_sort_vertices_forward(const float *x0, const bool *x1, const int *x2, int *x3, int n, int m){
     for(int i=taskId; i<n; i+=taskDim){
         int *dst = x3+i*9;
         int pad = 0;
@@ -61,8 +61,8 @@ __mlu_global__ void zcx_diff_iou_rotated_sort_vertices_forward(const float *x0, 
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_diff_iou_rotated_sort_vertices_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (bool *)p[1], (int *)p[2], (int *)p[3], s[3]*s[4], s[5]);
+    bench_diff_iou_rotated_sort_vertices_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (bool *)p[1], (int *)p[2], (int *)p[3], s[3]*s[4], s[5]);
     return (int)cnrtGetLastError();
 }

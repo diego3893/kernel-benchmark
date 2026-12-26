@@ -13,7 +13,7 @@ __mlu_func__ bool inside(const float *p, const float *box, float *local){
     return fabsf(local[0])<box[3]*0.5f && fabsf(local[1])<box[4]*0.5f && local[2]>=0 && local[2]<=box[5];
 }
 
-__mlu_global__ void zcx_roiaware_pool3d_forward(const float *x0, const float *x1, const float *x2, int *x3, int *x4, float *x5, int m, int n, int c, int nx, int ny, int nz, int limit, int avg){
+__mlu_global__ void bench_roiaware_pool3d_forward(const float *x0, const float *x1, const float *x2, int *x3, int *x4, float *x5, int m, int n, int c, int nx, int ny, int nz, int limit, int avg){
     int cells = nx*ny*nz;
     for(int i=taskId; i<m; i+=taskDim){
         const float *box = x0+i*7;
@@ -54,8 +54,8 @@ __mlu_global__ void zcx_roiaware_pool3d_forward(const float *x0, const float *x1
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_roiaware_pool3d_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], (int *)p[4], (float *)p[5], s[3], s[11], s[20], s[28], s[29], s[30], s[39], (int)a[0]);
+    bench_roiaware_pool3d_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], (int *)p[4], (float *)p[5], s[3], s[11], s[20], s[28], s[29], s[30], s[39], (int)a[0]);
     return (int)cnrtGetLastError();
 }

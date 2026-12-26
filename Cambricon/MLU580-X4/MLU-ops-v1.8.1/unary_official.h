@@ -2,7 +2,7 @@
 #include "mlu_op.h"
 #include <new>
 
-struct ZcxContext{
+struct BenchContext{
     mluOpHandle_t handle = nullptr;
     mluOpTensorDescriptor_t desc = nullptr;
     cnrtQueue_t queue;
@@ -10,7 +10,7 @@ struct ZcxContext{
     int dtype;
 };
 
-extern "C" int zcx_official_destroy(ZcxContext *ctx){
+extern "C" int bench_official_destroy(BenchContext *ctx){
     int status = 0;
     if(ctx){
         if(ctx->desc){
@@ -24,11 +24,11 @@ extern "C" int zcx_official_destroy(ZcxContext *ctx){
     return status;
 }
 
-extern "C" int zcx_official_create(ZcxContext **result, int count, int dtype){
+extern "C" int bench_official_create(BenchContext **result, int count, int dtype){
     if(count<=0 || (dtype!=0 && dtype!=1)){
         return -1;
     }
-    ZcxContext *ctx = new(std::nothrow) ZcxContext;
+    BenchContext *ctx = new(std::nothrow) BenchContext;
     if(!ctx){
         return -2;
     }
@@ -43,17 +43,17 @@ extern "C" int zcx_official_create(ZcxContext **result, int count, int dtype){
                     dtype==0 ? MLUOP_DTYPE_FLOAT : MLUOP_DTYPE_HALF, 1, &count);
     }
     if(status){
-        zcx_official_destroy(ctx);
+        bench_official_destroy(ctx);
         return status;
     }
     *result = ctx;
     return 0;
 }
 
-extern "C" int zcx_official_launch(ZcxContext *ctx, const void *input, void *output, void *queue){
+extern "C" int bench_official_launch(BenchContext *ctx, const void *input, void *output, void *queue){
     if(!ctx || !input || !output || !queue){
         return -1;
     }
     int status = (int)mluOpSetQueue(ctx->handle, (cnrtQueue_t)queue);
-    return status ? status : (int)ZCX_OFFICIAL(ctx, input, output);
+    return status ? status : (int)BENCH_OFFICIAL(ctx, input, output);
 }

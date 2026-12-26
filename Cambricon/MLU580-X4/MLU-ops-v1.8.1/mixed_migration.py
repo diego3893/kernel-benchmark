@@ -22,11 +22,11 @@ MATRIX_RE = re.compile(r"gemm|matmul|gemv", re.I)
 VECTOR_RE = re.compile(r"gather|scatter|fill|zero|transpose|add|im2col|col2im|dcnbpdata", re.I)
 OFFICIAL_VECTOR_ONLY = "official_vector_path"
 REQUIRED_CUSTOM = {
-    "dcn_forward": ["zcx_dcn_gather", "zcx_dcn_matmul"],
-    "dcn_backward_data": ["zcx_dcn_zero", "zcx_dcn_matmul", "zcx_dcn_scatter"],
-    "dcn_backward_weight": ["zcx_dcn_gather", "zcx_dcn_matmul", "zcx_dcn_bwd_bias"],
-    "ms_deform_attn_forward": ["zcx_msda_gather", "zcx_msda_matmul"],
-    "ms_deform_attn_backward": ["zcx_msda_bwd_zero", "zcx_msda_bwd_gather", "zcx_msda_bwd_matmul", "zcx_msda_bwd_scatter"],
+    "dcn_forward": ["bench_dcn_gather", "bench_dcn_matmul"],
+    "dcn_backward_data": ["bench_dcn_zero", "bench_dcn_matmul", "bench_dcn_scatter"],
+    "dcn_backward_weight": ["bench_dcn_gather", "bench_dcn_matmul", "bench_dcn_bwd_bias"],
+    "ms_deform_attn_forward": ["bench_msda_gather", "bench_msda_matmul"],
+    "ms_deform_attn_backward": ["bench_msda_bwd_zero", "bench_msda_bwd_gather", "bench_msda_bwd_matmul", "bench_msda_bwd_scatter"],
 }
 INPUT_NAMES = {
     "dcn_forward": ["input", "offset", "mask", "weight", "bias"],
@@ -167,14 +167,14 @@ def reference(operator):
 def implementation_fingerprint(operator):
     paths = [operator/"mlu_/kernel.mlu", operator/"mlu_/adapter.py",
              operator/"official_/kernel.cpp", operator/"official_/adapter.py"]
-    paths += [ROOT/name for name in ["dcn_custom.h", "dcn_official.h", "msda_custom.h", "msda_official.h",
+    paths += [ROOT/name for name in ["dcn_official.h", "msda_official.h",
                                       "mixed_common.py", "mixed_custom_runtime.py",
                                       "mixed_official_runtime.py", "mixed_migration.py"]]
     return {p.relative_to(ROOT).as_posix(): digest(p) for p in paths}
 
 
 def build_commands(operator, workspace):
-    source = Path(os.environ.get("ZCX_MLU_OPS_SOURCE", workspace/"mlu-ops-v1.8.1"))
+    source = Path(os.environ.get("MLUOPS_SOURCE", workspace/"mlu-ops-v1.8.1"))
     upstream = workspace/".checks/mlu-ops-v1.8.1-configure"
     target = workspace/"build/migration"/operator.name
     sdk = Path(os.environ["NEUWARE_HOME"])
@@ -191,7 +191,7 @@ def build_commands(operator, workspace):
 
 def build(operator, workspace):
     from migration import isolation_report
-    source = Path(os.environ.get("ZCX_MLU_OPS_SOURCE", workspace/"mlu-ops-v1.8.1"))
+    source = Path(os.environ.get("MLUOPS_SOURCE", workspace/"mlu-ops-v1.8.1"))
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
     if revision != UPSTREAM:
         raise ValueError("Wrong upstream commit")
@@ -229,7 +229,7 @@ class Native:
             from mixed_common import DcnNative, MsdaNative
             base = DcnNative if self.role < 3 else MsdaNative
             native_role = self.role if self.role < 3 else self.role - 3
-            prefix = "zcx_official" if selector == 0 else "zcx_custom"
+            prefix = "bench_official" if selector == 0 else "bench_custom"
             filename = "official.so" if selector == 0 else "custom.so"
             class Bound(base):
                 pass
@@ -256,14 +256,14 @@ def collect_dispatch(document, marker, operator_name, solution, isolated=False):
     matrix = any(MATRIX_RE.search(name) for name in names)
     vector = any(VECTOR_RE.search(name) for name in names)
     if solution == "custom":
-        if not all("zcx_" in name for name in names):
+        if not all("bench_" in name for name in names):
             raise ValueError("Non-custom kernel in custom solution")
         required = REQUIRED_CUSTOM[operator_name]
         if not all(any(req in name for name in names) for req in required):
             raise ValueError(f"Missing custom kernels for {operator_name}: {names}")
         if not matrix or not vector:
             raise ValueError(f"Custom mixed matrix/vector dispatch not established: {names}")
-        if not all("zcx_" in name for name in names):
+        if not all("bench_" in name for name in names):
             raise ValueError("Non-custom kernel in isolated solution")
         return names
     if operator_name in DCN_OPS:
@@ -518,9 +518,9 @@ def evaluate(operator, args):
         jsonl(output/"traces.jsonl", traces)
         for selector, solution in enumerate(["official", "custom"]):
             folder = "mlu_" if selector else "official_"
-            header = ("dcn_" if operator.name in DCN_OPS else "msda_") + solution + ".h"
+            header = ("dcn_" if operator.name in DCN_OPS else "msda_") + "official.h"
             paths = [operator/folder/("kernel.mlu" if selector else "kernel.cpp"), operator/folder/"adapter.py",
-                     ROOT/header, ROOT/("mixed_"+solution+"_runtime.py"), ROOT/"mixed_common.py"]
+                     *([ROOT/header] if not selector else []), ROOT/("mixed_"+solution+"_runtime.py"), ROOT/"mixed_common.py"]
             write(output/"solutions"/(operator.name+"_"+solution+"_mlu580.json"), {
                 "name": operator.name+"_"+solution+"_mlu580", "definition": definition["name"],
                 "author": "Cambricon" if selector == 0 else "kernel-benchmark",

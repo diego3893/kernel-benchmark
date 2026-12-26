@@ -105,7 +105,7 @@ class Native:
         self.args = (F * 8)(*attributes(case))
         self.ctx = P()
         self.workspace = None
-        self.fn = self.lib.case_launch if library.name == "official.so" else self.lib.zcx_custom_launch
+        self.fn = self.lib.case_launch if library.name == "official.so" else self.lib.bench_custom_launch
         self.fn.argtypes = [P, P, P, P, P, P]
         self.fn.restype = I
         if library.name == "official.so":

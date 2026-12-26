@@ -2,7 +2,7 @@
 #include <cnrt.h>
 #include <math.h>
 
-__mlu_global__ void zcx_bbox_overlaps(const float *x0, const float *x1, float *x2, int m, int n, int mode, float offset){
+__mlu_global__ void bench_bbox_overlaps(const float *x0, const float *x1, float *x2, int m, int n, int mode, float offset){
     for(int i=taskId; i<m*n; i+=taskDim){
         const float *l = x0+i/n*4;
         const float *r = x1+i%n*4;
@@ -15,8 +15,8 @@ __mlu_global__ void zcx_bbox_overlaps(const float *x0, const float *x1, float *x
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_bbox_overlaps<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[11], (int)a[0], a[2]);
+    bench_bbox_overlaps<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[11], (int)a[0], a[2]);
     return (int)cnrtGetLastError();
 }

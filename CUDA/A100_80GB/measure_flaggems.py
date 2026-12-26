@@ -64,16 +64,16 @@ def collect_dispatch(selected, output):
             a, b = tensors(case)
             torch.cuda.synchronize()
             with flag_gems.use_gems(include=[case["operation"]]):
-                with torch.profiler.record_function("zcx_case:" + case["case_id"]):
+                with torch.profiler.record_function("bench_case:" + case["case_id"]):
                     getattr(torch, case["operation"])(a, b)
                     torch.cuda.synchronize()
     raw = prof.events()
     cuda = sorted((event.time_range.start, event.name) for event in raw
-                  if event.device_type == torch.autograd.DeviceType.CUDA and not event.name.startswith("zcx_case:"))
+                  if event.device_type == torch.autograd.DeviceType.CUDA and not event.name.startswith("bench_case:"))
     dispatch = {}
     for event in raw:
-        if event.name.startswith("zcx_case:"):
-            dispatch[event.name.removeprefix("zcx_case:")] = list(dict.fromkeys(
+        if event.name.startswith("bench_case:"):
+            dispatch[event.name.removeprefix("bench_case:")] = list(dict.fromkeys(
                 name for start, name in cuda if event.time_range.start <= start <= event.time_range.end))
     prof.export_chrome_trace(str(output / "dispatch.chrome.json"))
     (output / "dispatch.json").write_text(json.dumps(dispatch, indent=2) + "\n", encoding="utf-8")

@@ -9,12 +9,12 @@ class CustomKernel:
     def __init__(self, library, count, dtype):
         self.count, self.dtype = count, dtype
         self.lib = ctypes.CDLL(str(library))
-        self.lib.zcx_custom_launch.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
+        self.lib.bench_custom_launch.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
                                               ctypes.c_int, ctypes.c_void_p]
-        self.lib.zcx_custom_launch.restype = ctypes.c_int
+        self.lib.bench_custom_launch.restype = ctypes.c_int
 
     def launch(self, x, output):
-        check(self.lib.zcx_custom_launch(x.data_ptr(), output.data_ptr(), self.count, self.dtype, queue()))
+        check(self.lib.bench_custom_launch(x.data_ptr(), output.data_ptr(), self.count, self.dtype, queue()))
 
     def close(self):
         pass

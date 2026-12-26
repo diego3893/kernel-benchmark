@@ -2,7 +2,7 @@
 #include <bang.h>
 #include <cnrt.h>
 
-__mlu_global__ void zcx_abs_vector(const void *input, void *output, int count, int dtype){
+__mlu_global__ void bench_abs_vector(const void *input, void *output, int count, int dtype){
     __nram__ float values[4096];
     __nram__ half halves[4096];
     for(int start=taskId*4096; start<count; start+=taskDim*4096){
@@ -25,11 +25,11 @@ __mlu_global__ void zcx_abs_vector(const void *input, void *output, int count, i
     }
 }
 
-extern "C" int zcx_custom_launch(const void *input, void *output, int count, int dtype, void *queue){
+extern "C" int bench_custom_launch(const void *input, void *output, int count, int dtype, void *queue){
     if(!input || !output || !queue || count<=0 || (dtype!=0 && dtype!=1)){
         return -1;
     }
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_abs_vector<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)queue>>>(input, output, count, dtype);
+    bench_abs_vector<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)queue>>>(input, output, count, dtype);
     return (int)cnrtGetLastError();
 }

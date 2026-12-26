@@ -1,7 +1,7 @@
 #include <bang.h>
 #include <cnrt.h>
 
-__mlu_global__ void zcx_ball_query(const float *x0, const float *x1, int *x2, int b, int m, int n, float lo, float hi, int k){
+__mlu_global__ void bench_ball_query(const float *x0, const float *x1, int *x2, int b, int m, int n, float lo, float hi, int k){
     for(int i=taskId; i<b*m; i+=taskDim){
         int found = 0;
         for(int j=0; j<n && found<k; ++j){
@@ -22,8 +22,8 @@ __mlu_global__ void zcx_ball_query(const float *x0, const float *x1, int *x2, in
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_ball_query<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], s[3], s[4], s[12], a[0], a[1], s[21]);
+    bench_ball_query<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], s[3], s[4], s[12], a[0], a[1], s[21]);
     return (int)cnrtGetLastError();
 }

@@ -387,7 +387,7 @@ def main():
                 if accepted and job.name.startswith("indice_convolution_"):
                     files = [job.path / "mlu_/kernel.mlu", job.path / "mlu_/adapter.py",
                              job.path / "official_/kernel.cpp", job.path / "official_/adapter.py"]
-                    files += [MLUOPS / name for name in ("sparse_custom.h", "sparse_official.h", "sparse_common.py",
+                    files += [MLUOPS / name for name in ("sparse_official.h", "sparse_common.py",
                               "sparse_custom_runtime.py", "sparse_official_runtime.py", "sparse_migration.py")]
                     current_sources = {p.relative_to(MLUOPS).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                                        for p in files}
@@ -396,7 +396,7 @@ def main():
                                              "ms_deform_attn_forward", "ms_deform_attn_backward"}:
                     files = [job.path / "mlu_/kernel.mlu", job.path / "mlu_/adapter.py",
                              job.path / "official_/kernel.cpp", job.path / "official_/adapter.py"]
-                    files += [MLUOPS / name for name in ("dcn_custom.h", "dcn_official.h", "msda_custom.h",
+                    files += [MLUOPS / name for name in ("dcn_official.h",
                               "msda_official.h", "mixed_common.py", "mixed_custom_runtime.py",
                               "mixed_official_runtime.py", "mixed_migration.py")]
                     current_sources = {p.relative_to(MLUOPS).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()

@@ -44,7 +44,7 @@ class SparseTests(unittest.TestCase):
     def test_dispatch_requires_both_matrix_and_vector_stages(self):
         marker = {'name':'case', 'cat':'user_annotation', 'ph':'X', 'ts':0, 'dur':20}
         kernels = [{'name':name, 'cat':'kernel', 'ph':'X', 'ts':i+1, 'dur':1}
-                   for i,name in enumerate(['zcx_sparse_gather', 'cnnl_gemm_float', 'zcx_sparse_scatter'])]
+                   for i,name in enumerate(['bench_sparse_gather', 'cnnl_gemm_float', 'bench_sparse_scatter'])]
         self.assertEqual(len(sparse.collect_dispatch({'traceEvents':[marker,*kernels]}, 'case', True)), 3)
         for subset in ([kernels[0],kernels[2]], [kernels[1]]):
             with self.assertRaises(ValueError):
@@ -52,9 +52,9 @@ class SparseTests(unittest.TestCase):
 
     def test_isolated_source_bundles_and_matrix_primitive(self):
         for op in sparse.OPS:
-            for path in [ROOT/op/'mlu_/kernel.mlu', ROOT/op/'mlu_/adapter.py', ROOT/'sparse_custom.h', ROOT/'sparse_custom_runtime.py', ROOT/'sparse_common.py']:
+            for path in [ROOT/op/'mlu_/kernel.mlu', ROOT/op/'mlu_/adapter.py', ROOT/'sparse_custom_runtime.py', ROOT/'sparse_common.py']:
                 self.assertNotRegex(path.read_text(), r'cnnl|mluOp|sparse_official|sparse_native')
-            text=(ROOT/'sparse_custom.h').read_text()
+            text=(ROOT/op/'mlu_/kernel.mlu').read_text()
             self.assertIn('__bang_matmul', text)
             self.assertIn('__wram__', text)
 
@@ -72,8 +72,8 @@ class SparseTests(unittest.TestCase):
     def test_isolated_dispatch_rejects_library_matrix_kernel(self):
         marker={'name':'case', 'cat':'user_annotation', 'ph':'X', 'ts':0, 'dur':20}
         def doc(matrix):
-            return {'traceEvents':[marker]+[{'name':name, 'cat':'kernel', 'ph':'X', 'ts':i+1, 'dur':1} for i,name in enumerate(['zcx_sparse_gather', matrix, 'zcx_sparse_scatter'])]}
-        self.assertEqual(len(sparse.collect_dispatch(doc('zcx_sparse_matmul'), 'case', True, True)), 3)
+            return {'traceEvents':[marker]+[{'name':name, 'cat':'kernel', 'ph':'X', 'ts':i+1, 'dur':1} for i,name in enumerate(['bench_sparse_gather', matrix, 'bench_sparse_scatter'])]}
+        self.assertEqual(len(sparse.collect_dispatch(doc('bench_sparse_matmul'), 'case', True, True)), 3)
         with self.assertRaises(ValueError): sparse.collect_dispatch(doc('cnnl_gemm'), 'case', True, True)
 
     def test_entry_point_signatures(self):

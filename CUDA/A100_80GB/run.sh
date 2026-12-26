@@ -17,7 +17,7 @@ esac
 op_dir=${BENCH_CUDA_ROOT:-$root}/$family/$operator
 run_dir=$op_dir/results/$run_id
 out=$run_dir/$backend
-cuda_home=${ZCX_CUDA_HOME:-/usr/local/cuda-12.6}
+cuda_home=${CUDA_HOME:-/usr/local/cuda-12.6}
 cutlass=${CUTLASS_BUILD:-$workspace/build/cutlass-sm80}
 img=${FLAGGEMS_IMAGE:-pytorch/pytorch:2.9.0-cuda12.8-cudnn9-devel}
 gpu=$(nvidia-smi -i "$card" --query-gpu=uuid --format=csv,noheader)
@@ -79,7 +79,7 @@ if [[ "$backend" == cutlass ]]; then
         --batches "${BENCH_BATCHES:-5}" \
         > "$out/console.log" 2>&1 || status=$?
 else
-    name=zcx-gemm-$run_id-$operator
+    name=bench-gemm-$run_id-$operator
     mkdir -p "$workspace/build/triton-cache"
     docker run --name "$name" --rm --pull never --network none --gpus "device=$gpu" --user "$(id -u):$(id -g)" \
         --cap-drop ALL --security-opt no-new-privileges -e HOME=/tmp -e TRITON_CACHE_DIR=/triton-cache \

@@ -189,7 +189,7 @@ def collect(task, case, card, workspace):
     shutil.copyfile(snapshot, target)
     harness = attempt / ".gtest"
     config = Path("test/mlu_op_gtest/pb_gtest/gtest_config")
-    source = Path(os.environ.get("MLUOPS_SOURCE", os.environ.get("ZCX_MLU_OPS_SOURCE", workspace / "mlu-ops-v1.8.1")))
+    source = Path(os.environ.get("MLUOPS_SOURCE", workspace / "mlu-ops-v1.8.1"))
     destination = harness / config
     destination.mkdir(parents=True)
     for name in ("test_list", "internal_test_list"):

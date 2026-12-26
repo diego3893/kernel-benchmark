@@ -2,6 +2,10 @@
 
 ## MLU迁移算子并行采集
 
+[Active测试数据](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/archive/active01/README.md) 覆盖77个算子和930个用例。每个算子的自实现内核和启动代码都在自己的 `mlu_/kernel.mlu` 中。
+
+本次整理将导出符号统一为 `bench_` 前缀。请重新构建动态库并使用新的运行编号。可用 `MLUOPS_SOURCE` 指定上游源码目录，用 `BENCH_SYSROOT` 指定交叉编译所需的系统根目录。历史测试记录中的工作区路径和符号名已统一，旧版构建指纹仅对应当时的源码和二进制文件。
+
 在已有寒武纪开发环境的服务器上，从本仓库根目录运行。默认工作区是仓库父目录，包含 `env.sh` 、上游源码及构建目录。可用 `BENCH_WORKSPACE` 更改。已有MLU-OPS 1.8.1库时直接启动，如需先编译上游库则加 `--build` 。每个算子的官方及自实现动态库在分配卡后分别构建。
 
 ```bash
@@ -47,7 +51,7 @@ abs、sqrt隔离修正版已在0、1号卡并行复测：31组用例、62条标�
 python3 benchmark.py --platform mlu580-x4 --format flashinfer \
   --operator mluops/abs --operator mluops/sqrt --dry-run
 python3 benchmark.py --platform mlu580-x4 --format flashinfer \
-  --workspace "$HOME/zcx-kernel-benchmark" --devices 0 1 \
+  --workspace "$HOME/benchmark-workspace" --devices 0 1 \
   --operator mluops/abs --operator mluops/sqrt --all
 ```
 
@@ -59,8 +63,8 @@ python3 benchmark.py --platform a100-80gb --dry-run
 python3 benchmark.py --platform mlu580-x4 --dry-run
 
 # 在各自的服务器上运行
-python3 benchmark.py --platform a100-80gb --devices 1 --workspace ~/zcx-cuda-benchmark
-python3 benchmark.py --platform mlu580-x4 --devices 0 1 2 3 4 5 6 7 --workspace ~/zcx-kernel-benchmark
+python3 benchmark.py --platform a100-80gb --devices 1 --workspace ~/cuda-workspace
+python3 benchmark.py --platform mlu580-x4 --devices 0 1 2 3 4 5 6 7 --workspace ~/benchmark-workspace
 ```
 
 - 默认运行有用例清单、且当前清单缺少完整结果的算子。新增或修改用例后会重跑该算子的整份清单，保证新一轮结果使用同一协议。 `--all` 包括已完成算子， `--operator mluops/abs` 可单独选一个算子。这两个选项可一起使用。
@@ -75,7 +79,7 @@ python3 benchmark.py --platform mlu580-x4 --devices 0 1 2 3 4 5 6 7 --workspace 
 ```bash
 python3 benchmark.py --platform mlu580-x4 --trace-only \
   --trace-run Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/results/your-run-id \
-  --workspace "$HOME/zcx-kernel-benchmark" --devices 4
+  --workspace "$HOME/benchmark-workspace" --devices 4
 ```
 
 恢复成功后更新该轮 `index.json` 。已有正式索引仅在指向同一运行时同步更新，其他历史正式轮及总索引 `results/current.json` 保持原选择。加 `--trace-probe` 可先探测一个case，探测不发布索引。不带 `--trace-run` 的 `--trace-only` 沿用总索引补采模式。

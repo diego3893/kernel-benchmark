@@ -34,7 +34,7 @@ class MigrationTests(unittest.TestCase):
                      ROOT / "unary_custom_runtime.py", ROOT / "unary_runtime.py"]
             for path in paths:
                 text = path.read_text(encoding="utf-8")
-                self.assertNotRegex(text, r"mluOp|cnnl|MLUOP|ZCX_OFFICIAL|migration_native|OfficialKernel|official\.so")
+                self.assertNotRegex(text, r"mluOp|cnnl|MLUOP|BENCH_OFFICIAL|migration_native|OfficialKernel|official\.so")
             with patch.dict("os.environ", {"NEUWARE_HOME": "/sdk"}):
                 custom, official = migration.build_commands(ROOT / op, Path("/workspace"))
             self.assertIn("-lcnrt", custom)
@@ -47,7 +47,7 @@ class MigrationTests(unittest.TestCase):
 
     def test_elf_audit_rejects_direct_import_and_transitive_dependency(self):
         good_dynamic = "Shared library: [libcnrt.so]"
-        good_symbols = "T zcx_custom_launch\nU cnrtGetLastError"
+        good_symbols = "T bench_custom_launch\nU cnrtGetLastError"
         good_ldd = "libcnrt.so => /sdk/libcnrt.so"
         for outputs in (["Shared library: [libmluops.so.1]", good_symbols],
                         [good_dynamic, good_symbols + "\nU cnnlAbs"],
@@ -79,11 +79,11 @@ class MigrationTests(unittest.TestCase):
         events = [
             {"ph": "X", "cat": "user_annotation", "name": name, "ts": 10, "dur": 20},
             {"ph": "X", "cat": "gpu_user_annotation", "name": name, "ts": 11, "dur": 18},
-            {"ph": "X", "cat": "kernel", "name": "zcx_abs_vector", "ts": 12, "dur": 3},
+            {"ph": "X", "cat": "kernel", "name": "bench_abs_vector", "ts": 12, "dur": 3},
             {"ph": "X", "cat": "cnrt_runtime", "name": "cnrtInvokeKernel", "ts": 11, "dur": 4},
             {"ph": "X", "cat": "kernel", "name": "unrelated_kernel", "ts": 100, "dur": 2},
         ]
-        self.assertEqual(migration.dispatch_names({"traceEvents": events}, "sample", "custom", "abs"), {"zcx_abs_vector": 1})
+        self.assertEqual(migration.dispatch_names({"traceEvents": events}, "sample", "custom", "abs"), {"bench_abs_vector": 1})
 
     def test_missing_kernel_never_counts_as_a_passing_trace(self):
         marker = {"ph": "X", "cat": "user_annotation", "name": "migration:sample:custom", "ts": 10, "dur": 20}

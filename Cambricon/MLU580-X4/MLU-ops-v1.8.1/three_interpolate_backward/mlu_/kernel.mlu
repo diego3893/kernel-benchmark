@@ -2,7 +2,7 @@
 #include <cnrt.h>
 
 template<typename T>
-__mlu_global__ void zcx_three_interpolate_backward(const T *x0, const int *x1, const T *x2, T *x3, int batch, int channels, int n, int m){
+__mlu_global__ void bench_three_interpolate_backward(const T *x0, const int *x1, const T *x2, T *x3, int batch, int channels, int n, int m){
     // Each task owns complete channel rows, including all repeated indices.
     for(int row=taskId; row<batch*channels; row+=taskDim){
         __nram__ float sums[2048];
@@ -23,12 +23,12 @@ __mlu_global__ void zcx_three_interpolate_backward(const T *x0, const int *x1, c
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
     if(s[1] == 1){
-        zcx_three_interpolate_backward<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (int *)p[1], (half *)p[2], (half *)p[3], s[3], s[4], s[12], s[29]);
+        bench_three_interpolate_backward<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (int *)p[1], (half *)p[2], (half *)p[3], s[3], s[4], s[12], s[29]);
     }else{
-        zcx_three_interpolate_backward<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[3], s[4], s[12], s[29]);
+        bench_three_interpolate_backward<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[3], s[4], s[12], s[29]);
     }
     return (int)cnrtGetLastError();
 }

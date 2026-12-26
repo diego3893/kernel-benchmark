@@ -1,7 +1,7 @@
 #include <bang.h>
 #include <cnrt.h>
 
-__mlu_global__ void zcx_sync_batchnorm_backward_elemt_v2(const float *x0, const float *x1, const float *x2, const float *x3, const float *x4, const float *x5, const float *x6, const int *x7, float *x8, int n, int c, int workers){
+__mlu_global__ void bench_sync_batchnorm_backward_elemt_v2(const float *x0, const float *x1, const float *x2, const float *x3, const float *x4, const float *x5, const float *x6, const int *x7, float *x8, int n, int c, int workers){
     int total = 0;
     for(int i=0; i<workers; ++i){
         total += x7[i];
@@ -14,8 +14,8 @@ __mlu_global__ void zcx_sync_batchnorm_backward_elemt_v2(const float *x0, const 
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_sync_batchnorm_backward_elemt_v2<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (float *)p[5], (float *)p[6], (int *)p[7], (float *)p[8], s[3]*s[4]*s[5], s[6], s[59]);
+    bench_sync_batchnorm_backward_elemt_v2<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (float *)p[5], (float *)p[6], (int *)p[7], (float *)p[8], s[3]*s[4]*s[5], s[6], s[59]);
     return (int)cnrtGetLastError();
 }

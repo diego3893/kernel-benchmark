@@ -6,7 +6,7 @@ __mlu_func__ float sigmoid1(float x){
     return 1.0f/(1.0f+expf(-x));
 }
 
-__mlu_global__ void zcx_yolo_box(const float *x0, const int *x1, const int *x2, float *x3, float *x4, int b, int h, int w, int anchors, int classes, float threshold, float down, int clip, float scale){
+__mlu_global__ void bench_yolo_box(const float *x0, const int *x1, const int *x2, float *x3, float *x4, int b, int h, int w, int anchors, int classes, float threshold, float down, int clip, float scale){
     int hw = h*w;
     for(int i=taskId; i<b*anchors*hw; i+=taskDim){
         int id = i/hw;
@@ -36,8 +36,8 @@ __mlu_global__ void zcx_yolo_box(const float *x0, const int *x1, const int *x2, 
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_yolo_box<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (int *)p[2], (float *)p[3], (float *)p[4], s[3], s[5], s[6], s[19]/2, (int)a[0], a[1], a[2], (int)a[3], a[4]);
+    bench_yolo_box<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (int *)p[2], (float *)p[3], (float *)p[4], s[3], s[5], s[6], s[19]/2, (int)a[0], a[1], a[2], (int)a[3], a[4]);
     return (int)cnrtGetLastError();
 }

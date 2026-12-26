@@ -3,7 +3,7 @@ from pathlib import Path
 from sparse_common import NativeBase, adapter
 
 class Kernel(NativeBase):
-    prefix = "zcx_official"
+    prefix = "bench_official"
     filename = "official.so"
 
 

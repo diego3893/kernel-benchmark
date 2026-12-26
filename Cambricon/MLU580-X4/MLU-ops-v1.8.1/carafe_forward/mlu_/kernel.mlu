@@ -1,7 +1,7 @@
 #include <bang.h>
 #include <cnrt.h>
 
-__mlu_global__ void zcx_carafe_forward(const float *x0, const float *x1, float *x2, int b, int h, int w, int c, int k, int scale){
+__mlu_global__ void bench_carafe_forward(const float *x0, const float *x1, float *x2, int b, int h, int w, int c, int k, int scale){
     int oh = h*scale;
     int ow = w*scale;
     int area = k*k;
@@ -22,8 +22,8 @@ __mlu_global__ void zcx_carafe_forward(const float *x0, const float *x1, float *
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_carafe_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[4], s[5], s[6], (int)a[1], (int)a[3]);
+    bench_carafe_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[4], s[5], s[6], (int)a[1], (int)a[3]);
     return (int)cnrtGetLastError();
 }

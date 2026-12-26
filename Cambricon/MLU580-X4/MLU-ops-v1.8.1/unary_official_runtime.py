@@ -9,21 +9,21 @@ class OfficialKernel:
     def __init__(self, library, count, dtype):
         self.lib = ctypes.CDLL(str(library))
         ptr = ctypes.c_void_p
-        self.lib.zcx_official_create.argtypes = [ctypes.POINTER(ptr), ctypes.c_int, ctypes.c_int]
-        self.lib.zcx_official_create.restype = ctypes.c_int
-        self.lib.zcx_official_launch.argtypes = [ptr, ptr, ptr, ptr]
-        self.lib.zcx_official_launch.restype = ctypes.c_int
-        self.lib.zcx_official_destroy.argtypes = [ptr]
-        self.lib.zcx_official_destroy.restype = ctypes.c_int
+        self.lib.bench_official_create.argtypes = [ctypes.POINTER(ptr), ctypes.c_int, ctypes.c_int]
+        self.lib.bench_official_create.restype = ctypes.c_int
+        self.lib.bench_official_launch.argtypes = [ptr, ptr, ptr, ptr]
+        self.lib.bench_official_launch.restype = ctypes.c_int
+        self.lib.bench_official_destroy.argtypes = [ptr]
+        self.lib.bench_official_destroy.restype = ctypes.c_int
         self.context = ptr()
-        check(self.lib.zcx_official_create(ctypes.byref(self.context), count, dtype))
+        check(self.lib.bench_official_create(ctypes.byref(self.context), count, dtype))
 
     def launch(self, x, output):
-        check(self.lib.zcx_official_launch(self.context, x.data_ptr(), output.data_ptr(), queue()))
+        check(self.lib.bench_official_launch(self.context, x.data_ptr(), output.data_ptr(), queue()))
 
     def close(self):
         if self.context:
-            check(self.lib.zcx_official_destroy(self.context))
+            check(self.lib.bench_official_destroy(self.context))
             self.context = ctypes.c_void_p()
 
 

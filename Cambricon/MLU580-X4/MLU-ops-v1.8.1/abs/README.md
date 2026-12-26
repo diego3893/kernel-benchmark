@@ -36,7 +36,7 @@ abs/
 
 ## 自实现与官方路径隔离
 
- `mlu_/kernel.mlu` 直接编写BANG C向量计算，通过 `__bang_abs` 编译器指令实现计算；不调用MLU-OPS或CNNL算子API。调用链为 `mlu_/adapter.py` → `unary_custom_runtime.py` → `custom.so::zcx_custom_launch` → `zcx_abs_vector` 。适配器采用DPS接口 `run(x, output)` ，没有官方实现回退。
+ `mlu_/kernel.mlu` 直接编写BANG C向量计算，通过 `__bang_abs` 编译器指令实现计算；不调用MLU-OPS或CNNL算子API。调用链为 `mlu_/adapter.py` → `unary_custom_runtime.py` → `custom.so::bench_custom_launch` → `bench_abs_vector` 。适配器采用DPS接口 `run(x, output)` ，没有官方实现回退。
 
 官方对照单独采用 `official_/adapter.py` → `unary_official_runtime.py` → `official.so` → `mluOpAbs` 。两条路径不共用算子动态库或官方句柄初始化；只有官方库编译时需要MLU-OPS头文件和链接库。公共CNRT流和张量校验不执行算子计算。
 
@@ -83,7 +83,7 @@ abs/
 在仓库根目录运行，脚本自动加载工作区环境。需要已有MLU-OPS v1.8.1源码及构建、CNToolkit、CNPerf，以及含torch、torch_mlu、PyYAML、safetensors的Python环境。现有服务器使用 `.venv-flaggems/bin/python` ，safetensors安装在工作区 `tools/trace-python` 中；可用 `BENCH_MIGRATION_PYTHON` 更换解释器。
 
 ```bash
-BENCH_WORKSPACE="$HOME/zcx-kernel-benchmark" bash Cambricon/MLU580-X4/MLU-ops-v1.8.1/run_migration.sh abs 0 your-new-run
+BENCH_WORKSPACE="$HOME/benchmark-workspace" bash Cambricon/MLU580-X4/MLU-ops-v1.8.1/run_migration.sh abs 0 your-new-run
 
 # 已有归档的离线验收：Python标准库即可，无需板卡
 python3 Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/test.py --verify \

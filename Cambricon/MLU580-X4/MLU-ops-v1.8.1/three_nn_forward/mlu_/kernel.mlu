@@ -1,7 +1,7 @@
 #include <bang.h>
 #include <cnrt.h>
 
-__mlu_global__ void zcx_three_nn_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int m, int n){
+__mlu_global__ void bench_three_nn_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int m, int n){
     for(int i=taskId; i<b*m; i+=taskDim){
         float best[3] = {3.4028234e38f, 3.4028234e38f, 3.4028234e38f};
         int ids[3] = {0, 0, 0};
@@ -30,8 +30,8 @@ __mlu_global__ void zcx_three_nn_forward(const float *x0, const float *x1, float
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_three_nn_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[12]);
+    bench_three_nn_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[12]);
     return (int)cnrtGetLastError();
 }

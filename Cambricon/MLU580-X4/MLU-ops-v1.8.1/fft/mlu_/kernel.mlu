@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdint.h>
 
-__mlu_global__ void zcx_fft(const float *x0, float *x1, int b, int n, float scale){
+__mlu_global__ void bench_fft(const float *x0, float *x1, int b, int n, float scale){
     // Direct real DFT baseline. Reduce the angle before evaluating sin and cos.
     int bins = n/2+1;
     for(int i=taskId; i<b*bins; i+=taskDim){
@@ -20,8 +20,8 @@ __mlu_global__ void zcx_fft(const float *x0, float *x1, int b, int n, float scal
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_fft<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], s[3], s[4], a[0]);
+    bench_fft<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], s[3], s[4], a[0]);
     return (int)cnrtGetLastError();
 }

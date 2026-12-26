@@ -2,7 +2,7 @@
 #include <cnrt.h>
 
 template<typename T>
-__mlu_global__ void zcx_lgamma(const T *x0, T *x1, int n){
+__mlu_global__ void bench_lgamma(const T *x0, T *x1, int n){
     __nram__ float x[2048];
     __nram__ float y[2048];
     __nram__ half tmp[2048];
@@ -40,12 +40,12 @@ __mlu_global__ void zcx_lgamma(const T *x0, T *x1, int n){
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
     if(s[1] == 1){
-        zcx_lgamma<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (half *)p[1], s[3]);
+        bench_lgamma<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (half *)p[1], s[3]);
     }else{
-        zcx_lgamma<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], s[3]);
+        bench_lgamma<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], s[3]);
     }
     return (int)cnrtGetLastError();
 }

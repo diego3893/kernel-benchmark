@@ -53,7 +53,7 @@ class MixedTests(unittest.TestCase):
             self.assertEqual(actual["output_shapes"], case["output_shapes"])
 
     def test_msda_native_abi_keeps_unused_forward_slots_and_queue(self):
-        for prefix in ("zcx_custom", "zcx_official"):
+        for prefix in ("bench_custom", "bench_official"):
             for role, op in enumerate(OPS[3:]):
                 calls = []
                 def create(*args):
@@ -189,8 +189,7 @@ class MixedTests(unittest.TestCase):
                 self.assertNotRegex(text, r"mluOp|cnnl|MLUOP|mixed_official|dcn_official|msda_official|official\.so")
             adapter = (ROOT / op / "mlu_/adapter.py").read_text(encoding="utf-8")
             self.assertIn("mixed_custom_runtime", adapter)
-        for name in ("dcn_custom.h", "msda_custom.h"):
-            text = (ROOT / name).read_text(encoding="utf-8")
+            text = (ROOT / op / "mlu_/kernel.mlu").read_text(encoding="utf-8")
             self.assertIn("__bang_matmul", text)
             self.assertIn("__wram__", text)
             self.assertNotRegex(text, r"mluOp|cnnl|MLUOP")
@@ -228,11 +227,11 @@ class MixedTests(unittest.TestCase):
             return {"traceEvents": [marker] + [{"name": name, "cat": "kernel", "ph": "X", "ts": i+1, "dur": 1}
                                                 for i, name in enumerate(names)]}
         valid_custom = {
-            "dcn_forward": ["zcx_dcn_gather", "zcx_dcn_matmul", "zcx_dcn_bias_add"],
-            "dcn_backward_data": ["zcx_dcn_zero", "zcx_dcn_matmul", "zcx_dcn_scatter"],
-            "dcn_backward_weight": ["zcx_dcn_gather", "zcx_dcn_matmul", "zcx_dcn_bwd_bias"],
-            "ms_deform_attn_forward": ["zcx_msda_gather", "zcx_msda_matmul"],
-            "ms_deform_attn_backward": ["zcx_msda_bwd_zero", "zcx_msda_bwd_gather", "zcx_msda_bwd_matmul", "zcx_msda_bwd_scatter"],
+            "dcn_forward": ["bench_dcn_gather", "bench_dcn_matmul", "bench_dcn_bias_add"],
+            "dcn_backward_data": ["bench_dcn_zero", "bench_dcn_matmul", "bench_dcn_scatter"],
+            "dcn_backward_weight": ["bench_dcn_gather", "bench_dcn_matmul", "bench_dcn_bwd_bias"],
+            "ms_deform_attn_forward": ["bench_msda_gather", "bench_msda_matmul"],
+            "ms_deform_attn_backward": ["bench_msda_bwd_zero", "bench_msda_bwd_gather", "bench_msda_bwd_matmul", "bench_msda_bwd_scatter"],
         }
         for op, names in valid_custom.items():
             self.assertEqual(set(mixed.collect_dispatch(document(names), "case", op, "custom", True)), set(names))

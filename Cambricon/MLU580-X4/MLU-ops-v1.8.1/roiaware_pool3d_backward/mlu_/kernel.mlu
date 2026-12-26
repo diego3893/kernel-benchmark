@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdint.h>
 
-__mlu_global__ void zcx_roiaware_pool3d_backward(const int *x0, const int *x1, const float *x2, float *x3, int n, int c, int cells, int limit, int avg){
+__mlu_global__ void bench_roiaware_pool3d_backward(const int *x0, const int *x1, const float *x2, float *x3, int n, int c, int cells, int limit, int avg){
     for(int ch=taskId; ch<c; ch+=taskDim){
         for(int j=0; j<n; ++j){
             x3[j*c+ch] = 0.0f;
@@ -20,8 +20,8 @@ __mlu_global__ void zcx_roiaware_pool3d_backward(const int *x0, const int *x1, c
     }
 }
 
-extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
     cnrtDim3_t dim = {128, 1, 1};
-    zcx_roiaware_pool3d_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((int *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[27], s[15], s[3]*s[4]*s[5]*s[6], s[7], (int)a[0]);
+    bench_roiaware_pool3d_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((int *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[27], s[15], s[3]*s[4]*s[5]*s[6], s[7], (int)a[0]);
     return (int)cnrtGetLastError();
 }
