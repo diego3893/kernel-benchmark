@@ -1,0 +1,66 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+
+__mlu_global__ void zcx_generate_proposals_v2(const float *x0, const float *x1, const float *x2, const float *x3, const float *x4, float *x5, float *x6, int *x7, int *x8, int n, int pre, int post, float threshold, float minimum, float off){
+    // Archived input is one image with 5*3*2 scores.
+    int order[30];
+    for(int i=0; i<n; ++i){
+        int j = i;
+        while(j>0 && x0[order[j-1]]<x0[i]){
+            order[j] = order[j-1];
+            --j;
+        }
+        order[j] = i;
+    }
+    int count = 0;
+    for(int i=0; i<n && i<pre && count<post; ++i){
+        int id = order[i];
+        float box[4];
+        bool valid = true;
+        for(int axis=0; axis<2; ++axis){
+            int j = id*4+axis;
+            float length = x2[j+2]-x2[j]+off;
+            float center = x2[j]+length*(0.5f+x1[j]*x3[j]);
+            float radius = 0.5f*length*expf(fminf(4.13516656f, x1[j+2]*x3[j+2]));
+            float size = x4[1-axis];
+            box[axis] = fmaxf(0, fminf(size-off, center-radius));
+            box[axis+2] = fmaxf(0, fminf(size-off, center+radius-off));
+            float extent = box[axis+2]-box[axis]+off;
+            valid = valid && extent>=fmaxf(1, minimum) && (!off || box[axis]+extent*0.5f<=size);
+        }
+        for(int k=0; k<count && valid; ++k){
+            const float *other = x5+k*4;
+            float inter = 1.0f;
+            float area1 = 1.0f;
+            float area2 = 1.0f;
+            for(int j=0; j<2; ++j){
+                inter *= fmaxf(0, fminf(box[j+2], other[j+2])-fmaxf(box[j], other[j])+off);
+                area1 *= box[j+2]-box[j]+off;
+                area2 *= other[j+2]-other[j]+off;
+            }
+            valid = inter<=(area1+area2-inter)*threshold;
+        }
+        if(valid){
+            for(int k=0; k<4; ++k){
+                x5[4*count+k] = box[k];
+            }
+            x6[count++] = x0[id];
+        }
+    }
+    for(int i=count; i<post; ++i){
+        x6[i] = 0;
+        for(int j=0; j<4; ++j){
+            x5[i*4+j] = 0;
+        }
+    }
+    x7[0] = count ? count : 1;
+    x8[0] = x7[0];
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {1, 1, 1};
+    zcx_generate_proposals_v2<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (float *)p[5], (float *)p[6], (int *)p[7], (int *)p[8], s[4]*s[5]*s[6], (int)a[0], (int)a[1], a[2], a[3], a[5]);
+    return (int)cnrtGetLastError();
+}

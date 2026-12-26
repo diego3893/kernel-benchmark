@@ -1,0 +1,68 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+__mlu_func__ bool before(float x, float y, float u, float v){
+    if(fabsf(x-u)<1e-8f && fabsf(y-v)<1e-8f){
+        return false;
+    }
+    float diff = fabsf(x)*x/(x*x+y*y+1e-8f)-fabsf(u)*u/(u*u+v*v+1e-8f);
+    return (y>0 && v<0) || (y>0 && v>0 && diff>1e-8f) || (y<0 && v<0 && diff<1e-8f);
+}
+
+__mlu_global__ void zcx_diff_iou_rotated_sort_vertices_forward(const float *x0, const bool *x1, const int *x2, int *x3, int n, int m){
+    for(int i=taskId; i<n; i+=taskDim){
+        int *dst = x3+i*9;
+        int pad = 0;
+        int count = x2[i];
+        for(int j=8; j<m; ++j){
+            if(!x1[i*m+j]){
+                pad = j;
+                break;
+            }
+        }
+        for(int k=0; k<9; ++k){
+            dst[k] = pad;
+        }
+        if(count<3 || count>8){
+            continue;
+        }
+        const float *v = x0+i*m*2;
+        for(int k=0; k<count; ++k){
+            float bx = 1.0f;
+            float by = -1e-8f;
+            int selected = 0;
+            for(int j=0; j<m; ++j){
+                float x = v[2*j];
+                float y = v[2*j+1];
+                if(x1[i*m+j] && before(x, y, bx, by) && (k==0 || before(v[2*dst[k-1]], v[2*dst[k-1]+1], x, y))){
+                    bx = x;
+                    by = y;
+                    selected = j;
+                }
+            }
+            dst[k] = selected;
+        }
+        dst[count] = dst[0];
+        if(count == 8){
+            int matches = 0;
+            for(int j=0; j<4; ++j){
+                for(int k=4; k<8; ++k){
+                    matches += dst[j]==dst[k];
+                }
+            }
+            if(matches == 4){
+                dst[4] = dst[0];
+                for(int j=5; j<9; ++j){
+                    dst[j] = pad;
+                }
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_diff_iou_rotated_sort_vertices_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (bool *)p[1], (int *)p[2], (int *)p[3], s[3]*s[4], s[5]);
+    return (int)cnrtGetLastError();
+}

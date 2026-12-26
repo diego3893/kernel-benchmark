@@ -1,0 +1,20 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+#include "../../case_polygon.h"
+
+__mlu_global__ void zcx_box_iou_rotated(const float *x0, const float *x1, float *x2, int m, int n, int mode, int aligned){
+    int count = aligned ? m : m*n;
+    for(int i=taskId; i<count; i+=taskDim){
+        int a = aligned ? i : i/n;
+        int b = aligned ? i : i%n;
+        x2[i] = overlap(x0+a*5, x1+b*5, 5, mode);
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_box_iou_rotated<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[11], (int)a[0], (int)a[1]);
+    return (int)cnrtGetLastError();
+}

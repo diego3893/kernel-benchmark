@@ -1,0 +1,22 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+
+__mlu_global__ void zcx_bbox_overlaps(const float *x0, const float *x1, float *x2, int m, int n, int mode, float offset){
+    for(int i=taskId; i<m*n; i+=taskDim){
+        const float *l = x0+i/n*4;
+        const float *r = x1+i%n*4;
+        float w = fminf(l[2], r[2])-fmaxf(l[0], r[0])+offset;
+        float h = fminf(l[3], r[3])-fmaxf(l[1], r[1])+offset;
+        float inter = fmaxf(w, 0.0f)*fmaxf(h, 0.0f);
+        float a = (l[2]-l[0]+offset)*(l[3]-l[1]+offset);
+        float b = (r[2]-r[0]+offset)*(r[3]-r[1]+offset);
+        x2[i] = inter/fmaxf(mode ? a : a+b-inter, offset);
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_bbox_overlaps<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[11], (int)a[0], a[2]);
+    return (int)cnrtGetLastError();
+}
