@@ -275,8 +275,10 @@ def run_pending(pending, args, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", choices=PLATFORMS, required=True)
-    parser.add_argument("--format", choices=("legacy", "flashinfer"), default="legacy",
-                        help="flashinfer selects migrated per-op MLU suites (official and custom implementations)")
+    parser.add_argument("--format", choices=("legacy", "flashinfer", "active"), default="legacy",
+                        help="active: auto-select idle MLU cards and profile all migrated official/custom kernels")
+    parser.add_argument("--idle-timeout", type=int, default=1800, help="Active mode: seconds to wait without a free card")
+    parser.add_argument("--resume", action="store_true", help="Active mode: retry unfinished operators in --run-id")
     parser.add_argument("--devices", type=int, nargs="+", help="Physical card IDs; MLU jobs share these cards")
     parser.add_argument("--replicate-mlu", action="store_true",
                         help="Run every MLU-OPS operator on each specified card sequentially")
@@ -291,6 +293,8 @@ def main():
     parser.add_argument("--trace-run", type=Path,
                         help="With --trace-only, finish traces for one existing MLU-OPS run directory without retiming")
     args = parser.parse_args()
+    if args.resume and args.format != "active":
+        parser.error("--resume requires --format active")
     if args.format == "flashinfer" and (args.platform != "mlu580-x4" or args.trace_only or args.replicate_mlu):
         parser.error("--format flashinfer requires MLU580-X4; trace recovery/replication use the legacy entry")
     if args.trace_probe and not args.trace_only:
@@ -301,6 +305,14 @@ def main():
         parser.error("Supply distinct, nonnegative physical card IDs")
     if args.platform == "mlu580-x4" and args.devices and any(card > 7 for card in args.devices):
         parser.error("MLU580-X4 physical card IDs must be within 0–7")
+    if args.format == "active":
+        if args.platform != "mlu580-x4" or args.trace_only or args.replicate_mlu:
+            parser.error("active requires MLU580-X4 without replication or trace-only")
+        if args.idle_timeout < 1 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.run_id):
+            parser.error("Invalid idle timeout or run ID")
+        sys.path.insert(0, str(MLUOPS))
+        from active_pool import schedule
+        return schedule(args)
     if args.trace_only:
         if args.platform != "mlu580-x4" or not args.devices:
             parser.error("--trace-only requires --platform mlu580-x4 and --devices")
