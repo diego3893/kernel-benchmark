@@ -67,9 +67,9 @@ def complete(folder):
 
 def schedule(args):
     ports = set(json.loads((ROOT/"local_ports.json").read_text())["operators"])
-    previous = {p.parent.name for p in ROOT.glob("*/migration.json")}
-    names = ports | previous
-    if names != {p.parent.name for p in ROOT.glob("*/cases.json")} or ports & previous:
+    yaml_ops = {p.parent.name for p in ROOT.glob("*/cases.yaml")}
+    names = ports | yaml_ops
+    if names != {p.parent.name for p in ROOT.glob("*/cases.json")} or ports & yaml_ops:
         raise ValueError("Migration manifests disagree with operator directories")
     selected = set(args.operator or ["mluops/"+op for op in names])
     unknown = selected - {"mluops/"+op for op in names}
