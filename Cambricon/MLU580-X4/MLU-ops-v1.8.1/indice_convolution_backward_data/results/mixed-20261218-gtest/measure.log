@@ -4,7 +4,7 @@ Physical card 1 batch-03 at 16:31:51 UTC operator=indice_convolution_backward_da
 Physical card 1 batch-04 at 16:31:54 UTC operator=indice_convolution_backward_data
 Physical card 1 batch-05 at 16:31:56 UTC operator=indice_convolution_backward_data
 {"cases": 12, "physical_cards": ["1"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"indice_convolution_backward_data": 12}, "labels_with_kernel_trace": 0}
-Results: /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_data/results/mixed-20261218-gtest
+Results: /home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_data/results/mixed-20261218-gtest
 TRACED indice_convolution_backward_data/prediction_indice_convolution_backward_data_00_185291e1 card=1 kernels=5
 TRACED indice_convolution_backward_data/prediction_indice_convolution_backward_data_01_f10da9ec card=1 kernels=5
 TRACED indice_convolution_backward_data/prediction_indice_convolution_backward_data_02_1b704e6f card=1 kernels=5
@@ -19,12 +19,12 @@ TRACED indice_convolution_backward_data/prediction_indice_convolution_backward_d
 TRACED indice_convolution_backward_data/prediction_indice_convolution_backward_data_11_0fde1f9c card=1 kernels=5
 Run traces complete. Original timing files and published indices were preserved.
 Traceback (most recent call last):
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_data/test.py", line 6, in <module>
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/indice_convolution_backward_data/test.py", line 6, in <module>
     raise SystemExit(main(Path(__file__).resolve().parent))
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sparse_migration.py", line 317, in main
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sparse_migration.py", line 317, in main
     return evaluate(operator,args)
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sparse_migration.py", line 220, in evaluate
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sparse_migration.py", line 220, in evaluate
     monitor.check()
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 76, in check
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 76, in check
     raise ValueError("Device monitor rejected the run: " + "; ".join(self.errors[:3]))
 ValueError: Device monitor rejected the run: Foreign processes on card 1: [43870]; Foreign processes on card 1: [44923]; Foreign processes on card 1: [46014]

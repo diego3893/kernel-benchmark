@@ -4,7 +4,7 @@ Physical card 0 batch-03 at 15:07:46 UTC operator=abs
 Physical card 0 batch-04 at 15:07:47 UTC operator=abs
 Physical card 0 batch-05 at 15:07:48 UTC operator=abs
 {"cases": 15, "physical_cards": ["0"], "observations": 75, "valid_labels": 15, "excluded_labels": 0, "valid_by_operator": {"abs": 15}, "labels_with_kernel_trace": 0}
-Results: /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/results/migration-20261217-gtest
+Results: /home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/results/migration-20261217-gtest
 TRACED abs/abs_fp32_n257 card=0 kernels=1
 TRACED abs/abs_fp32_n4096 card=0 kernels=1
 TRACED abs/abs_fp32_n16384 card=0 kernels=1
@@ -52,10 +52,10 @@ PASSED abs/abs_fp16_n1048576 custom: 27.5900 us
 PASSED abs/abs_fp16_n1048579 official: 6.8100 us
 PASSED abs/abs_fp16_n1048579 custom: 27.4100 us
 Traceback (most recent call last):
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/test.py", line 9, in <module>
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/abs/test.py", line 9, in <module>
     raise SystemExit(main(Path(__file__).resolve().parent))
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 414, in main
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 414, in main
     return evaluate(operator, args)
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 292, in evaluate
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 292, in evaluate
     raise ValueError(f"Missing unique trace range: {marker}")
 ValueError: Missing unique trace range: migration:abs_fp32_n257:official

@@ -9,14 +9,14 @@ START mlu580-x4 mluops/dcn_forward cards=2
 START mlu580-x4 mluops/ms_deform_attn_backward cards=3
 START mlu580-x4 mluops/ms_deform_attn_forward cards=4
 Traceback (most recent call last):
-  File "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/ms_deform_attn_forward/test.py", line 6, in <module>
+  File "/home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/ms_deform_attn_forward/test.py", line 6, in <module>
     raise SystemExit(main(Path(__file__).resolve().parent))
-  File "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/mixed_migration.py", line 677, in main
+  File "/home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/mixed_migration.py", line 677, in main
     return evaluate(operator, args)
-  File "/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/mixed_migration.py", line 398, in evaluate
+  File "/home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/mixed_migration.py", line 398, in evaluate
     if digest(original) != case["case_sha256"]:
 KeyError: 'case_sha256'
-FAILED mluops/ms_deform_attn_forward cards=4: Command '['bash', '/home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/run_migration.sh', 'ms_deform_attn_forward', '4', 'mixed-review-20261220-v1']' returned non-zero exit status 1.
+FAILED mluops/ms_deform_attn_forward cards=4: Command '['bash', '/home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/run_migration.sh', 'ms_deform_attn_forward', '4', 'mixed-review-20261220-v1']' returned non-zero exit status 1.
 Physical card 0 batch-01 at 12:19:42 UTC operator=dcn_backward_data
 Physical card 2 batch-01 at 12:19:42 UTC operator=dcn_forward
 Physical card 1 batch-01 at 12:19:43 UTC operator=dcn_backward_weight
@@ -37,14 +37,14 @@ Physical card 3 batch-05 at 12:19:52 UTC operator=ms_deform_attn_backward
 Physical card 0 batch-04 at 12:19:52 UTC operator=dcn_backward_data
 Physical card 1 batch-05 at 12:19:52 UTC operator=dcn_backward_weight
 {"cases": 12, "physical_cards": ["3"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"ms_deform_attn_backward": 12}, "labels_with_kernel_trace": 0}
-Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/ms_deform_attn_backward/results/mixed-review-20261220-v1-gtest
+Results: /home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/ms_deform_attn_backward/results/mixed-review-20261220-v1-gtest
 {"cases": 12, "physical_cards": ["2"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"dcn_forward": 12}, "labels_with_kernel_trace": 0}
-Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_forward/results/mixed-review-20261220-v1-gtest
+Results: /home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_forward/results/mixed-review-20261220-v1-gtest
 {"cases": 12, "physical_cards": ["1"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"dcn_backward_weight": 12}, "labels_with_kernel_trace": 0}
-Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_weight/results/mixed-review-20261220-v1-gtest
+Results: /home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_weight/results/mixed-review-20261220-v1-gtest
 Physical card 0 batch-05 at 12:19:54 UTC operator=dcn_backward_data
 {"cases": 12, "physical_cards": ["0"], "observations": 60, "valid_labels": 12, "excluded_labels": 0, "valid_by_operator": {"dcn_backward_data": 12}, "labels_with_kernel_trace": 0}
-Results: /home/i_kelei/zcx-kernel-benchmark/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_data/results/mixed-review-20261220-v1-gtest
+Results: /home/i_kelei/benchmark-workspace/mixed-review-20261220/Cambricon/MLU580-X4/MLU-ops-v1.8.1/dcn_backward_data/results/mixed-review-20261220-v1-gtest
 TRACED dcn_forward/prediction_dcn_forward_00_5a393cf7 card=2 kernels=2
 TRACED ms_deform_attn_backward/prediction_ms_deform_attn_backward_00_4c7c3a4d card=3 kernels=2
 TRACED dcn_backward_weight/prediction_dcn_backward_weight_00_0c056b24 card=1 kernels=3

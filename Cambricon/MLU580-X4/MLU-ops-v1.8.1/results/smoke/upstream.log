@@ -1,9 +1,9 @@
 Note: Google Test filter = *abs/*:*sqrt/*:*nms_rotated/*:*ms_deform_attn_forward/*
 [==========] Running 9 test cases from 4 test suites.
 [----------] Global test environment set-up.
-[2026-12-07 06:24:15.398944][MLU-OPS][WARNING][21051][Card:0]: mluOpInternalGetCommitId not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:327  pid:21051]
+[2026-12-07 06:24:15.398944][MLU-OPS][WARNING][21051][Card:0]: mluOpInternalGetCommitId not found, use fallback method  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:327  pid:21051]
 fatal: not a git repository (or any of the parent directories): .git
-[2026-12-07 06:24:15.400759][MLU-OPS][WARNING][21051][Card:0]: mluOpInternalGetBranchInfo not found, use fallback method  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:290  pid:21051]
+[2026-12-07 06:24:15.400759][MLU-OPS][WARNING][21051][Card:0]: mluOpInternalGetBranchInfo not found, use fallback method  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/gtest/test_env.cpp:290  pid:21051]
 fatal: not a git repository (or any of the parent directories): .git
 fatal: not a git repository (or any of the parent directories): .git
 [date                   ]: 2026_12_07_14_24_15
@@ -19,8 +19,8 @@ fatal: not a git repository (or any of the parent directories): .git
 [repeat_count           ]: 30
 [----------] 6 tests from abs/TestSuite
 [ RUN      ] abs/TestSuite.mluOp/0
-[2026-12-07 06:24:15.665238][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:15.665283][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:15.665238][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:15.665283][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 3 (us)
 [MLU Hardware Time CV          ]: 0
 [Average MLU Interface Time    ]: 3.76175 (us)
@@ -40,11 +40,11 @@ fatal: not a git repository (or any of the parent directories): .git
 [output]
 DIFF1: 1.242373e-08
 DIFF2: 3.207129e-08
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_4_complex.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_4_complex.prototxt
 [       OK ] abs/TestSuite.mluOp/0 (316 ms)
 [ RUN      ] abs/TestSuite.mluOp/1
-[2026-12-07 06:24:16.293238][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.293354][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.293238][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.293354][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 3 (us)
 [MLU Hardware Time CV          ]: 0
 [Average MLU Interface Time    ]: 7.60625 (us)
@@ -64,11 +64,11 @@ DIFF2: 3.207129e-08
 [output]
 DIFF1: 1.242373e-08
 DIFF2: 3.207129e-08
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_5_complex_with_stride.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_5_complex_with_stride.prototxt
 [       OK ] abs/TestSuite.mluOp/1 (6 ms)
 [ RUN      ] abs/TestSuite.mluOp/2
-[2026-12-07 06:24:16.298354][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.298387][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.298354][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.298387][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 33 (us)
 [MLU Hardware Time CV          ]: 0.00782421
 [Average MLU Interface Time    ]: 8.69575 (us)
@@ -88,11 +88,11 @@ DIFF2: 3.207129e-08
 [output]
 DIFF1: 0.000000e+00
 DIFF2: 0.000000e+00
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_2_with_stride.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_2_with_stride.prototxt
 [       OK ] abs/TestSuite.mluOp/2 (4 ms)
 [ RUN      ] abs/TestSuite.mluOp/3
-[2026-12-07 06:24:16.302276][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.302308][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.302276][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.302308][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 2 (us)
 [MLU Hardware Time CV          ]: 0
 [Average MLU Interface Time    ]: 8.5085 (us)
@@ -112,11 +112,11 @@ DIFF2: 0.000000e+00
 [output]
 DIFF1: 0.000000e+00
 DIFF2: 0.000000e+00
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_1_with_stride.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_1_with_stride.prototxt
 [       OK ] abs/TestSuite.mluOp/3 (3 ms)
 [ RUN      ] abs/TestSuite.mluOp/4
-[2026-12-07 06:24:16.305428][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.305460][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.305428][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.305460][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 2 (us)
 [MLU Hardware Time CV          ]: 0
 [Average MLU Interface Time    ]: 3.1865 (us)
@@ -136,11 +136,11 @@ DIFF2: 0.000000e+00
 [output]
 DIFF1: 0.000000e+00
 DIFF2: 0.000000e+00
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_0.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_0.prototxt
 [       OK ] abs/TestSuite.mluOp/4 (2 ms)
 [ RUN      ] abs/TestSuite.mluOp/5
-[2026-12-07 06:24:16.307850][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.307878][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.307850][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.307878][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 17.0333 (us)
 [MLU Hardware Time CV          ]: 0.0105385
 [Average MLU Interface Time    ]: 11.6543 (us)
@@ -160,14 +160,14 @@ DIFF2: 0.000000e+00
 [output]
 DIFF1: 0.000000e+00
 DIFF2: 0.000000e+00
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_3_with_stride.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/abs/test_case/case_3_with_stride.prototxt
 [       OK ] abs/TestSuite.mluOp/5 (3 ms)
 [----------] 6 tests from abs/TestSuite (649 ms total)
 
 [----------] 1 test from sqrt/TestSuite
 [ RUN      ] sqrt/TestSuite.mluOp/0
-[2026-12-07 06:24:16.311284][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.311315][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.311284][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.311315][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 2 (us)
 [MLU Hardware Time CV          ]: 0
 [Average MLU Interface Time    ]: 3.5505 (us)
@@ -187,14 +187,14 @@ DIFF2: 0.000000e+00
 [output]
 DIFF1: 5.654526e-09
 DIFF2: 2.334531e-08
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/test_case/case_0.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/sqrt/test_case/case_0.prototxt
 [       OK ] sqrt/TestSuite.mluOp/0 (6 ms)
 [----------] 1 test from sqrt/TestSuite (6 ms total)
 
 [----------] 1 test from nms_rotated/TestSuite
 [ RUN      ] nms_rotated/TestSuite.mluOp/0
-[2026-12-07 06:24:16.318292][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.318326][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.318292][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.318326][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 2312.4 (us)
 [MLU Hardware Time CV          ]: 0.000211857
 [Average MLU Interface Time    ]: 4.54325 (us)
@@ -215,14 +215,14 @@ DIFF2: 2.334531e-08
 DIFF3: 0.000000e+00
 [output2]
 DIFF3: 0.000000e+00
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/test_case/case_0.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/nms_rotated/test_case/case_0.prototxt
 [       OK ] nms_rotated/TestSuite.mluOp/0 (76 ms)
 [----------] 1 test from nms_rotated/TestSuite (76 ms total)
 
 [----------] 1 test from ms_deform_attn_forward/TestSuite
 [ RUN      ] ms_deform_attn_forward/TestSuite.mluOp/0
-[2026-12-07 06:24:16.394575][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
-[2026-12-07 06:24:16.394610][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.394575][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
+[2026-12-07 06:24:16.394610][MLU-OPS][ERROR][21051][Card:0]: MLUOPGTEST: readFileByLine failed on file ../../test/mlu_op_gtest/pb_gtest/gtest_config/internal_test_list  [ /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/tools.cpp:830  pid:21051]
 [Average MLU Hardware Time     ]: 4.03333 (us)
 [MLU Hardware Time CV          ]: 0.0445055
 [Average MLU Interface Time    ]: 2.97775 (us)
@@ -242,7 +242,7 @@ DIFF3: 0.000000e+00
 [data_col]
 DIFF1: 0.000000e+00
 DIFF2: 0.000000e+00
-[^      OK ] /home/i_kelei/zcx-kernel-benchmark/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/test_case/case_0.prototxt
+[^      OK ] /home/i_kelei/benchmark-workspace/mlu-ops-v1.8.1/test/mlu_op_gtest/pb_gtest/src/zoo/ms_deform_attn_forward/test_case/case_0.prototxt
 [       OK ] ms_deform_attn_forward/TestSuite.mluOp/0 (2 ms)
 [----------] 1 test from ms_deform_attn_forward/TestSuite (2 ms total)
 

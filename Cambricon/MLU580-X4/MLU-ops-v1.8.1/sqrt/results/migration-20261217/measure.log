@@ -4,7 +4,7 @@ Physical card 1 batch-03 at 15:07:47 UTC operator=sqrt
 Physical card 1 batch-04 at 15:07:49 UTC operator=sqrt
 Physical card 1 batch-05 at 15:07:51 UTC operator=sqrt
 {"cases": 16, "physical_cards": ["1"], "observations": 80, "valid_labels": 16, "excluded_labels": 0, "valid_by_operator": {"sqrt": 16}, "labels_with_kernel_trace": 0}
-Results: /home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/results/migration-20261217-gtest
+Results: /home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/results/migration-20261217-gtest
 TRACED sqrt/sqrt_fp32_n257 card=1 kernels=1
 TRACED sqrt/sqrt_fp32_n4096 card=1 kernels=1
 TRACED sqrt/sqrt_fp32_n16384 card=1 kernels=1
@@ -55,10 +55,10 @@ PASSED sqrt/sqrt_fp16_n1048579 custom: 29.9900 us
 PASSED sqrt/sqrt_fp16_n4194304 official: 24.5000 us
 PASSED sqrt/sqrt_fp16_n4194304 custom: 82.5100 us
 Traceback (most recent call last):
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/test.py", line 9, in <module>
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/sqrt/test.py", line 9, in <module>
     raise SystemExit(main(Path(__file__).resolve().parent))
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 414, in main
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 414, in main
     return evaluate(operator, args)
-  File "/home/i_kelei/zcx-kernel-benchmark/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 292, in evaluate
+  File "/home/i_kelei/benchmark-workspace/kernel-benchmark/Cambricon/MLU580-X4/MLU-ops-v1.8.1/migration.py", line 292, in evaluate
     raise ValueError(f"Missing unique trace range: {marker}")
 ValueError: Missing unique trace range: migration:sqrt_fp32_n257:official

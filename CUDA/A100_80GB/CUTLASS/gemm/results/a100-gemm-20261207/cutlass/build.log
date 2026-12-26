@@ -43,10 +43,10 @@ Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
 -- cuBLAS: /usr/local/cuda-12.6/lib64/libcublas.so
 -- cuBLAS: /usr/local/cuda-12.6/include
 -- Configuring cuBLAS ... done.
--- Completed generation of library instances. See /home/i_kelei/zcx-cuda-benchmark/build/cutlass-sm80/tools/library/library_instance_generation.log for more information.
+-- Completed generation of library instances. See /home/i_kelei/cuda-workspace/build/cutlass-sm80/tools/library/library_instance_generation.log for more information.
 -- Configuring done
 -- Generating done
--- Build files have been written to: /home/i_kelei/zcx-cuda-benchmark/build/cutlass-sm80
+-- Build files have been written to: /home/i_kelei/cuda-workspace/build/cutlass-sm80
 [0/2] Re-checking globbed directories...
 [1/96] Building CXX object tools/library/CMakeFiles/cutlass_library_objs.dir/src/manifest.cpp.o
 [2/96] Building CUDA object tools/library/CMakeFiles/cutlass_library_gemm_sm80_s16816gemm_bf16_objs.dir/generated/gemm/80/s16816gemm_bf16/all_sm80_s16816gemm_bf16_gemm_operations.cu.o
@@ -143,731 +143,731 @@ Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
 [93/96] Building CUDA object tools/library/CMakeFiles/cutlass_library_objs.dir/src/reference/gemm_fp_mixed_input.cu.o
 [94/96] Linking CXX shared library tools/library/libcutlass.so
 [95/96] Building CUDA object tools/profiler/CMakeFiles/cutlass_profiler.dir/src/device_allocation.cu.o
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::int2b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int2b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::int2b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::int2b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int2b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::int2b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::int2b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::int2b_t>]" at line 422
             instantiation of "void cutlass::reference::device::BlockFillRandomGaussian(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, cudaStream_t) [with Element=cutlass::int2b_t]" at line 1842
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int2b_t]" at line 676 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int2b_t]" at line 676 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
 Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::int2b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int2b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::int2b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::int2b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int2b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::int2b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::int2b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::int2b_t>]" at line 820
             instantiation of "void cutlass::reference::device::BlockFillRandomUniform(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, double, cudaStream_t) [with Element=cutlass::int2b_t]" at line 1853
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int2b_t]" at line 676 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int2b_t]" at line 676 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::int4b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int4b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::int4b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::int4b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int4b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::int4b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::int4b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::int4b_t>]" at line 422
             instantiation of "void cutlass::reference::device::BlockFillRandomGaussian(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, cudaStream_t) [with Element=cutlass::int4b_t]" at line 1842
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int4b_t]" at line 684 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int4b_t]" at line 684 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=true, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::int4b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int4b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::int4b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::int4b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::int4b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::int4b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::int4b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::int4b_t>]" at line 820
             instantiation of "void cutlass::reference::device::BlockFillRandomUniform(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, double, cudaStream_t) [with Element=cutlass::int4b_t]" at line 1853
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int4b_t]" at line 684 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::int4b_t]" at line 684 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=1, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=1, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::uint1b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint1b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint1b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::uint1b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint1b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint1b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::uint1b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint1b_t>]" at line 422
             instantiation of "void cutlass::reference::device::BlockFillRandomGaussian(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, cudaStream_t) [with Element=cutlass::uint1b_t]" at line 1842
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint1b_t]" at line 724 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint1b_t]" at line 724 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=1, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=1, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::uint1b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint1b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint1b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::uint1b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint1b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint1b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::uint1b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint1b_t>]" at line 820
             instantiation of "void cutlass::reference::device::BlockFillRandomUniform(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, double, cudaStream_t) [with Element=cutlass::uint1b_t]" at line 1853
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint1b_t]" at line 724 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint1b_t]" at line 724 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::uint2b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint2b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint2b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::uint2b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint2b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint2b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::uint2b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint2b_t>]" at line 422
             instantiation of "void cutlass::reference::device::BlockFillRandomGaussian(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, cudaStream_t) [with Element=cutlass::uint2b_t]" at line 1842
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint2b_t]" at line 732 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint2b_t]" at line 732 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=2, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::uint2b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint2b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint2b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::uint2b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint2b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint2b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::uint2b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint2b_t>]" at line 820
             instantiation of "void cutlass::reference::device::BlockFillRandomUniform(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, double, cudaStream_t) [with Element=cutlass::uint2b_t]" at line 1853
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint2b_t]" at line 732 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint2b_t]" at line 732 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(185): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::uint4b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint4b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint4b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomGaussianFunc<Element>::operator()() [with Element=cutlass::uint4b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint4b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint4b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::uint4b_t, Func=cutlass::reference::device::detail::RandomGaussianFunc<cutlass::uint4b_t>]" at line 422
             instantiation of "void cutlass::reference::device::BlockFillRandomGaussian(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, cudaStream_t) [with Element=cutlass::uint4b_t]" at line 1842
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint4b_t]" at line 740 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint4b_t]" at line 740 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h(544): warning #1444-D: function "cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with Bits=4, Signed=false, T=double, Enable=void]" was declared deprecated ("Implicit conversion is deprecated; please use explicit construction instead")
       if (params.exclude_zero >=0 && result == Element(0.0)) {
                                                ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h(78): note #3287-D: because of a "deprecated" attribute
     [[deprecated("Implicit conversion is deprecated; please use explicit construction instead")]]
       ^
           detected during:
-            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::uint4b_t]" at line 149 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
-            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint4b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint4b_t>]" at line 121 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
+            instantiation of "Element cutlass::reference::device::detail::RandomUniformFunc<Element>::operator()() [with Element=cutlass::uint4b_t]" at line 149 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/kernel/tensor_foreach.h
+            instantiation of "void cutlass::reference::device::kernel::BlockForEach<Element,Func>(Element *, size_t, Func::Params) [with Element=cutlass::uint4b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint4b_t>]" at line 121 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_foreach.h
             instantiation of "cutlass::reference::device::BlockForEach<Element, Func>::BlockForEach(Element *, size_t, Func::Params, int, int, cudaStream_t) [with Element=cutlass::uint4b_t, Func=cutlass::reference::device::detail::RandomUniformFunc<cutlass::uint4b_t>]" at line 820
             instantiation of "void cutlass::reference::device::BlockFillRandomUniform(Element *, size_t, uint64_t, cutlass::RealType<Element>::Type, cutlass::RealType<Element>::Type, int, double, cudaStream_t) [with Element=cutlass::uint4b_t]" at line 1853
-            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint4b_t]" at line 740 of /home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu
+            instantiation of "void cutlass::reference::device::BlockFillRandom(Element *, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element=cutlass::uint4b_t]" at line 740 of /home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu
 
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::initialize_sequential_device(cutlass::Distribution)’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1208:175: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::initialize_sequential_device(cutlass::Distribution)’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1208:175: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1208 |     cutlass::reference::device::BlockFillSequential<int2b_t>(
       |                                                                                                                                                                               ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1208:223: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1208:223: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1208 |     cutlass::reference::device::BlockFillSequential<int2b_t>(
       |                                                                                                                                                                                                                               ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1216:175: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1216:175: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1216 |     cutlass::reference::device::BlockFillSequential<int4b_t>(
       |                                                                                                                                                                               ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1216:223: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1216:223: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1216 |     cutlass::reference::device::BlockFillSequential<int4b_t>(
       |                                                                                                                                                                                                                               ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1256:178: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1256:178: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1256 |     cutlass::reference::device::BlockFillSequential<uint1b_t>(
       |                                                                                                                                                                                  ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1256:227: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1256:227: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1256 |     cutlass::reference::device::BlockFillSequential<uint1b_t>(
       |                                                                                                                                                                                                                                   ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1264:178: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1264:178: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1264 |     cutlass::reference::device::BlockFillSequential<uint2b_t>(
       |                                                                                                                                                                                  ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1264:227: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1264:227: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1264 |     cutlass::reference::device::BlockFillSequential<uint2b_t>(
       |                                                                                                                                                                                                                                   ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1272:178: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1272:178: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1272 |     cutlass::reference::device::BlockFillSequential<uint4b_t>(
       |                                                                                                                                                                                  ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1272:227: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1272:227: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1272 |     cutlass::reference::device::BlockFillSequential<uint4b_t>(
       |                                                                                                                                                                                                                                   ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::initialize_sequential_host(cutlass::Distribution)’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1480:181: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::initialize_sequential_host(cutlass::Distribution)’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1480:181: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1480 |     cutlass::reference::host::BlockFillSequential<int2b_t>(
       |                                                                                                                                                                                     ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1480:229: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1480:229: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1480 |     cutlass::reference::host::BlockFillSequential<int2b_t>(
       |                                                                                                                                                                                                                                     ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1488:181: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1488:181: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1488 |     cutlass::reference::host::BlockFillSequential<int4b_t>(
       |                                                                                                                                                                                     ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1488:229: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1488:229: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1488 |     cutlass::reference::host::BlockFillSequential<int4b_t>(
       |                                                                                                                                                                                                                                     ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1528:184: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1528:184: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1528 |     cutlass::reference::host::BlockFillSequential<uint1b_t>(
       |                                                                                                                                                                                        ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1528:233: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1528:233: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1528 |     cutlass::reference::host::BlockFillSequential<uint1b_t>(
       |                                                                                                                                                                                                                                         ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1536:184: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1536:184: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1536 |     cutlass::reference::host::BlockFillSequential<uint2b_t>(
       |                                                                                                                                                                                        ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1536:233: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1536:233: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1536 |     cutlass::reference::host::BlockFillSequential<uint2b_t>(
       |                                                                                                                                                                                                                                         ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1544:184: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1544:184: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1544 |     cutlass::reference::host::BlockFillSequential<uint4b_t>(
       |                                                                                                                                                                                        ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1544:233: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1544:233: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1544 |     cutlass::reference::host::BlockFillSequential<uint4b_t>(
       |                                                                                                                                                                                                                                         ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu: In static member function ‘static bool cutlass::profiler::DeviceAllocation::block_compare_relatively_equal(cutlass::library::NumericTypeID, const void*, const void*, size_t, double, double)’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1958:210: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu: In static member function ‘static bool cutlass::profiler::DeviceAllocation::block_compare_relatively_equal(cutlass::library::NumericTypeID, const void*, const void*, size_t, double, double)’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1958:210: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1958 |     return reference::device::BlockCompareRelativelyEqual<int2b_t>(
       |                                                                                                                                                                                                                  ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1958:248: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1958:248: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1958 |     return reference::device::BlockCompareRelativelyEqual<int2b_t>(
       |                                                                                                                                                                                                                                                        ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1966:210: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1966:210: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1966 |     return reference::device::BlockCompareRelativelyEqual<int4b_t>(
       |                                                                                                                                                                                                                  ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1966:248: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1966:248: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1966 |     return reference::device::BlockCompareRelativelyEqual<int4b_t>(
       |                                                                                                                                                                                                                                                        ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2006:214: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2006:214: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2006 |     return reference::device::BlockCompareRelativelyEqual<uint1b_t>(
       |                                                                                                                                                                                                                      ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2006:253: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2006:253: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2006 |     return reference::device::BlockCompareRelativelyEqual<uint1b_t>(
       |                                                                                                                                                                                                                                                             ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2014:214: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2014:214: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2014 |     return reference::device::BlockCompareRelativelyEqual<uint2b_t>(
       |                                                                                                                                                                                                                      ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2014:253: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2014:253: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2014 |     return reference::device::BlockCompareRelativelyEqual<uint2b_t>(
       |                                                                                                                                                                                                                                                             ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2022:214: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2022:214: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2022 |     return reference::device::BlockCompareRelativelyEqual<uint4b_t>(
       |                                                                                                                                                                                                                      ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2022:253: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2022:253: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2022 |     return reference::device::BlockCompareRelativelyEqual<uint4b_t>(
       |                                                                                                                                                                                                                                                             ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::fill_device(double)’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2486:75: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::fill_device(double)’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2486:75: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2486 |     tensor_fill<int2b_t>(*this, static_cast<int2b_t>(val));
       |                                                                           ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2490:75: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2490:75: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2490 |     tensor_fill<int4b_t>(*this, static_cast<int4b_t>(val));
       |                                                                           ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2510:77: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2510:77: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2510 |     tensor_fill<uint1b_t>(*this, static_cast<uint1b_t>(val));
       |                                                                             ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2514:77: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2514:77: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2514 |     tensor_fill<uint2b_t>(*this, static_cast<uint2b_t>(val));
       |                                                                             ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2518:77: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2518:77: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2518 |     tensor_fill<uint4b_t>(*this, static_cast<uint4b_t>(val));
       |                                                                             ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::fill_host(double)’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2657:151: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu: In member function ‘void cutlass::profiler::DeviceAllocation::fill_host(double)’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2657:151: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2657 |     cutlass::reference::host::BlockFill<int2b_t>(
       |                                                                                                                                                       ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2665:151: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2665:151: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2665 |     cutlass::reference::host::BlockFill<int4b_t>(
       |                                                                                                                                                       ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2705:154: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2705:154: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2705 |     cutlass::reference::host::BlockFill<uint1b_t>(
       |                                                                                                                                                          ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2713:154: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2713:154: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2713 |     cutlass::reference::host::BlockFill<uint2b_t>(
       |                                                                                                                                                          ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:2721:154: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:2721:154: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  2721 |     cutlass::reference::host::BlockFill<uint4b_t>(
       |                                                                                                                                                          ^
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:676:74:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:676:74:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                         ^                                       
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                                                                   ^                                         
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                        ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                                                                ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:684:74:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:684:74:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                         ^                                       
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                                                                   ^                                         
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                        ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                                                                ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:724:75:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:724:75:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                         ^                                       
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                                                                   ^                                         
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                        ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                                                                ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:732:75:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:732:75:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                         ^                                       
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                                                                   ^                                         
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                        ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                                                                ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:740:75:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h: In instantiation of ‘void cutlass::reference::device::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution, cudaStream_t) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int; cudaStream_t = CUstream_st*]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:740:75:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:57: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                         ^                                       
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1835:99: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1835 |     BlockFillRandomGaussian<Element>(
       |                                                                                                   ^                                         
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:56: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                        ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/device/tensor_fill.h:1845:96: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
  1845 |     BlockFillRandomUniform<Element>(
       |                                                                                                ^                                     
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<2, true>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:937:72:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<2, true>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:937:72:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   203 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   206 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   220 |       result = Element(rnd);
       |          ~^~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<2, true>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:937:72:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<2, true>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:937:72:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   642 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   645 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   654 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<4, true>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:945:72:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<4, true>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:945:72:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   203 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   206 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   220 |       result = Element(rnd);
       |          ~^~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<4, true>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:945:72:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<4, true>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, true>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:945:72:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   642 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   645 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = true]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   654 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<1, false>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:985:73:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<1, false>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:985:73:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   203 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   206 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   220 |       result = Element(rnd);
       |          ~^~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<1, false>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:985:73:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<1, false>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<1, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:985:73:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   642 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   645 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 1; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   654 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<2, false>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:993:73:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<2, false>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:993:73:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   203 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   206 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   220 |       result = Element(rnd);
       |          ~^~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<2, false>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:993:73:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<2, false>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<2, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:993:73:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   642 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   645 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 2; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   654 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<4, false>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1001:73:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomGaussianFunc<Element>::operator()() const [with Element = cutlass::integer_subbyte<4, false>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:571:55:   required from ‘void cutlass::reference::host::BlockFillRandomGaussian(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1491:35:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1001:73:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:203:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   203 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:206:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   206 |         result = static_cast<Element>(rnd);
       |          ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:220:11: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   220 |       result = Element(rnd);
       |          ~^~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<4, false>]’:
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/profiler/src/device_allocation.cu:1001:73:   required from here
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h: In instantiation of ‘Element cutlass::reference::host::detail::RandomUniformFunc<Element>::operator()() [with Element = cutlass::integer_subbyte<4, false>]’:
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1123:55:   required from ‘void cutlass::reference::host::BlockFillRandomUniform(Element*, size_t, uint64_t, double, double, int, double) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:1501:34:   required from ‘void cutlass::reference::host::BlockFillRandom(Element*, size_t, uint64_t, cutlass::Distribution) [with Element = cutlass::integer_subbyte<4, false>; size_t = long unsigned int; uint64_t = long unsigned int]’
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/profiler/src/device_allocation.cu:1001:73:   required from here
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:642:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   642 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:645:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   645 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
+/home/i_kelei/cuda-workspace/sources/cutlass/tools/util/include/cutlass/util/reference/host/tensor_fill.h:654:33: warning: ‘cutlass::integer_subbyte<Bits, Signed>::integer_subbyte(T) [with T = double; Enable = void; int Bits = 4; bool Signed = false]’ is deprecated: Implicit conversion is deprecated; please use explicit construction instead [-Wdeprecated-declarations]
   654 |       result = static_cast<Element>(Real(rnd));
       |                                 ^~~~~~~~~
-/home/i_kelei/zcx-cuda-benchmark/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
+/home/i_kelei/cuda-workspace/sources/cutlass/include/cutlass/integer_subbyte.h:81:1: note: declared here
    81 |   integer_subbyte(T value)
       | ^ ~~~~~~~~~~~~~
 [96/96] Linking CXX executable tools/profiler/cutlass_profiler

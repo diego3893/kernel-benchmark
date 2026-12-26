@@ -1,4 +1,4 @@
-/home/i_kelei/zcx-cuda-benchmark/build/cutlass-sm80/tools/profiler/cutlass_profiler --operation=Gemm --providers=cutlass --device=0 --kernels=cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8 --m=1024 --n=1024 --k=1024 --batch-count=1 --alpha=1 --beta=0 --A=f16:row --B=f16:column --C=f32:column --accumulator-type=f32 --verification-enabled=true --verification-providers=device,cublas --epsilon=0.05 --nonzero-floor=0.02 --dist=uniform,min:-1,max:1 --seed=23 --workspace-count=1 --warmup-iterations=50 --profiling-iterations=100 --use-cuda-graphs=true --output=/home/i_kelei/zcx-cuda-benchmark/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_f16_1024x1024x1024_b1_tile128x128x32.repeat-05
+/home/i_kelei/cuda-workspace/build/cutlass-sm80/tools/profiler/cutlass_profiler --operation=Gemm --providers=cutlass --device=0 --kernels=cutlass_tensorop_s16816gemm_f16_128x128_32x3_tn_align8 --m=1024 --n=1024 --k=1024 --batch-count=1 --alpha=1 --beta=0 --A=f16:row --B=f16:column --C=f32:column --accumulator-type=f32 --verification-enabled=true --verification-providers=device,cublas --epsilon=0.05 --nonzero-floor=0.02 --dist=uniform,min:-1,max:1 --seed=23 --workspace-count=1 --warmup-iterations=50 --profiling-iterations=100 --use-cuda-graphs=true --output=/home/i_kelei/cuda-workspace/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_f16_1024x1024x1024_b1_tile128x128x32.repeat-05
 
 
 
@@ -32,4 +32,4 @@ reference_device: Passed
 
             Math: 124952 GFLOP/s
 
-Wrote results to '/home/i_kelei/zcx-cuda-benchmark/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_f16_1024x1024x1024_b1_tile128x128x32.repeat-05.gemm.csv'
+Wrote results to '/home/i_kelei/cuda-workspace/cuda-gemm-benchmark/results/a100-gemm-20261207/cutlass/cutlass_gemm_f16_1024x1024x1024_b1_tile128x128x32.repeat-05.gemm.csv'
