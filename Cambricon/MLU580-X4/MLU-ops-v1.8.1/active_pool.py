@@ -45,28 +45,51 @@ def lock(stack, key):
     return True
 
 
+def read_object(path):
+    try:
+        value = json.loads(path.read_text(encoding="utf8"))
+        if not isinstance(value, dict):
+            raise ValueError("expected a JSON object")
+        return value
+    except (FileNotFoundError, ValueError) as exc:
+        raise ValueError(f"Invalid file {path}: {exc}") from exc
+
+
+def worker_status(path):
+    try:
+        return read_object(path)
+    except ValueError as exc:
+        print(f"Incomplete worker status: {exc}", flush=True)
+        return {}
+
+
 def complete(folder):
     status = folder/"status.json"
     labels = folder/"labels.jsonl"
     if not status.is_file() or not labels.is_file():
         return False
-    info = json.loads(status.read_text())
+    info = worker_status(status)
     if info.get("status") != "passed" or not info.get("expected"):
         return False
     keys = set()
-    with labels.open(encoding="utf8") as source:
-        for line in source:
-            row = json.loads(line)
-            if (row["operator"] != folder.name or len(row["kernel_active_samples_us"]) != 32
-                    or row["correctness"] != "passed" or row["kernel_active_p50_us"] <= 0):
+    with labels.open("rb") as source:
+        for number, line in enumerate(source, 1):
+            try:
+                row = json.loads(line.decode("utf8"))
+                key = (row["case_id"], row["solution"])
+                if (key in keys or row["operator"] != folder.name or len(row["kernel_active_samples_us"]) != 32
+                        or row["correctness"] != "passed" or not row["kernel_active_p50_us"] > 0):
+                    return False
+                keys.add(key)
+            except (ValueError, KeyError, TypeError) as exc:
+                print(f"Incomplete label {labels}:{number}: {exc}", flush=True)
                 return False
-            keys.add((row["case_id"], row["solution"]))
     return (len(keys) == info["expected"] and
             keys == {(case, s) for case, _ in keys for s in ("official", "custom")})
 
 
 def schedule(args):
-    ports = set(json.loads((ROOT/"local_ports.json").read_text())["operators"])
+    ports = set(read_object(ROOT/"local_ports.json")["operators"])
     yaml_ops = {p.parent.name for p in ROOT.glob("*/cases.yaml")}
     names = ports | yaml_ops
     if names != {p.parent.name for p in ROOT.glob("*/cases.json")} or ports & yaml_ops:
@@ -91,7 +114,9 @@ def schedule(args):
             raise ValueError("This run ID is already active")
         manifest = dest/"plan.json"
         if args.resume:
-            saved = json.loads(manifest.read_text())
+            saved = read_object(manifest)
+            if not isinstance(saved.get("operators"), list) or not saved["operators"]:
+                raise ValueError(f"Invalid operator list in {manifest}")
             if not args.operator:
                 ops = saved["operators"]
             if sorted(ops) != saved["operators"] or not set(ops) <= names:
@@ -107,6 +132,8 @@ def schedule(args):
             if args.resume and complete(dest/op):
                 statuses[op] = "passed"
         pending = [op for op in ops if op not in statuses]
+        if args.resume:
+            print(f"Resume: {len(statuses)}/{len(ops)} complete, pending: {pending}", flush=True)
         active = {}
         last = time.monotonic()
         try:
@@ -120,7 +147,7 @@ def schedule(args):
                     passed = code == 0 and complete(dest/op)
                     if not passed and code:
                         path = dest/op/"status.json"
-                        if json.loads(path.read_text()).get("status") == "running":
+                        if worker_status(path).get("status") in (None, "running"):
                             save(path, {"status": "failed", "returncode": code, "card": card})
                     statuses[op] = "passed" if passed else "failed"
                     print(f"{statuses[op]} {op} card={card} code={code}", flush=True)
@@ -172,7 +199,7 @@ def schedule(args):
                     if statuses.get(op) == "passed":
                         with (dest/op/"labels.jsonl").open(encoding="utf8") as source:
                             for line in source:
-                                target.write(line)
+                                target.write(line.rstrip("\n")+"\n")
                                 total += 1
             combined.replace(dest/"labels.jsonl")
             save(dest/"summary.json", {"passed": len(ops)-len(failed), "total": len(ops),

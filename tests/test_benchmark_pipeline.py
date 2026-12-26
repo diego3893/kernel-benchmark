@@ -19,6 +19,7 @@ import benchmark
 
 MLUOPS = REPO / "Cambricon/MLU580-X4/MLU-ops-v1.8.1"
 sys.path.insert(0, str(MLUOPS))
+import active_pool
 spec = importlib.util.spec_from_file_location("kernel_backfill", MLUOPS / "backfill_kernel_traces.py")
 trace = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(trace)
@@ -36,6 +37,30 @@ def write_csv(path, rows):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_resume_after_interrupted_worker(self):
+        folder = self.workspace / "nms_rotated"
+        folder.mkdir()
+        status = folder / "status.json"
+        labels = folder / "labels.jsonl"
+        rows = [json.dumps(dict(operator=folder.name, case_id="one", solution=solution,
+                                kernel_active_samples_us=[1] * 32, kernel_active_p50_us=1,
+                                correctness="passed")) for solution in ("official", "custom")]
+        valid = "\n".join(rows).encode()
+        labels.write_bytes(valid)
+        status.write_bytes(b"")
+        self.assertFalse(active_pool.complete(folder))
+        write_json(status, dict(status="passed", expected=2))
+        self.assertTrue(active_pool.complete(folder))
+        for tail in (b"\n\n", b'\n{"case_id":', b"\n\xff", b"\n{}", b"\n"+valid):
+            labels.write_bytes(valid+tail)
+            self.assertFalse(active_pool.complete(folder))
+
+    def test_bad_run_plan_reports_filename(self):
+        plan = self.workspace / "plan.json"
+        plan.write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "plan.json"):
+            active_pool.read_object(plan)
+
     def test_custom_kernels_are_self_contained(self):
         for manifest in MLUOPS.glob("*/cases.json"):
             with self.subTest(operator=manifest.parent.name):
