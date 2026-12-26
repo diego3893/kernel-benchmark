@@ -2,7 +2,7 @@
 
 ## MLU迁移算子并行采集
 
-Active测试覆盖77个算子和930个用例。每个算子的自实现内核和启动代码都在自己的 `mlu_/kernel.mlu` 中。
+[Active测试归档](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/archive/active02/README.md) 覆盖77个算子和930个用例。每个算子的自实现内核和启动代码都在自己的 `mlu_/kernel.mlu` 中。
 
 本次整理将导出符号统一为 `bench_` 前缀。请重新构建动态库并使用新的运行编号。可用 `MLUOPS_SOURCE` 指定上游源码目录，用 `BENCH_SYSROOT` 指定交叉编译所需的系统根目录。
 
