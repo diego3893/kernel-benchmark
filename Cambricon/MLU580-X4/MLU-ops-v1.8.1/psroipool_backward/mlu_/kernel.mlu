@@ -1,0 +1,51 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+
+__mlu_global__ void zcx_psroipool_backward(const float *x0, const int *x1, const float *x2, float *x3, int b, int h, int w, int c, int n, int ph, int pw, int out, float scale){
+    // Partition channels so overlapping ROIs accumulate on a single task.
+    for(int i=taskId; i<c; i+=taskDim){
+        for(int j=0; j<b*h*w; ++j){
+            x3[j*c+i] = 0.0f;
+        }
+    }
+    for(int i=0; i<n*ph*pw*out; ++i){
+        int bin = i/out;
+        int u = bin%pw;
+        int v = bin/pw%ph;
+        int ch = x1[i];
+        if(ch<0 || ch>=c || ch%taskDim!=taskId){
+            continue;
+        }
+        const float *roi = x2+bin/pw/ph*5;
+        int batch = (int)roi[0];
+        if(batch<0 || batch>=b){
+            continue;
+        }
+        float left = roundf(roi[1])*scale;
+        float top = roundf(roi[2])*scale;
+        float bw = fmaxf(0.1f, (roundf(roi[3])+1.0f)*scale-left)/pw;
+        float bh = fmaxf(0.1f, (roundf(roi[4])+1.0f)*scale-top)/ph;
+        int x0bin = (int)fmaxf(0.0f, floorf(left+u*bw));
+        int y0bin = (int)fmaxf(0.0f, floorf(top+v*bh));
+        int xend = (int)fminf((float)w, ceilf(left+(u+1)*bw));
+        int yend = (int)fminf((float)h, ceilf(top+(v+1)*bh));
+        if(xend<=x0bin || yend<=y0bin){
+            continue;
+        }
+        int area = (xend-x0bin)*(yend-y0bin);
+        float grad = x0[i]/area;
+        for(int y=y0bin; y<yend; ++y){
+            for(int x=x0bin; x<xend; ++x){
+                int p = ((batch*h+y)*w+x)*c+ch;
+                x3[p] += grad;
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_psroipool_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (float *)p[2], (float *)p[3], s[27], s[28], s[29], s[30], s[3], s[4], s[5], s[6], a[0]);
+    return (int)cnrtGetLastError();
+}

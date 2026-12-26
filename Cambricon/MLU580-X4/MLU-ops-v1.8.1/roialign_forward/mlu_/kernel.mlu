@@ -1,0 +1,47 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+#include "../../case_bilinear.h"
+
+__mlu_global__ void zcx_roialign_forward(const float *x0, const float *x1, float *x2, int b, int h, int w, int c, int n, int ph, int pw, float scale, int ratio, int aligned){
+    for(int i=taskId; i<n*ph*pw*c; i+=taskDim){
+        int bin = i/c;
+        int index = bin/ph/pw;
+        const float *roi = x1+index*5;
+        int batch = (int)roi[0];
+        if(batch<0 || batch>=b){
+            x2[i] = 0.0f;
+            continue;
+        }
+        float shift = aligned ? 0.5f : 0.0f;
+        float left = roi[1]*scale-shift;
+        float top = roi[2]*scale-shift;
+        float rw = (roi[3]-roi[1])*scale;
+        float rh = (roi[4]-roi[2])*scale;
+        if(!aligned){
+            rw = fmaxf(rw, 1.0f);
+            rh = fmaxf(rh, 1.0f);
+        }
+        int nx = ratio>0 ? ratio : (int)fmaxf(1, ceilf(rw/pw));
+        int ny = ratio>0 ? ratio : (int)fmaxf(1, ceilf(rh/ph));
+        float sum = 0.0f;
+        for(int t=0; t<nx*ny; ++t){
+            float x = (bin%pw+(t%nx+0.5f)/nx)*rw/pw;
+            float y = (bin/pw%ph+(t/nx+0.5f)/ny)*rh/ph;
+            Bilinear v4;
+            neighbors(&v4, top+y, left+x, h, w);
+            for(int k=0; k<4; ++k){
+                int base = (batch*h*w+v4.pos[k])*c;
+                sum += x0[base+i%c]*v4.weight[k];
+            }
+        }
+        x2[i] = sum/(nx*ny);
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_roialign_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[4], s[5], s[6], s[19], s[20], s[21], a[0], (int)a[1], (int)a[2]);
+    return (int)cnrtGetLastError();
+}

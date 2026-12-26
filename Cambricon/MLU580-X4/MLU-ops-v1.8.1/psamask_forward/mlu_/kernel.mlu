@@ -1,0 +1,23 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_psamask_forward(const float *x0, float *x1, int b, int h, int w, int mh, int mw, int type){
+    int hw = h*w;
+    int area = mh*mw;
+    for(int i=taskId; i<b*hw*hw; i+=taskDim){
+        int row = i/hw%hw;
+        int col = i%hw;
+        int center = type ? col : row;
+        int other = type ? row : col;
+        int y = other/w-center/w+mh/2;
+        int x = other%w-center%w+mw/2;
+        int base = (i/hw/hw*hw+center)*area;
+        x1[i] = y>=0 && y<mh && x>=0 && x<mw ? x0[base+y*mw+x] : 0.0f;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_psamask_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], s[3], s[4], s[5], (int)a[0], (int)a[1], (int)a[2]);
+    return (int)cnrtGetLastError();
+}

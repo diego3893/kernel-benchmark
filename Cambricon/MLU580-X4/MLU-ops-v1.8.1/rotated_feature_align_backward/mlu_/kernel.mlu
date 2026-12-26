@@ -1,0 +1,35 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+#include "../../case_bilinear.h"
+
+__mlu_global__ void zcx_rotated_feature_align_backward(const float *x0, const float *x1, float *x2, int b, int h, int w, int c, float scale, int points){
+    for(int ch=taskId; ch<c; ch+=taskDim){
+        for(int j=0; j<b*h*w; ++j){
+            x2[j*c+ch] = x0[j*c+ch];
+        }
+        for(int j=0; j<b*h*w; ++j){
+            const float *r = x1+j*5;
+            float angle = (float)r[4];
+            float value = (float)x0[j*c+ch];
+            for(int t=0; t<points; ++t){
+                float u = t ? (float)r[2]*scale*(t==1 || t==4 ? 0.5f : -0.5f) : 0.0f;
+                float v = t ? (float)r[3]*scale*(t<=2 ? 0.5f : -0.5f) : 0.0f;
+                Bilinear nb;
+                neighbors(&nb, (float)r[0]*scale+u*sinf(angle)+v*cosf(angle), (float)r[1]*scale+u*cosf(angle)-v*sinf(angle), h, w);
+                for(int k=0; k<4; ++k){
+                    int idx = (j/(h*w)*h*w+nb.pos[k])*c+ch;
+                    x2[idx] += value*nb.weight[k];
+                }
+            }
+
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_rotated_feature_align_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[4], s[5], s[6], a[0], (int)a[1]);
+    return (int)cnrtGetLastError();
+}

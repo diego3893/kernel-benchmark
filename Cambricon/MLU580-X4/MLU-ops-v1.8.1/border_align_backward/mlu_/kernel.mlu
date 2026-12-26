@@ -1,0 +1,33 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+#include "../../case_bilinear.h"
+
+__mlu_global__ void zcx_border_align_backward(const float *x0, const float *x1, const int *x2, float *x3, int b, int h, int w, int c, int n, int steps){
+    for(int col=taskId; col<4*c; col+=taskDim){
+        int side = col/c;
+        for(int p=0; p<b*h*w; ++p){
+            x3[p*4*c+col] = 0.0f;
+        }
+        for(int j=0; j<b*n; ++j){
+            int i = j*4*c+col;
+            const float *box = x1+j*4;
+            int start = side/2*2;
+            float dx = side%2 || !steps ? 0.0f : (box[2-start]-box[start])/steps;
+            float dy = side%2 && steps ? (box[3-start]-box[start+1])/steps : 0.0f;
+            int base = j/n*h*w;
+            Bilinear v;
+            neighbors(&v, box[start+1]+x2[i]*dy, box[start]+x2[i]*dx, h, w);
+            for(int k=0; k<4; ++k){
+                x3[(base+v.pos[k])*4*c+col] += v.weight[k]*x0[i];
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_border_align_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], (float *)p[3], s[3], s[28], s[29], s[30]/4, s[12], (int)a[0]);
+    return (int)cnrtGetLastError();
+}

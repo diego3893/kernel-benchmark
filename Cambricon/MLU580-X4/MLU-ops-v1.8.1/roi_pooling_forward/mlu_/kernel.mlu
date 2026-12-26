@@ -1,0 +1,40 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+
+__mlu_global__ void zcx_roi_pooling_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int h, int w, int c, int n, int ph, int pw, float scale){
+    for(int i=taskId; i<n*ph*pw*c; i+=taskDim){
+        int bin = i/c;
+        int u = bin%pw;
+        int v = bin/pw%ph;
+        const float *roi = x1+bin/pw/ph*5;
+        int batch = (int)roi[0];
+        int left = (int)roundf(roi[1]*scale);
+        int top = (int)roundf(roi[2]*scale);
+        float bw = fmaxf(1.0f, roundf(roi[3]*scale)-left+1.0f)/pw;
+        float bh = fmaxf(1.0f, roundf(roi[4]*scale)-top+1.0f)/ph;
+        int xend = left+(int)ceilf((u+1)*bw);
+        int yend = top+(int)ceilf((v+1)*bh);
+        int arg = -1;
+        float best = -3.4028234e38f;
+        for(int y=top+(int)floorf(v*bh); y<yend && y<h; ++y){
+            for(int x=left+(int)floorf(u*bw); x<xend && x<w; ++x){
+                if(x>=0 && y>=0 && batch>=0 && batch<b){
+                    float val = x0[((batch*h+y)*w+x)*c+i%c];
+                    if(val > best){
+                        best = val;
+                        arg = y*w+x;
+                    }
+                }
+            }
+        }
+        x2[i] = arg<0 ? 0.0f : best;
+        x3[i] = arg;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_roi_pooling_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[5], s[6], s[11], s[20], s[21], a[0]);
+    return (int)cnrtGetLastError();
+}

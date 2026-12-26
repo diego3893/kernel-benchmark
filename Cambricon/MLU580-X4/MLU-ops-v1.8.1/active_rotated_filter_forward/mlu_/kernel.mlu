@@ -1,0 +1,22 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_active_rotated_filter_forward(const float *x0, const int *x1, float *x2, int outPlanes, int inPlanes, int entries, int rotations){
+    // Each column of the one-based lookup table permutes the filter entries.
+    for(int row=taskId; row<outPlanes*rotations*inPlanes; row+=taskDim){
+        int rotation = row/inPlanes%rotations;
+        int source = (row/inPlanes/rotations*inPlanes+row%inPlanes)*entries;
+        for(int j=0; j<entries; ++j){
+            int dest = x1[j*rotations+rotation]-1;
+            if(dest>=0 && dest<entries){
+                x2[row*entries+dest] = x0[source+j];
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_active_rotated_filter_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (float *)p[2], s[3], s[4], s[5]*s[6]*s[7], s[14]);
+    return (int)cnrtGetLastError();
+}

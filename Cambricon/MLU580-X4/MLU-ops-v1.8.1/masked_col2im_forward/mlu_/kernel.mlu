@@ -1,0 +1,24 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_masked_col2im_forward(const float *x0, const int *x1, const int *x2, float *x3, int c, int k, int height, int width){
+    for(int ch=taskId; ch<c; ch+=taskDim){
+        float *plane = x3+ch*height*width;
+        for(int i=0; i<height*width; ++i){
+            plane[i] = 0.0f;
+        }
+        for(int j=0; j<k; ++j){
+            int y = x1[j];
+            int x = x2[j];
+            if(y>=0 && y<height && x>=0 && x<width){
+                plane[y*width+x] = x0[ch*k+j];
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_masked_col2im_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (int *)p[2], (float *)p[3], s[3], s[4], s[29], s[30]);
+    return (int)cnrtGetLastError();
+}

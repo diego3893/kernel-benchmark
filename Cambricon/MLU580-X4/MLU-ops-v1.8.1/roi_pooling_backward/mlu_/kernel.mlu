@@ -1,0 +1,23 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_roi_pooling_backward(const float *x0, const float *x1, const int *x2, float *x3, int b, int hw, int c, int n, int bins){
+    for(int ch=taskId; ch<c; ch+=taskDim){
+        for(int i=0; i<b*hw; ++i){
+            x3[i*c+ch] = 0.0f;
+        }
+        for(int i=0; i<n*bins; ++i){
+            int batch = (int)x1[i/bins*5];
+            int idx = x2[i*c+ch];
+            if(batch>=0 && batch<b && idx>=0 && idx<hw){
+                x3[(batch*hw+idx)*c+ch] += x0[i*c+ch];
+            }
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_roi_pooling_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], (float *)p[3], s[27], s[28]*s[29], s[6], s[3], s[4]*s[5]);
+    return (int)cnrtGetLastError();
+}

@@ -1,0 +1,45 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+
+__mlu_global__ void zcx_psroipool_forward(const float *x0, const float *x1, float *x2, int *x3, int b, int h, int w, int c, int n, int ph, int pw, int out, float scale){
+    for(int i=taskId; i<n*ph*pw*out; i+=taskDim){
+        int bin = i/out;
+        int u = bin%pw;
+        int v = bin/pw%ph;
+        int ch = (i%out*ph+v)*pw+u;
+        x3[i] = ch;
+        x2[i] = 0.0f;
+        const float *roi = x1+bin/pw/ph*5;
+        int batch = (int)roi[0];
+        if(batch<0 || batch>=b){
+            continue;
+        }
+        float left = roundf(roi[1])*scale;
+        float top = roundf(roi[2])*scale;
+        float bw = fmaxf(0.1f, (roundf(roi[3])+1.0f)*scale-left)/pw;
+        float bh = fmaxf(0.1f, (roundf(roi[4])+1.0f)*scale-top)/ph;
+        int x0bin = (int)fmaxf(0.0f, floorf(left+u*bw));
+        int y0bin = (int)fmaxf(0.0f, floorf(top+v*bh));
+        int xend = (int)fminf((float)w, ceilf(left+(u+1)*bw));
+        int yend = (int)fminf((float)h, ceilf(top+(v+1)*bh));
+        if(xend<=x0bin || yend<=y0bin){
+            continue;
+        }
+        int area = (xend-x0bin)*(yend-y0bin);
+        float sum = 0.0f;
+        for(int y=y0bin; y<yend; ++y){
+            for(int x=x0bin; x<xend; ++x){
+                int p = ((batch*h+y)*w+x)*c+ch;
+                sum += x0[p];
+            }
+        }
+        x2[i] = sum/area;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_psroipool_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (int *)p[3], s[3], s[4], s[5], s[6], s[19], s[20], s[21], s[22], a[0]);
+    return (int)cnrtGetLastError();
+}

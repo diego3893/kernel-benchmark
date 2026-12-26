@@ -1,0 +1,46 @@
+#include <bang.h>
+#include <cnrt.h>
+
+__mlu_global__ void zcx_carafe_backward(const float *x0, const float *x1, const float *x2, float *x3, float *x4, int b, int h, int w, int c, int k, int scale){
+    int oh = h*scale;
+    int ow = w*scale;
+    int area = k*k;
+    // Own one input gradient per iteration and gather every contributing output.
+    for(int i=taskId; i<b*h*w*c; i+=taskDim){
+        int p = i/c;
+        int batch = p/w/h;
+        float sum = 0.0f;
+        for(int j=0; j<area; ++j){
+            int cy = p/w%h-j/k+k/2;
+            int cx = p%w-j%k+k/2;
+            if(cy<0 || cy>=h || cx<0 || cx>=w){
+                continue;
+            }
+            for(int t=0; t<scale*scale; ++t){
+                int q = ((batch*oh+cy*scale+t/scale)*ow+cx*scale+t%scale);
+                sum += x2[q*c+i%c]*x1[q*area+j];
+            }
+        }
+        x3[i] = sum;
+    }
+    for(int i=taskId; i<b*oh*ow*area; i+=taskDim){
+        int p = i/area;
+        int batch = p/ow/oh;
+        int y = p/ow%oh/scale+i%area/k-k/2;
+        int x = p%ow/scale+i%k-k/2;
+        float sum = 0.0f;
+        if(y>=0 && y<h && x>=0 && x<w){
+            int base = ((batch*h+y)*w+x)*c;
+            for(int ch=0; ch<c; ++ch){
+                sum += x0[base+ch]*x2[p*c+ch];
+            }
+        }
+        x4[i] = sum;
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_carafe_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], s[3], s[4], s[5], s[6], (int)a[1], (int)a[3]);
+    return (int)cnrtGetLastError();
+}

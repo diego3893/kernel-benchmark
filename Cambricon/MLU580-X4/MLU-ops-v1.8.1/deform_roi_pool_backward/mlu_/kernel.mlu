@@ -1,0 +1,58 @@
+#include <bang.h>
+#include <cnrt.h>
+#include <math.h>
+#include <stdint.h>
+#include "../../case_bilinear.h"
+
+__mlu_global__ void zcx_deform_roi_pool_backward(const float *x0, const float *x1, const float *x2, const float *x3, float *x4, float *x5, int b, int h, int w, int c, int n, int ph, int pw, float scale, int ratio, float gamma){
+    // One owner per image to accumulate both offset and image derivatives.
+    for(int owner=taskId; owner<b; owner+=taskDim){
+        for(int j=0; j<h*w*c; ++j){
+            x4[owner*h*w*c+j] = 0.0f;
+        }
+        for(int i=0; i<n*ph*pw; ++i){
+            int bin = i;
+            int index = bin/ph/pw;
+            const float *roi = x2+index*5;
+            int batch = (int)roi[0];
+            if(batch != owner){
+                continue;
+            }
+            float shift = 0.5f;
+            float left = roi[1]*scale-shift;
+            float top = roi[2]*scale-shift;
+            float rw = (roi[3]-roi[1])*scale;
+            float rh = (roi[4]-roi[2])*scale;
+            int off = index*2*ph*pw+bin%(ph*pw);
+            left += gamma*rw*x3[off];
+            top += gamma*rh*x3[off+ph*pw];
+            int nx = ratio>0 ? ratio : (int)fmaxf(1, ceilf(rw/pw));
+            int ny = ratio>0 ? ratio : (int)fmaxf(1, ceilf(rh/ph));
+            float dx = 0.0f;
+            float dy = 0.0f;
+            for(int t=0; t<nx*ny; ++t){
+                float x = (bin%pw+(t%nx+0.5f)/nx)*rw/pw;
+                float y = (bin/pw%ph+(t/nx+0.5f)/ny)*rh/ph;
+                Bilinear v4;
+                neighbors(&v4, top+y, left+x, h, w);
+                for(int k=0; k<4; ++k){
+                    int base = (batch*h*w+v4.pos[k])*c;
+                    for(int ch=0; ch<c; ++ch){
+                        float grad = x0[bin*c+ch]/(nx*ny);
+                        x4[base+ch] += grad*v4.weight[k];
+                        dx += grad*x1[base+ch]*v4.dx[k];
+                        dy += grad*x1[base+ch]*v4.dy[k];
+                    }
+                }
+            }
+            x5[off] = dx*gamma*rw;
+            x5[off+ph*pw] = dy*gamma*rh;
+        }
+    }
+}
+
+extern "C" int zcx_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
+    cnrtDim3_t dim = {128, 1, 1};
+    zcx_deform_roi_pool_backward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (float *)p[4], (float *)p[5], s[35], s[36], s[37], s[38], s[3], s[4], s[5], a[0], (int)a[1], a[2]);
+    return (int)cnrtGetLastError();
+}
