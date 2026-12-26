@@ -5,15 +5,28 @@
 
 __mlu_global__ void zcx_dynamic_point_to_voxel_backward(const float *x0, const float *x1, const float *x2, const int *x3, const int *x4, const int *x5, float *x6, int n, int c, int m){
     for(int i=taskId; i<n*c; i+=taskDim){
-        int id = x3[i/c];
-        int j = id*c+i%c;
-        bool winner = id>=0 && id<m && id<x5[0] && x1[i]==x2[j];
-        for(int k=i%c; k<i && winner; k+=c){
-            if(x3[k]==id && x1[k]==x1[i]){
-                winner = false;
+        int point = i/c;
+        int channel = i%c;
+        int id = x3[point];
+        if(id<0 || id>=m || id>=x5[0]){
+            x6[i] = 0.0f;
+            continue;
+        }
+        int j = id*c+channel;
+        // A singleton is its own maximum. For ties the earliest point wins.
+        if(x4[id] == 1){
+            x6[i] = x0[j];
+            continue;
+        }
+        float maximum = x2[j];
+        int winner = -1;
+        for(int k=0; k<=point; ++k){
+            if(x3[k]==id && x1[k*c+channel]==maximum){
+                winner = k;
+                break;
             }
         }
-        x6[i] = winner ? x0[j] : 0.0f;
+        x6[i] = winner==point ? x0[j] : 0.0f;
     }
 }
 
