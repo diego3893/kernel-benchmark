@@ -65,8 +65,10 @@ def make_inputs(case):
             fields = dict(re.findall(r"(\w+):\s*(\S+)", block))
             if fields.get("distribution") != "UNIFORM":
                 raise ValueError(f"Unsupported input generator in {path}")
-            low, high = sorted(float(fields[k]) for k in ("lower_bound", "upper_bound"))
-            rng = torch.Generator().manual_seed(int(fields["seed"]))
+            # Some archived prototxt blocks specify only the double fields.
+            suffix = "" if "lower_bound" in fields and "upper_bound" in fields else "_double"
+            low, high = sorted(float(fields[k + suffix]) for k in ("lower_bound", "upper_bound"))
+            rng = torch.Generator().manual_seed(int(fields.get("seed", 23)))
             x = torch.empty(spec["shape"], dtype=torch.float32).uniform_(low, high, generator=rng).to(dtype)
         tensors.append(x)
     return tensors
