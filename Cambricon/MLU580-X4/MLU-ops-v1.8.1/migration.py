@@ -162,6 +162,9 @@ def build_commands(operator, workspace):
     if os.environ.get("CAMBRICON_GCC_TOOLCHAIN"):
         common.append("--gcc-toolchain=" + os.environ["CAMBRICON_GCC_TOOLCHAIN"])
     custom = common + [str(operator / "mlu_/kernel.mlu"), "-lcnrt", "-o", str(target / "custom.so")]
+    kernel = operator / "mlu_/kernel.mlu"
+    if kernel.is_file() and "cnGetCtxConfigParam(" in kernel.read_text(encoding="utf-8"):
+        custom[-2:-2] = ["-I" + str(source), "-lcndrv"]
     official = common + [str(operator / "official_/kernel.cpp"), "-I" + str(source),
                          "-I" + str(Path(os.environ["NEUWARE_HOME"]) / "include"),
                          "-L" + str(Path(os.environ["NEUWARE_HOME"]) / "lib64"),
