@@ -87,11 +87,6 @@ __mlu_func__ void computeMutiStageR2COnchip(DT *input, DT *output, int *factors,
                                             (taskId - remain_num) * repeat_num);
   int t_end = (t_start + t_len);
 
-  MLULOG(
-      "taskId: %d, repeat_num: %d, "
-      "remain_num: %d, t_len: %d, t_start: %d, t_end: %d\n",
-      taskId, repeat_num, remain_num, t_len, t_start, t_end);
-
   int radix, section_num, butterfly_num, in_stride, stage_count, value_mul,
       small_factors_offset;
   int nfft_in = 0;

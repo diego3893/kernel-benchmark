@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from case_native import cases, tensor_type
+from case_native import cases, native_for, tensor_type
 
 ROOT = Path(__file__).resolve().parent
 
@@ -87,6 +87,8 @@ def prepare(operator, case_id, solution):
     for output in case["outputs"]:
         dtype = tensor_type(output["dtype"])
         tensors.append(torch.empty(output["shape"], device="mlu:0", dtype=dtype))
+    if operator == "fft" and solution == "custom":
+        native_for(root, "custom.so", case, torch_mlu._MLUC._mlu_getCurrentRawStream(0))
     return lambda: fn(*tensors, case_id=case_id)
 
 

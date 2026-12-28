@@ -61,6 +61,26 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "plan.json"):
             active_pool.read_object(plan)
 
+    def test_fft_capture_reuses_only_the_read_only_plan(self):
+        import case_native
+        from unittest.mock import Mock
+
+        root = MLUOPS / "fft"
+        with patch.object(case_native, "_cache", {}), patch.object(case_native, "Native", side_effect=lambda *args: Mock()) as create:
+            for case in case_native.cases(root).values():
+                with self.subTest(case=case["case_id"]):
+                    warmup = case_native.native_for(root, "custom.so", case, 10)
+                    create.reset_mock()
+                    capture = case_native.native_for(root, "custom.so", case, 20)
+                    self.assertIs(warmup, capture)
+                    create.assert_not_called()
+                    for folder, library in [(root, "official.so"), (MLUOPS / "voxelization", "custom.so")]:
+                        self.assertIsNot(case_native.native_for(folder, library, case, 10),
+                                         case_native.native_for(folder, library, case, 20))
+                    case_native.release()
+                    warmup.close.assert_called_once()
+                    self.assertFalse(case_native._cache)
+
     def test_custom_kernels_are_self_contained(self):
         for manifest in MLUOPS.glob("*/cases.json"):
             with self.subTest(operator=manifest.parent.name):
