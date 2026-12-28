@@ -1,111 +1,569 @@
+// Cambricon/mlu-ops v1.8.1, 9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+// Port of kernels/nms_rotated/nms_rotated_union1.mlu for the dense benchmark cases.
+
 #include <bang.h>
 #include <cnrt.h>
-#include <math.h>
+#include <cn_api.h>
+#include "mlu_op.h"
+#include "kernels/kernel.h"
+#include <algorithm>
+#include <cmath>
 #include <stdint.h>
-struct XY{
-    float x, y;
-};
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+#include "kernels/nms_rotated/nms_rotated.h"
 
-__mlu_func__ float side(XY a, XY b, XY p){
-    return (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
+
+#include "kernels/nms_rotated/nms_utils.h"
+#undef KERNEL_CHECK
+#define KERNEL_CHECK(...) do{ \
+    cnrtGetLastError(); \
+    __VA_ARGS__; \
+    if(cnrtPeekAtLastError() != cnrtSuccess){ \
+        return MLUOP_STATUS_EXECUTION_FAILED; \
+    } \
+}while(false);
+
+
+
+#if __BANG_ARCH__ < 300
+#ifdef INFINITY
+#undef INFINITY
+#endif
+#define INFINITY (340282346638528859811704183484516925440.000000)
+#endif
+
+__mlu_shared__ int8_t sram_buffer[SIZE_SRAM_BUF];
+
+template <typename IN_DT, typename OUT_DT>
+__mlu_func__ void nms_detection(
+    int32_t &output_box_num, OUT_DT *output_data, IN_DT *input_data_score,
+    const IN_DT *input_data_box, IN_DT *sram, const int32_t core_limit,
+    const int32_t input_box_num, const float iou_threshold,
+    mluMemcpyDirection_t scores_load_dir, mluMemcpyDirection_t scores_store_dir,
+    mluMemcpyDirection_t boxes_load_dir, void *exit) {
+  int32_t *exit_flag = (int32_t *)exit;
+  if (taskId == 0) {
+    exit_flag[0] = 0;
+  }
+  // temp nram buffer to store selected target.
+  int nram_save_limit_count = 256;
+  int32_t nram_save_count = 0;
+
+  // input data ptr
+  const IN_DT *input_x_ptr = input_data_box;
+  const IN_DT *input_y_ptr = input_x_ptr + input_box_num;
+  const IN_DT *input_dx_ptr = input_y_ptr + input_box_num;
+  const IN_DT *input_dy_ptr = input_dx_ptr + input_box_num;
+  const IN_DT *input_angle_ptr = input_dy_ptr + input_box_num;
+
+  // memory for max_box, dst of max and saved index
+  // |--nram_save(OUT_DT)--|-score(IN_DT)-|--temp(IN_DT)-|-max_box(IN_DT)-|
+  // |nram_save_limit_count| max_seg_pad  |NFU_ALIGN_SIZE| NFU_ALIGN_SIZE |
+  int32_t limit = (SIZE_NRAM_BUF - 2 * NFU_ALIGN_SIZE * sizeof(IN_DT) -
+                   nram_save_limit_count * sizeof(OUT_DT)) /
+                  sizeof(IN_DT);
+
+  // memory layout for compute max_score
+  int32_t avg_core = input_box_num / core_limit;
+  int32_t rem = input_box_num % core_limit;
+  int32_t len_core = avg_core + (coreId < rem ? 1 : 0);
+  int32_t input_offset = avg_core * coreId + (coreId <= rem ? coreId : rem);
+  int32_t max_seg_pad = NMS_DOWN(limit, NMS_SIZE);
+  int32_t repeat = len_core / max_seg_pad;
+  int32_t remain = len_core % max_seg_pad;
+  int32_t remain_pad = NMS_UP(remain, NMS_SIZE);
+
+  // init the data ptr
+  OUT_DT *nram_save = (OUT_DT *)nram_buffer;
+  IN_DT *score = (IN_DT *)(nram_save + nram_save_limit_count);
+  IN_DT *temp = score + max_seg_pad;
+  IN_DT *max_box = temp + NFU_ALIGN_SIZE;
+
+  // memory layout for compute iou
+  // every box require 244 * sizeof(float) space in nram;
+  int32_t copies_of_nram = 244 * sizeof(float);
+  /* NRAM buffer
+   *
+   * |-- nram_save(OUT_DT) --|--copies_of_nram(244*float)--|
+   * | nram_save_limit_count | max_seg_iou_pad             |
+   *
+   * |-- copies_of_nram: 244 copies of ram --|
+   * | score           | valid_box     | temp_1~10 | intersect_pts_x/y |
+   * | 1               | 1             | 10        | 24x2              |
+   * | ordered_pts+x/y | temp_long_1~3 | dist_ram  | valid_pts         |
+   * | 24x2            | 24x3          | 24        | 24                |
+   * | nums_in_ram     | box1          | box2      | box1_buffer       |
+   * | 1               | 5             | 5         | 5                 |
+   *
+   * |-- reuse memory from dist_ram: 16 copies of ram --|
+   * | rotated_pts1/2_x/y                               |
+   * | 4x4                                              |
+   *
+   * |-- reuse memory from temp_long_1 + 5 : 16 copies of ram --|
+   * | vec1/2_x/y                                               |
+   * | 4x4                                                      |
+   *
+   */
+  limit =
+      (SIZE_NRAM_BUF - nram_save_limit_count * sizeof(OUT_DT)) / copies_of_nram;
+
+  int32_t max_seg_iou_pad = NMS_DOWN(limit, NMS_SIZE);
+  int32_t repeat_iou_compute = len_core / max_seg_iou_pad;
+  int32_t remain_iou_compute = len_core % max_seg_iou_pad;
+
+  // basic consistent memory layout
+  void *valid_box = (float *)score + max_seg_iou_pad;
+  void *temp1_ram = (float *)valid_box + max_seg_iou_pad;
+  void *temp2_ram = (float *)temp1_ram + max_seg_iou_pad;
+  void *temp3_ram = (float *)temp2_ram + max_seg_iou_pad;
+  void *temp4_ram = (float *)temp3_ram + max_seg_iou_pad;
+  void *temp5_ram = (float *)temp4_ram + max_seg_iou_pad;
+  void *temp6_ram = (float *)temp5_ram + max_seg_iou_pad;
+  void *temp7_ram = (float *)temp6_ram + max_seg_iou_pad;
+  void *temp8_ram = (float *)temp7_ram + max_seg_iou_pad;
+  void *temp9_ram = (float *)temp8_ram + max_seg_iou_pad;
+  void *temp10_ram = (float *)temp9_ram + max_seg_iou_pad;
+  void *intersect_pts_x = (float *)temp1_ram + 10 * max_seg_iou_pad;
+  void *intersect_pts_y = (float *)intersect_pts_x + 24 * max_seg_iou_pad;
+  void *ordered_pts_x = (float *)intersect_pts_y + 24 * max_seg_iou_pad;
+  void *ordered_pts_y = (float *)ordered_pts_x + 24 * max_seg_iou_pad;
+  void *temp_long_1 = (float *)ordered_pts_y + 24 * max_seg_iou_pad;
+  void *temp_long_2 = (float *)temp_long_1 + 24 * max_seg_iou_pad;
+  void *temp_long_3 = (float *)temp_long_2 + 24 * max_seg_iou_pad;
+  void *dist_ram = (float *)temp_long_3 + 24 * max_seg_iou_pad;
+  void *valid_pts = (float *)dist_ram + 24 * max_seg_iou_pad;
+  void *nums_in_ram = (float *)valid_pts + 24 * max_seg_iou_pad;
+  IN_DT *box1 = (IN_DT *)((float *)nums_in_ram + max_seg_iou_pad);
+  IN_DT *box2 = (IN_DT *)((float *)box1 + SINGLE_BOX_DIM * max_seg_iou_pad);
+  IN_DT *box1_buffer =
+      (IN_DT *)((float *)box2 + SINGLE_BOX_DIM * max_seg_iou_pad);
+
+  // reuse memory from dist_ram
+  void *rotated_pts1_x = (int8_t *)dist_ram;
+  void *rotated_pts1_y = (float *)rotated_pts1_x + 4 * max_seg_iou_pad;
+  void *rotated_pts2_x = (float *)rotated_pts1_y + 4 * max_seg_iou_pad;
+  void *rotated_pts2_y = (float *)rotated_pts2_x + 4 * max_seg_iou_pad;
+  // reuse memory from temp_long_1 + 5
+  void *vec1_x = (float *)temp_long_1 + 5 * max_seg_iou_pad;
+  void *vec1_y = (float *)vec1_x + 4 * max_seg_iou_pad;
+  void *vec2_x = (float *)vec1_y + 4 * max_seg_iou_pad;
+  void *vec2_y = (float *)vec2_x + 4 * max_seg_iou_pad;
+
+  // First, initialize ram with all 0, or could cause nan/inf unexcepted results
+  __bang_write_value((uint8_t *)score, copies_of_nram * max_seg_iou_pad,
+                     (uint8_t)0);
+
+  for (int keep = 0; keep < input_box_num; keep++) {
+    __sync_cluster();
+
+    /******FIND MAX START******/
+    int32_t max_index = 0;          //  the max score index
+    int32_t global_max_index = 0;   //  for U1
+    float max_area = 0;             //  the max socre area
+    max_box[0] = IN_DT(-INFINITY);  //  init -inf
+
+    // Computing the direction of memcpy inside loop
+    // to remove warnings(address space doesn't match) raises when compiling.
+    // Performance may drop in the 300 series if this computation is moved
+    // outside the loop.
+    boxes_load_dir = (boxes_load_dir == SRAM2NRAM) ? SRAM2NRAM : GDRAM2NRAM;
+    scores_load_dir = (scores_load_dir == SRAM2NRAM) ? SRAM2NRAM : GDRAM2NRAM;
+    scores_store_dir = (scores_store_dir == NRAM2SRAM) ? NRAM2SRAM : NRAM2GDRAM;
+
+    findCoreMaxBox(input_data_score, score, temp, max_box, input_x_ptr,
+                   input_y_ptr, input_dx_ptr, input_dy_ptr, scores_load_dir,
+                   input_offset, repeat, remain, remain_pad, max_seg_pad,
+                   max_index);
+
+    if (core_limit == 1) {
+      global_max_index = max_index;
+    } else if (core_limit == 4) {
+      __sync_cluster();
+      findClusterMaxBox(sram, max_box, temp, input_data_score, core_limit);
+      global_max_index = ((uint32_t *)(max_box + 5))[0];
+    }
+
+    if (core_limit == 1) {
+      if (float(max_box[0]) == float(-INFINITY)) {
+        break;
+      }
+    } else {
+      if (float(max_box[0]) == float(-INFINITY)) {
+        if (coreId == 0) {
+          exit_flag[0] = 1;
+        }
+      }
+      __sync_cluster();
+      if (exit_flag[0] == 1) {
+        break;
+      }
+    }
+
+    max_area = 1.0f * max_box[3] * max_box[4];
+    // by now, we get: max_score|max_index|max_box|max_area
+    /******FIND MAX END******/
+
+    // save result
+    nram_save[nram_save_count++] = global_max_index;
+    output_box_num++;
+
+    if (nram_save_count == nram_save_limit_count) {
+      if (taskId == 0) {
+        __memcpy(output_data, nram_save, nram_save_count * sizeof(OUT_DT),
+                 NRAM2GDRAM);
+      }
+      output_data += nram_save_count;
+      nram_save_count = 0;
+    }
+
+    // suppress max_box's score as -inf
+    if (!__is_mpu() && taskId == 0) {
+      storeGpr(input_data_score + global_max_index, IN_DT(-INFINITY));
+    }
+    __sync_all_ipu_within_cluster();
+
+    // prepare box1, also is the max_box
+    // x
+    __bang_write_value((float *)box1, max_seg_iou_pad, float(max_box[1]));
+    // y
+    __bang_write_value((float *)box1 + max_seg_iou_pad, max_seg_iou_pad,
+                       float(max_box[2]));
+    // dx
+    __bang_write_value((float *)box1 + 2 * max_seg_iou_pad, max_seg_iou_pad,
+                       float(max_box[3]));
+    // dy
+    __bang_write_value((float *)box1 + 3 * max_seg_iou_pad, max_seg_iou_pad,
+                       float(max_box[4]));
+    // angle
+    if (!__is_mpu()) {
+      __bang_write_value((float *)box1 + 4 * max_seg_iou_pad, max_seg_iou_pad,
+                         (float)loadGpr(input_angle_ptr + global_max_index));
+    }
+
+    // box1 5xN
+    __memcpy(box1_buffer, box1,
+             max_seg_iou_pad * SINGLE_BOX_DIM * sizeof(float), NRAM2NRAM);
+
+    // update score
+    for (int i = 0; i <= repeat_iou_compute; i++) {
+      if (i == repeat_iou_compute && remain_iou_compute == 0) {
+        break;
+      }
+      int seg_len = max_seg_iou_pad;
+      int cpy_len =
+          (i == repeat_iou_compute) ? remain_iou_compute : max_seg_iou_pad;
+      int half_offset =
+          std::is_same<IN_DT, half>::value ? max_seg_iou_pad * 5 : 0;
+      // score
+      __memcpy(score, input_data_score + input_offset + i * max_seg_iou_pad,
+               cpy_len * sizeof(IN_DT), scores_load_dir);
+      // x,y,w,h
+      __memcpy(box2 + half_offset,
+               input_x_ptr + input_offset + i * max_seg_iou_pad,
+               cpy_len * sizeof(IN_DT), boxes_load_dir, seg_len * sizeof(IN_DT),
+               input_box_num * sizeof(IN_DT), SINGLE_BOX_DIM - 1);
+
+      if (std::is_same<IN_DT, half>::value) {
+        __bang_half2float((float *)box2, (half *)(box2 + half_offset),
+                          seg_len * SINGLE_BOX_DIM);
+      }
+
+      // Initialize valid_box, set actual_box_num boxes to 1, else set to 0
+      __bang_write_value(((float *)valid_box), seg_len, 1.0f);
+      if (cpy_len < seg_len) {
+        __bang_write_value((float *)valid_box + cpy_len, seg_len - cpy_len,
+                           (float)0);
+      }
+
+      // Each box data: x, y, w, h, a
+      // area1 = box1.h * box1.w; (max_area)
+      // area2 = box2.h * box2.w;
+      __bang_mul((float *)temp10_ram, (float *)box2 + seg_len * 2,
+                 (float *)box2 + seg_len * 3, seg_len);
+
+      //  if (area1 < 1e-14 || area2 < 1e-14) { iou is 0.f; }
+      const float area_thres = (float)1e-14;
+      if (max_area < area_thres) {
+        __bang_write_value((float *)valid_box, seg_len, 0.0f);
+      }
+      __bang_lt_scalar((float *)temp2_ram, (float *)temp10_ram, area_thres,
+                       seg_len);
+      __bang_not((float *)temp2_ram, (float *)temp2_ram, seg_len);
+      __bang_and((float *)valid_box, (float *)valid_box, (float *)temp2_ram,
+                 seg_len);
+      __bang_move((void *)temp9_ram, (void *)valid_box,
+                  seg_len * sizeof(float));
+      // 1. Calculate new points
+      // center_shift_x = (box1_raw.x_ctr + box2_raw.x_ctr) / 2.0;  ----temp1
+      // center_shift_y = (box1_raw.y_ctr + box2_raw.y_ctr) / 2.0;  ----temp2
+      __bang_add((float *)temp1_ram, (float *)box1_buffer, (float *)box2,
+                 seg_len);
+      __bang_add((float *)temp2_ram, (float *)box1_buffer + seg_len,
+                 (float *)box2 + seg_len, seg_len);
+      __bang_mul_scalar((float *)temp1_ram, (float *)temp1_ram, (float)0.5,
+                        seg_len);
+      __bang_mul_scalar((float *)temp2_ram, (float *)temp2_ram, (float)0.5,
+                        seg_len);
+      // box1.x_ctr = box1_raw.x_ctr - center_shift_x;
+      // box1.y_ctr = box1_raw.y_ctr - center_shift_y;
+      // box2.x_ctr = box2_raw.x_ctr - center_shift_x;
+      // box2.y_ctr = box2_raw.y_ctr - center_shift_y;
+      __bang_sub((float *)box1, (float *)box1_buffer, (float *)temp1_ram,
+                 seg_len);
+      __bang_sub((float *)box1 + seg_len, (float *)box1_buffer + seg_len,
+                 (float *)temp2_ram, seg_len);
+      __bang_sub((float *)box2, (float *)box2, (float *)temp1_ram, seg_len);
+      __bang_sub((float *)box2 + seg_len, (float *)box2 + seg_len,
+                 (float *)temp2_ram, seg_len);
+
+      // 2. Calculate rotated vertices
+      getRotatedVertices((float *)rotated_pts1_x, (float *)rotated_pts1_y,
+                         (float *)box1, (float *)temp1_ram, (float *)temp2_ram,
+                         (float *)temp3_ram, (float *)temp4_ram, seg_len);
+      getRotatedVertices((float *)rotated_pts2_x, (float *)rotated_pts2_y,
+                         (float *)box2, (float *)temp1_ram, (float *)temp2_ram,
+                         (float *)temp3_ram, (float *)temp4_ram, seg_len);
+
+      // initialize valid_pts, nums_in
+      __bang_write_value((float *)valid_pts, 24 * seg_len, (float)0);
+      __bang_write_value((float *)nums_in_ram, seg_len, (float)0);
+
+      // 3. Get all intersection points
+      getIntersectionPoints(
+          (float *)rotated_pts1_x, (float *)rotated_pts1_y,
+          (float *)rotated_pts2_x, (float *)rotated_pts2_y, (float *)vec1_x,
+          (float *)vec1_y, (float *)vec2_x, (float *)vec2_y,
+          (float *)intersect_pts_x, (float *)intersect_pts_y,
+          (float *)valid_pts, (float *)nums_in_ram, (float *)temp1_ram,
+          (float *)temp2_ram, (float *)temp3_ram, (float *)temp4_ram,
+          (float *)temp5_ram, (float *)temp6_ram, (float *)temp7_ram,
+          (float *)temp8_ram, seg_len);
+
+      // Where nums_in <= 2, set valid_box to false
+      __bang_le_scalar((float *)temp1_ram, (float *)nums_in_ram, (float)2,
+                       seg_len);
+      __bang_not((float *)temp1_ram, (float *)temp1_ram, seg_len);
+      __bang_and((float *)valid_box, (float *)valid_box, (float *)temp1_ram,
+                 seg_len);
+      __bang_cycle_and((float *)valid_pts, (float *)valid_pts,
+                       (float *)valid_box, 24 * seg_len, seg_len);
+
+      // 4. Convex-hull-graham to order the intersection points in clockwise
+      // order and find the contour area
+
+      convexHullGraham(
+          (float *)intersect_pts_x, (float *)intersect_pts_y,
+          (float *)ordered_pts_x, (float *)ordered_pts_y, (float *)dist_ram,
+          (float *)valid_box, (float *)valid_pts, (float *)nums_in_ram,
+          (float *)temp1_ram, (float *)temp2_ram, (float *)temp3_ram,
+          (float *)temp_long_1, (float *)temp_long_2, (float *)temp_long_3,
+          seg_len, seg_len);
+      // 5. Calculate polygon area
+      // set temp1 = intersection part area
+      polygonArea((float *)ordered_pts_x, (float *)ordered_pts_y,
+                  (float *)valid_box, (float *)valid_pts, (float *)nums_in_ram,
+                  (float *)temp1_ram, (float *)temp2_ram, (float *)temp3_ram,
+                  (float *)temp4_ram, (float *)temp5_ram, (float *)temp6_ram,
+                  (float *)temp7_ram, (float *)temp8_ram, seg_len);
+
+#if __BANG_ARCH__ == 372
+      // calculate finally ious according to mode
+      __bang_write_value((float *)temp4_ram, seg_len, float(max_area));
+      calIntersectIou((float *)temp2_ram, (float *)temp4_ram,
+                      (float *)temp10_ram, (float *)temp1_ram,
+                      (float *)temp2_ram, /*mode=*/0, seg_len);
+      __bang_float2int32((int32_t *)temp9_ram, (float *)temp9_ram, seg_len, 0);
+      __bang_lut((int32_t *)temp9_ram, (uint32_t *)temp9_ram,
+                 (int32_t *)table_float, seg_len, TABLE_LENGTH);
+      __bang_band((int8_t *)temp2_ram, (int8_t *)temp2_ram, (int8_t *)temp9_ram,
+                  seg_len * sizeof(float));
+      // temp1: 1 = area_I / area_U > iou_threshold, 0 = else
+      __bang_gt_scalar((float *)temp1_ram, (float *)temp2_ram, iou_threshold,
+                       seg_len);
+#else
+      // get the area_U(temp2): area2(temp10) + area1(max_area) - area_I(temp1)
+      __bang_add_scalar((float *)temp2_ram, (float *)temp10_ram,
+                        float(max_area), seg_len);
+      __bang_sub((float *)temp2_ram, (float *)temp2_ram, (float *)temp1_ram,
+                 seg_len);
+      // temp2: iou_threshold * area_U
+      __bang_mul_scalar((float *)temp2_ram, (float *)temp2_ram, iou_threshold,
+                        seg_len);
+      // temp1: 1 = area_I > iou_threshold * area_U, 0 = else
+      __bang_gt((float *)temp1_ram, (float *)temp1_ram, (float *)temp2_ram,
+                seg_len);
+      if (iou_threshold < 0) {
+        __bang_not((float *)temp8_ram, (float *)temp9_ram, seg_len);
+        __bang_or((float *)temp1_ram, (float *)temp1_ram, (float *)temp8_ram,
+                  seg_len);
+      } else {
+        __bang_and((float *)temp1_ram, (float *)temp1_ram, (float *)temp9_ram,
+                   seg_len);
+      }
+#endif
+      if (std::is_same<IN_DT, half>::value) {
+        __bang_float2half_dn((half *)temp1_ram, (float *)temp1_ram, seg_len);
+      }
+
+      // temp1: 1->-inf, 0->inf
+      __bang_fusion(FUSION_FSM, (IN_DT *)temp1_ram, (IN_DT *)temp1_ram,
+                    IN_DT(0.5), IN_DT(-INFINITY), seg_len);
+      // score: keep value if inf, suppressed if -inf
+      __bang_minequal((IN_DT *)score, (IN_DT *)score, (IN_DT *)temp1_ram,
+                      seg_len);
+
+      __memcpy(input_data_score + input_offset + i * max_seg_iou_pad, score,
+               cpy_len * sizeof(IN_DT), scores_store_dir,
+               cpy_len * sizeof(IN_DT), cpy_len * sizeof(IN_DT), 0);
+    }
+  }
+  if (clusterId == 0 && coreId == 0 && nram_save_count) {
+    __memcpy(output_data, nram_save, nram_save_count * sizeof(OUT_DT),
+             NRAM2GDRAM);
+  }
 }
 
-__mlu_func__ float signedArea(XY *v, int n){
-    float area = 0;
-    for(int i=2; i<n; ++i){
-        area += side(v[0], v[i-1], v[i]);
+template <typename T>
+__mlu_global__ void MLUKernelNmsRotated(const T *boxes, T *input_boxes,
+                                        const T *scores, T *input_scores,
+                                        int32_t *output, int32_t *result_num,
+                                        const int32_t box_num,
+                                        const int32_t box_dim,
+                                        const float iou_threshold) {
+  // PERF_TIME_BEGIN();
+  BoxesTranpose(boxes, input_boxes, box_num, box_dim);
+  __sync_cluster();
+  T *scores_data = input_scores;
+  T *boxes_data = (T *)input_boxes;
+  T *exit = (T *)sram_buffer;
+  T *sram = (T *)((int32_t *)sram_buffer + 1);
+  mluMemcpyDirection_t scores_load_dir = GDRAM2NRAM;
+  mluMemcpyDirection_t scores_store_dir = NRAM2GDRAM;
+  mluMemcpyDirection_t boxes_load_dir = GDRAM2NRAM;
+  int32_t output_box_num = 0;
+  int32_t cluster_score_size = box_num * sizeof(T);
+  int32_t cluster_boxes_size = box_num * SINGLE_BOX_DIM * sizeof(T);
+  T *scores_data_sram = NULL;
+  T *boxes_data_sram = NULL;
+
+  if (clusterDim == 1 &&
+      (SIZE_SRAM_BUF - REDUCE_NUM * sizeof(T)) > cluster_score_size) {
+    scores_data_sram = sram + REDUCE_NUM * coreDim;
+    scores_load_dir = SRAM2NRAM;
+    scores_store_dir = NRAM2SRAM;
+    if (__is_mpu()) {
+      __memcpy(scores_data_sram, scores, cluster_score_size, GDRAM2SRAM);
     }
-    return area*0.5f;
+  } else {
+    if (taskId == 0) {
+      __memcpy(scores_data, scores, cluster_score_size, GDRAM2GDRAM);
+    }
+  }
+  if (clusterDim == 1 && (SIZE_SRAM_BUF - REDUCE_NUM * sizeof(T) -
+                          cluster_score_size) >= cluster_boxes_size) {
+    boxes_load_dir = SRAM2NRAM;
+    boxes_data_sram = sram + REDUCE_NUM * coreDim + box_num;
+    if (__is_mpu()) {
+      __memcpy(boxes_data_sram, input_boxes, cluster_boxes_size, GDRAM2SRAM);
+    }
+  }
+  __sync_cluster();
+
+  if (clusterDim == 1 && (SIZE_SRAM_BUF - REDUCE_NUM * sizeof(T) -
+                          cluster_score_size) >= cluster_boxes_size) {
+    nms_detection(output_box_num, output, scores_data_sram, boxes_data_sram,
+                  sram, taskDim, box_num, iou_threshold, scores_load_dir,
+                  scores_store_dir, boxes_load_dir, exit);
+  } else {
+    nms_detection(output_box_num, output, scores_data, boxes_data, sram,
+                  taskDim, box_num, iou_threshold, scores_load_dir,
+                  scores_store_dir, boxes_load_dir, exit);
+  }
+
+  if (taskId == 0) {
+    result_num[0] = output_box_num;
+  }
+  // PERF_TIME_END();
 }
 
-__mlu_func__ void corners(const float *r, XY *v, int kind){
-    for(int i=0; i<4; ++i){
-        int right = i==1 || i==2;
-        int bottom = i>=2;
-        if(kind == 4){
-            v[i] = {r[right*2], r[bottom*2+1]};
-        }else if(kind == 5){
-            float u = (right ? 0.5f : -0.5f)*r[2];
-            float w = (bottom ? 0.5f : -0.5f)*r[3];
-            v[i] = {r[0]+u*cosf(r[4])-w*sinf(r[4]), r[1]+u*sinf(r[4])+w*cosf(r[4])};
-        }else{
-            v[i] = {r[2*i], r[2*i+1]};
-        }
-    }
+mluOpStatus_t MLUOP_WIN_API KernelNmsRotated(
+    cnrtDim3_t k_dim, cnrtFunctionType_t k_type, cnrtQueue_t queue,
+    const void *boxes, void *box_workspace, const void *scores,
+    void *scores_workspace, void *output, int32_t *result_num,
+    const int32_t box_num, const int32_t box_dim, const float iou_threshold) {
+  KERNEL_CHECK(MLUKernelNmsRotated<<<k_dim, k_type, queue>>>(
+      (float *)boxes, (float *)box_workspace, (float *)scores,
+      (float *)scores_workspace, (int32_t *)output, (int32_t *)result_num,
+      box_num, box_dim, iou_threshold));
+  return MLUOP_STATUS_SUCCESS;
 }
 
-// Clip a convex quadrilateral against the four oriented edges of the other.
-__mlu_func__ float overlap(const float *a, const float *b, int kind, int mode){
-    XY src[12], tmp[12], clip[4];
-    corners(a, src, kind);
-    corners(b, clip, kind);
-    float area = fabsf(signedArea(src, 4));
-    float other = signedArea(clip, 4);
-    float sign = other<0 ? -1.0f : 1.0f;
-    int n = 4;
-    for(int k=0; k<4 && n>=3; ++k){
-        int m = 0;
-        for(int i=0; i<n; ++i){
-            XY p = src[i];
-            XY q = src[(i+1)%n];
-            float u = sign*side(clip[k], clip[(k+1)%4], p);
-            float v = sign*side(clip[k], clip[(k+1)%4], q);
-            if(u>=0 && m<12){
-                tmp[m++] = p;
-            }
-            if(u*v<0 && m<12){
-                float t = u/(u-v);
-                tmp[m++] = {p.x+t*(q.x-p.x), p.y+t*(q.y-p.y)};
-            }
-        }
-        n = m;
-        for(int i=0; i<n; ++i){
-            src[i] = tmp[i];
-        }
+
+static size_t bench_num(const int *s, int index){
+    const int *t = s+8*index;
+    size_t num = 1;
+    for(int i=0; i<t[0]; ++i){
+        num *= t[3+i];
     }
-    float inter = fabsf(signedArea(src, n));
-    float denom = mode ? area : area+fabsf(other)-inter;
-    return denom>0 ? inter/denom : 0.0f;
+    return num;
 }
 
-__mlu_global__ void bench_nms_rotated(const float *x0, const float *x1, int *x2, int *x3, int n, float threshold){
-    __nram__ int order[1024];
-    if(n > 1024){
-        return;
-    }
-    const float *score = x1;
-    int stride = 1;
-    for(int i=0; i<n; ++i){
-        int j = i;
-        while(j>0 && score[order[j-1]*stride]<score[i*stride]){
-            order[j] = order[j-1];
-            --j;
-        }
-        order[j] = i;
-    }
-    int kept = 0;
-    for(int i=0; i<n; ++i){
-        int id = order[i];
-
-        bool accept = true;
-        for(int j=0; j<kept; ++j){
-            if(overlap(x0+id*5, x0+x2[j]*5, 5, 0) > threshold){
-                accept = false;
-                break;
-            }
-        }
-        if(accept){
-            x2[kept++] = id;
-        }
-    }
-    x3[0] = kept;
-    for(int i=kept; i<n; ++i){
-        x2[i] = 0;
-    }
+static size_t bench_bytes(const int *s, int index){
+    const int widths[] = {4, 2, 4, 8, 1, 2, 8};
+    return bench_num(s, index)*widths[s[index*8+1]];
 }
 
-extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
-    cnrtDim3_t dim = {1, 1, 1};
-    bench_nms_rotated<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], (int *)p[3], s[3], a[0]);
+extern "C" size_t bench_workspace_bytes(const int *s){
+    return bench_bytes(s, 0)+bench_bytes(s, 1);
+}
+
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *scratch){
+    int device = -1, cores = 0;
+    CNcontext context;
+    CNctxConfigParam config;
+    if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
+       cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
+       cnCtxGetCurrent(&context)!=CN_SUCCESS ||
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
+       cores<=0 || config.visibleClusterNumber<=0){
+        return -1;
+    }
+    const uint32_t clusters = config.visibleClusterNumber;
+    const uint32_t total = clusters*cores;
+    cnrtQueue_t queue = (cnrtQueue_t)stream;
+    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
+    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
+    int status = 0;
+    if(!scratch){
+        return -2;
+    }
+    dim.y = 1;
+    void *scores = (uint8_t *)scratch+bench_bytes(s, 0);
+    status = KernelNmsRotated(dim, kind, queue, p[0], scratch, p[1], scores, p[2], (int32_t *)p[3], s[3], s[4], a[0]);
+    if(status){
+        return status;
+    }
     return (int)cnrtGetLastError();
 }

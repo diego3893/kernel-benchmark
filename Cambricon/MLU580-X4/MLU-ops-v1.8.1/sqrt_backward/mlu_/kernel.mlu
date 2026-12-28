@@ -1,45 +1,870 @@
+// Cambricon/mlu-ops v1.8.1, 9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+// Port of kernels/sqrt/sqrt_union1.mlu for the dense benchmark cases.
+
 #include <bang.h>
 #include <cnrt.h>
+#include <cn_api.h>
+#include "mlu_op.h"
+#include "kernels/kernel.h"
+#include <algorithm>
+#include <cmath>
+#include <stdint.h>
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+#include "kernels/sqrt/sqrt.h"
 
-template<typename T>
-__mlu_global__ void bench_sqrt_backward(const T *x0, const T *x1, T *x2, int n){
-    __nram__ float x[2048];
-    __nram__ float y[2048];
-    __nram__ half tmp[2048];
-    for(int start=taskId*2048; start<n; start+=taskDim*2048){
-        int count = n-start<2048 ? n-start : 2048;
-        int width = (count+127)/128*128;
-        __bang_write_value(x, 2048, 1.0f);
-        if(sizeof(T) == sizeof(float)){
-            __memcpy(x, x0+start, count*sizeof(T), GDRAM2NRAM);
-        }else{
-            __memcpy(tmp, x0+start, count*sizeof(T), GDRAM2NRAM);
-            __bang_half2float(x, tmp, count);
-        }
-        __bang_write_value(y, 2048, 1.0f);
-        if(sizeof(T) == sizeof(float)){
-            __memcpy(y, x1+start, count*sizeof(T), GDRAM2NRAM);
-        }else{
-            __memcpy(tmp, x1+start, count*sizeof(T), GDRAM2NRAM);
-            __bang_half2float(y, tmp, count);
-        }
-        __bang_div(x, y, x, width);
-        __bang_mul_scalar(x, x, 0.5f, width);
-        if(sizeof(T) == sizeof(float)){
-            __memcpy(x2+start, x, count*sizeof(T), NRAM2GDRAM);
-        }else{
-            __bang_float2half_rn(tmp, x, width);
-            __memcpy(x2+start, tmp, count*sizeof(T), NRAM2GDRAM);
-        }
-    }
+
+
+
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+#ifndef KERNELS_BINARY_OP_BINARY_OP_3PIPELINE_H_
+#define KERNELS_BINARY_OP_BINARY_OP_3PIPELINE_H_
+
+#include "kernels/kernel.h"
+#include "kernels/debug.h"
+#include "kernels/utils/common.h"
+
+#define BINARY_ALIGN_NUM 64
+#define BINARY_NRAM_SIZE (MAX_NRAM_SIZE + REM_FOR_STACK - 112 * 1024)
+#define BINARY_SRAM_SIZE (CORE_DIM * BINARY_NRAM_SIZE)
+
+#define BINARY_OP_KERNEL_3PIPELINE_DECLARE(Op, Prefer)                  \
+  template <typename DType_in1, typename DType_in2, typename DType_out, \
+            typename... Args>                                           \
+  __mlu_global__ void MLUBlockKernel3StagePipeline##Op##Prefer(         \
+      int8_t *x, int8_t *y, int8_t *z, size_t element_num, Args... args);
+
+#define BINARY_OP_KERNEL_3PIPELINE(Op, Prefer)                                \
+  template <typename DType_in1, typename DType_in2, typename DType_out,       \
+            typename... Args>                                                 \
+  __mlu_global__ void MLUBlockKernel3StagePipeline##Op##Prefer(               \
+      int8_t *input1_gdram, int8_t *input2_gdram, int8_t *output_gdram,       \
+      size_t element_num, Args... args) {                                     \
+    if (__is_mpu()) {                                                         \
+      return;                                                                 \
+    }                                                                         \
+    size_t output_input1_gap = 0, output_input2_gap = 0, ping_pong_gap = 0;   \
+    size_t auxiliary_a_gap = 0, auxiliary_b_gap = 0, auxiliary_c_gap = 0;     \
+    size_t span_num_deal = 0;                                                 \
+    size_t align_num =                                                        \
+        (sizeof(DType_out) == 1) ? NFU_ALIGN_SIZE : BINARY_ALIGN_NUM;         \
+    auxFunc3##Op##Prefer<DType_in1, DType_in2, DType_out>(                    \
+        output_input1_gap, output_input2_gap, ping_pong_gap, auxiliary_a_gap, \
+        auxiliary_b_gap, auxiliary_c_gap, span_num_deal, align_num, args...); \
+    const size_t num_rem = element_num % taskDim;                             \
+    size_t num_per_core = element_num / taskDim;                              \
+    const int8_t *const input1_start =                                        \
+        input1_gdram + taskId * num_per_core * sizeof(DType_in1);             \
+    const int8_t *const input2_start =                                        \
+        input2_gdram + taskId * num_per_core * sizeof(DType_in2);             \
+    int8_t *const output_start =                                              \
+        output_gdram + taskId * num_per_core * sizeof(DType_out);             \
+    if (num_rem > 0 && taskId == taskDim - 1) {                               \
+      num_per_core = num_per_core + num_rem;                                  \
+    }                                                                         \
+                                                                              \
+    const int32_t repeat = num_per_core / span_num_deal;                      \
+    const size_t rem = num_per_core % span_num_deal;                          \
+    const size_t align_rem = CEIL_ALIGN(rem, align_num);                      \
+    int8_t *ping_output = nram_buffer;                                        \
+    int8_t *ping_input1 = nram_buffer + output_input1_gap;                    \
+    int8_t *ping_input2 = nram_buffer + output_input2_gap;                    \
+    int8_t *auxiliary_a = nram_buffer + auxiliary_a_gap;                      \
+    int8_t *auxiliary_b = nram_buffer + auxiliary_b_gap;                      \
+    int8_t *auxiliary_c = nram_buffer + auxiliary_c_gap;                      \
+    const size_t span_load_input1_size = span_num_deal * sizeof(DType_in1);   \
+    const size_t span_load_input2_size = span_num_deal * sizeof(DType_in2);   \
+    const size_t span_store_size = span_num_deal * sizeof(DType_out);         \
+                                                                              \
+    if (repeat > 0) {                                                         \
+      __memcpy_async(ping_input1, input1_start, span_load_input1_size,        \
+                     GDRAM2NRAM);                                             \
+      __memcpy_async(ping_input2, input2_start, span_load_input2_size,        \
+                     GDRAM2NRAM);                                             \
+      __asm__ volatile("sync;");                                              \
+    }                                                                         \
+    if (repeat > 1) {                                                         \
+      __memcpy_async(ping_input1 + ping_pong_gap,                             \
+                     input1_start + span_load_input1_size,                    \
+                     span_load_input1_size, GDRAM2NRAM);                      \
+      __memcpy_async(ping_input2 + ping_pong_gap,                             \
+                     input2_start + span_load_input2_size,                    \
+                     span_load_input2_size, GDRAM2NRAM);                      \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output, ping_input1, ping_input2, auxiliary_a, auxiliary_b,    \
+          auxiliary_c, span_num_deal, span_num_deal, args...);                \
+      __asm__ volatile("sync;");                                              \
+    }                                                                         \
+    for (int32_t i = 0; i < repeat - 2; ++i) {                                \
+      __memcpy_async(output_start + i * span_store_size,                      \
+                     ping_output + (i % 2) * ping_pong_gap, span_store_size,  \
+                     NRAM2GDRAM);                                             \
+      __memcpy_async(ping_input1 + (i % 2) * ping_pong_gap,                   \
+                     input1_start + (i + 2) * span_load_input1_size,          \
+                     span_load_input1_size, GDRAM2NRAM);                      \
+      __memcpy_async(ping_input2 + (i % 2) * ping_pong_gap,                   \
+                     input2_start + (i + 2) * span_load_input2_size,          \
+                     span_load_input2_size, GDRAM2NRAM);                      \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output + ((i + 1) % 2) * ping_pong_gap,                        \
+          ping_input1 + ((i + 1) % 2) * ping_pong_gap,                        \
+          ping_input2 + ((i + 1) % 2) * ping_pong_gap, auxiliary_a,           \
+          auxiliary_b, auxiliary_c, span_num_deal, span_num_deal, args...);   \
+      __asm__ volatile("sync;");                                              \
+    }                                                                         \
+    if (repeat > 1) {                                                         \
+      __memcpy_async(output_start + (repeat - 2) * span_store_size,           \
+                     ping_output + ((repeat - 2) % 2) * ping_pong_gap,        \
+                     span_store_size, NRAM2GDRAM);                            \
+    }                                                                         \
+    if (rem > 0) {                                                            \
+      __memcpy_async(ping_input1 + (repeat % 2) * ping_pong_gap,              \
+                     input1_start + repeat * span_load_input1_size,           \
+                     rem * sizeof(DType_in1), GDRAM2NRAM);                    \
+      __memcpy_async(ping_input2 + (repeat % 2) * ping_pong_gap,              \
+                     input2_start + repeat * span_load_input2_size,           \
+                     rem * sizeof(DType_in2), GDRAM2NRAM);                    \
+    }                                                                         \
+    if (repeat > 0) {                                                         \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output + ((repeat - 1) % 2) * ping_pong_gap,                   \
+          ping_input1 + ((repeat - 1) % 2) * ping_pong_gap,                   \
+          ping_input2 + ((repeat - 1) % 2) * ping_pong_gap, auxiliary_a,      \
+          auxiliary_b, auxiliary_c, span_num_deal, span_num_deal, args...);   \
+    }                                                                         \
+    __asm__ volatile("sync;");                                                \
+    if (repeat > 0) {                                                         \
+      __memcpy_async(output_start + (repeat - 1) * span_store_size,           \
+                     ping_output + ((repeat - 1) % 2) * ping_pong_gap,        \
+                     span_store_size, NRAM2GDRAM);                            \
+    }                                                                         \
+    if (rem > 0) {                                                            \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output + (repeat % 2) * ping_pong_gap,                         \
+          ping_input1 + (repeat % 2) * ping_pong_gap,                         \
+          ping_input2 + (repeat % 2) * ping_pong_gap, auxiliary_a,            \
+          auxiliary_b, auxiliary_c, align_rem, rem, args...);                 \
+      __asm__ volatile("sync;");                                              \
+      __memcpy_async(output_start + repeat * span_store_size,                 \
+                     ping_output + (repeat % 2) * ping_pong_gap,              \
+                     rem * sizeof(DType_out), NRAM2GDRAM);                    \
+    }                                                                         \
+  }
+
+// Divide tasks in host
+#define BINARY_OP_KERNEL_3PIPELINE_V2_DECLARE(Op, Prefer)               \
+  template <typename DType_in1, typename DType_in2, typename DType_out, \
+            typename... Args>                                           \
+  __mlu_global__ void MLUBlockKernel3StagePipelineV2##Op##Prefer(       \
+      int8_t *x, int8_t *y, int8_t *z, size_t normal_core_elem_num,     \
+      size_t tail_core_elem_num, Args... args);
+
+#define BINARY_OP_KERNEL_3PIPELINE_V2(Op, Prefer)                             \
+  template <typename DType_in1, typename DType_in2, typename DType_out,       \
+            typename... Args>                                                 \
+  __mlu_global__ void MLUBlockKernel3StagePipelineV2##Op##Prefer(             \
+      int8_t *input1_gdram, int8_t *input2_gdram, int8_t *output_gdram,       \
+      size_t normal_core_elem_num, size_t tail_core_elem_num, Args... args) { \
+    const int8_t *const input1_start =                                        \
+        input1_gdram + taskId * normal_core_elem_num * sizeof(DType_in1);     \
+    const int8_t *const input2_start =                                        \
+        input2_gdram + taskId * normal_core_elem_num * sizeof(DType_in2);     \
+    int8_t *const output_start =                                              \
+        output_gdram + taskId * normal_core_elem_num * sizeof(DType_out);     \
+    const size_t num_cur_core =                                               \
+        (taskId + 1 == taskDim) ? tail_core_elem_num : normal_core_elem_num;  \
+                                                                              \
+    size_t output_input1_gap = 0, output_input2_gap = 0, ping_pong_gap = 0;   \
+    size_t auxiliary_a_gap = 0, auxiliary_b_gap = 0, auxiliary_c_gap = 0;     \
+    size_t span_num_deal = 0;                                                 \
+    size_t align_num =                                                        \
+        (sizeof(DType_out) == 1) ? NFU_ALIGN_SIZE : BINARY_ALIGN_NUM;         \
+    auxFunc3##Op##Prefer<DType_in1, DType_in2, DType_out>(                    \
+        output_input1_gap, output_input2_gap, ping_pong_gap, auxiliary_a_gap, \
+        auxiliary_b_gap, auxiliary_c_gap, span_num_deal, align_num, args...); \
+                                                                              \
+    const uint32_t repeat = num_cur_core / span_num_deal;                     \
+    const size_t rem = num_cur_core % span_num_deal;                          \
+    const size_t align_rem = CEIL_ALIGN(rem, align_num);                      \
+    int8_t *ping_output = nram_buffer;                                        \
+    int8_t *ping_input1 = nram_buffer + output_input1_gap;                    \
+    int8_t *ping_input2 = nram_buffer + output_input2_gap;                    \
+    int8_t *auxiliary_a = nram_buffer + auxiliary_a_gap;                      \
+    int8_t *auxiliary_b = nram_buffer + auxiliary_b_gap;                      \
+    int8_t *auxiliary_c = nram_buffer + auxiliary_c_gap;                      \
+    const size_t span_load_input1_size = span_num_deal * sizeof(DType_in1);   \
+    const size_t span_load_input2_size = span_num_deal * sizeof(DType_in2);   \
+    const size_t span_store_size = span_num_deal * sizeof(DType_out);         \
+                                                                              \
+    if (repeat > 0) {                                                         \
+      __memcpy_async(ping_input1, input1_start, span_load_input1_size,        \
+                     GDRAM2NRAM);                                             \
+      __memcpy_async(ping_input2, input2_start, span_load_input2_size,        \
+                     GDRAM2NRAM);                                             \
+      __asm__ volatile("sync;");                                              \
+    }                                                                         \
+    if (repeat > 1) {                                                         \
+      __memcpy_async(ping_input1 + ping_pong_gap,                             \
+                     input1_start + span_load_input1_size,                    \
+                     span_load_input1_size, GDRAM2NRAM);                      \
+      __memcpy_async(ping_input2 + ping_pong_gap,                             \
+                     input2_start + span_load_input2_size,                    \
+                     span_load_input2_size, GDRAM2NRAM);                      \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output, ping_input1, ping_input2, auxiliary_a, auxiliary_b,    \
+          auxiliary_c, span_num_deal, span_num_deal, args...);                \
+      __asm__ volatile("sync;");                                              \
+    }                                                                         \
+    const uint32_t lcs_loop_num = repeat >= 2 ? (repeat - 2) : 0;             \
+    uint32_t ith_buffer_offset = 0;                                           \
+    uint32_t i_plus_th_buffer_offset = ith_buffer_offset ^ ping_pong_gap;     \
+    for (uint32_t i = 0; i < lcs_loop_num; ++i) {                             \
+      __memcpy_async(output_start + i * span_store_size,                      \
+                     ping_output + ith_buffer_offset, span_store_size,        \
+                     NRAM2GDRAM);                                             \
+      __memcpy_async(ping_input1 + ith_buffer_offset,                         \
+                     input1_start + (i + 2) * span_load_input1_size,          \
+                     span_load_input1_size, GDRAM2NRAM);                      \
+      __memcpy_async(ping_input2 + ith_buffer_offset,                         \
+                     input2_start + (i + 2) * span_load_input2_size,          \
+                     span_load_input2_size, GDRAM2NRAM);                      \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output + i_plus_th_buffer_offset,                              \
+          ping_input1 + i_plus_th_buffer_offset,                              \
+          ping_input2 + i_plus_th_buffer_offset, auxiliary_a, auxiliary_b,    \
+          auxiliary_c, span_num_deal, span_num_deal, args...);                \
+      ith_buffer_offset = ith_buffer_offset ^ ping_pong_gap;                  \
+      i_plus_th_buffer_offset = ith_buffer_offset ^ ping_pong_gap;            \
+      __asm__ volatile("sync;");                                              \
+    }                                                                         \
+    if (repeat > 1) {                                                         \
+      const uint32_t lcs_loop_num_th_buffer_offset = ith_buffer_offset;       \
+      __memcpy_async(output_start + lcs_loop_num * span_store_size,           \
+                     ping_output + lcs_loop_num_th_buffer_offset,             \
+                     span_store_size, NRAM2GDRAM);                            \
+    }                                                                         \
+    const uint32_t repeat_th_buffer_offset =                                  \
+        (repeat == 1) ? i_plus_th_buffer_offset : ith_buffer_offset;          \
+    if (rem > 0) {                                                            \
+      __memcpy_async(ping_input1 + repeat_th_buffer_offset,                   \
+                     input1_start + repeat * span_load_input1_size,           \
+                     rem * sizeof(DType_in1), GDRAM2NRAM);                    \
+      __memcpy_async(ping_input2 + repeat_th_buffer_offset,                   \
+                     input2_start + repeat * span_load_input2_size,           \
+                     rem * sizeof(DType_in2), GDRAM2NRAM);                    \
+    }                                                                         \
+    /* if repeat ==1, repeat-1 == i  */                                       \
+    const uint32_t repeat_minus_1_th_buffer_offset =                          \
+        (repeat == 1) ? ith_buffer_offset : i_plus_th_buffer_offset;          \
+    if (repeat > 0) {                                                         \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output + repeat_minus_1_th_buffer_offset,                      \
+          ping_input1 + repeat_minus_1_th_buffer_offset,                      \
+          ping_input2 + repeat_minus_1_th_buffer_offset, auxiliary_a,         \
+          auxiliary_b, auxiliary_c, span_num_deal, span_num_deal, args...);   \
+    }                                                                         \
+    __asm__ volatile("sync;");                                                \
+    if (repeat > 0) {                                                         \
+      __memcpy_async(output_start + (repeat - 1) * span_store_size,           \
+                     ping_output + repeat_minus_1_th_buffer_offset,           \
+                     span_store_size, NRAM2GDRAM);                            \
+    }                                                                         \
+    if (rem > 0) {                                                            \
+      compute##Op##Prefer<DType_in1, DType_in2, DType_out>(                   \
+          ping_output + repeat_th_buffer_offset,                              \
+          ping_input1 + repeat_th_buffer_offset,                              \
+          ping_input2 + repeat_th_buffer_offset, auxiliary_a, auxiliary_b,    \
+          auxiliary_c, align_rem, rem, args...);                              \
+      __asm__ volatile("sync;");                                              \
+      __memcpy_async(output_start + repeat * span_store_size,                 \
+                     ping_output + repeat_th_buffer_offset,                   \
+                     rem * sizeof(DType_out), NRAM2GDRAM);                    \
+    }                                                                         \
+  }
+
+#endif  // KERNELS_BINARY_OP_BINARY_OP_3PIPELINE_H_
+
+#include "kernels/debug.h"
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+
+#ifndef KERNELS_UNARY_OP_UNARY_OP_3PIPELINE_H_
+#define KERNELS_UNARY_OP_UNARY_OP_3PIPELINE_H_
+
+#include "kernels/kernel.h"
+#include "kernels/debug.h"
+#include "kernels/utils/common.h"
+
+
+#define ALIGN_NUM 64
+#define UNARY_NRAM_SIZE (MAX_NRAM_SIZE + REM_FOR_STACK - 148 * 1024)
+#define UNARY_SRAM_SIZE (CORE_DIM * UNARY_NRAM_SIZE)
+
+#define U32_SIZE_OF(type) static_cast<uint32_t>(sizeof(type))
+
+#define UNARY_OP_KERNEL_3PIPELINE_DECLARE(Op, Prefer)                \
+  template <typename DType_in, typename DType_out, typename... Args> \
+  __mlu_global__ void MLUBlockKernel3StagePipeline##Op##Prefer(      \
+      int8_t *x, int8_t *y, size_t element_num, Args... args);
+
+#define UNARY_OP_KERNEL_3PIPELINE_IMPLE(Op, Prefer)                            \
+  template <typename DType_in, typename DType_out, typename... Args>           \
+  __mlu_global__ void MLUBlockKernel3StagePipeline##Op##Prefer(                \
+      int8_t *input_gdram, int8_t *output_gdram, size_t element_num,           \
+      Args... args) {                                                          \
+    if (__is_mpu()) {                                                          \
+      return;                                                                  \
+    }                                                                          \
+    size_t output_input_gap = 0, ping_pong_gap = 0;                            \
+    size_t auxiliary_a_gap = 0, auxiliary_b_gap = 0;                           \
+    size_t span_num_deal = 0;                                                  \
+    size_t align_num = 1;                                                      \
+    auxFunc3##Op##Prefer<DType_in, DType_out>(                                 \
+        output_input_gap, ping_pong_gap, auxiliary_a_gap, auxiliary_b_gap,     \
+        span_num_deal, align_num, args...);                                    \
+    size_t num_per_core = element_num / taskDim;                               \
+    size_t num_rem = element_num % taskDim;                                    \
+    int8_t *input_start =                                                      \
+        input_gdram + taskId * num_per_core * sizeof(DType_in);                \
+    int8_t *output_start =                                                     \
+        output_gdram + taskId * num_per_core * sizeof(DType_out);              \
+    if (num_rem > 0 && taskId == taskDim - 1) {                                \
+      num_per_core = num_per_core + num_rem;                                   \
+    }                                                                          \
+    int repeat = num_per_core / span_num_deal;                                 \
+    size_t rem = num_per_core % span_num_deal;                                 \
+    size_t align_rem = CEIL_ALIGN(rem, align_num);                             \
+    int8_t *ping_output = nram_buffer;                                         \
+    int8_t *ping_input = nram_buffer + output_input_gap;                       \
+    int8_t *auxiliary_a = nram_buffer + auxiliary_a_gap;                       \
+    int8_t *auxiliary_b = nram_buffer + auxiliary_b_gap;                       \
+    size_t span_load_size = span_num_deal * sizeof(DType_in);                  \
+    size_t span_store_size = span_num_deal * sizeof(DType_out);                \
+    if (repeat > 0) {                                                          \
+      __memcpy_async(ping_input, input_start, span_load_size, GDRAM2NRAM);     \
+      __asm__ volatile("sync;");                                               \
+    }                                                                          \
+    if (repeat > 1) {                                                          \
+      __memcpy_async(ping_input + ping_pong_gap, input_start + span_load_size, \
+                     span_load_size, GDRAM2NRAM);                              \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output, ping_input, auxiliary_a, auxiliary_b, span_num_deal,    \
+          span_num_deal, args...);                                             \
+      __asm__ volatile("sync;");                                               \
+    }                                                                          \
+    for (int i = 0; i < repeat - 2; i++) {                                     \
+      __memcpy_async(output_start + i * span_store_size,                       \
+                     ping_output + (i % 2) * ping_pong_gap, span_store_size,   \
+                     NRAM2GDRAM);                                              \
+      __memcpy_async(ping_input + (i % 2) * ping_pong_gap,                     \
+                     input_start + (i + 2) * span_load_size, span_load_size,   \
+                     GDRAM2NRAM);                                              \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output + ((i + 1) % 2) * ping_pong_gap,                         \
+          ping_input + ((i + 1) % 2) * ping_pong_gap, auxiliary_a,             \
+          auxiliary_b, span_num_deal, span_num_deal, args...);                 \
+      __asm__ volatile("sync;");                                               \
+    }                                                                          \
+    if (repeat > 1) {                                                          \
+      __memcpy_async(output_start + (repeat - 2) * span_store_size,            \
+                     ping_output + ((repeat - 2) % 2) * ping_pong_gap,         \
+                     span_store_size, NRAM2GDRAM);                             \
+    }                                                                          \
+    if (rem > 0) {                                                             \
+      __memcpy_async(ping_input + (repeat % 2) * ping_pong_gap,                \
+                     input_start + repeat * span_load_size,                    \
+                     rem * sizeof(DType_in), GDRAM2NRAM);                      \
+    }                                                                          \
+    if (repeat > 0) {                                                          \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output + ((repeat - 1) % 2) * ping_pong_gap,                    \
+          ping_input + ((repeat - 1) % 2) * ping_pong_gap, auxiliary_a,        \
+          auxiliary_b, span_num_deal, span_num_deal, args...);                 \
+    }                                                                          \
+    __asm__ volatile("sync;");                                                 \
+    if (repeat > 0) {                                                          \
+      __memcpy_async(output_start + (repeat - 1) * span_store_size,            \
+                     ping_output + ((repeat - 1) % 2) * ping_pong_gap,         \
+                     span_store_size, NRAM2GDRAM);                             \
+    }                                                                          \
+    if (rem > 0) {                                                             \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output + (repeat % 2) * ping_pong_gap,                          \
+          ping_input + (repeat % 2) * ping_pong_gap, auxiliary_a, auxiliary_b, \
+          align_rem, rem, args...);                                            \
+      __asm__ volatile("sync;");                                               \
+      __memcpy_async(output_start + repeat * span_store_size,                  \
+                     ping_output + (repeat % 2) * ping_pong_gap,               \
+                     rem * sizeof(DType_out), NRAM2GDRAM);                     \
+    }                                                                          \
+  }
+
+// Divide tasks in host
+#define UNARY_OP_KERNEL_3PIPELINE_V2_DECLARE(Op, Prefer)                    \
+  template <typename DType_in, typename DType_out, typename... Args>        \
+  __mlu_global__ void MLUBlockKernel3StagePipelineV2##Op##Prefer(           \
+      int8_t *x, int8_t *y, size_t normal_core_elem_num,                    \
+      size_t tail_core_elem_num, uint32_t output_input_gap,                 \
+      uint32_t ping_pong_gap, uint32_t auxiliary_a_gap,                     \
+      uint32_t auxiliary_b_gap, uint32_t span_num_deal, uint32_t align_num, \
+      Args... args);
+
+// Divide tasks in host
+#define UNARY_OP_KERNEL_3PIPELINE_V2_IMPLE(Op, Prefer)                         \
+  template <typename DType_in, typename DType_out, typename... Args>           \
+  __mlu_global__ void MLUBlockKernel3StagePipelineV2##Op##Prefer(              \
+      int8_t *input_gdram, int8_t *output_gdram, size_t normal_core_elem_num,  \
+      size_t tail_core_elem_num, uint32_t output_input_gap,                    \
+      uint32_t ping_pong_gap, uint32_t auxiliary_a_gap,                        \
+      uint32_t auxiliary_b_gap, uint32_t span_num_deal, uint32_t align_num,    \
+      Args... args) {                                                          \
+    const int8_t *const input_start =                                          \
+        input_gdram + taskId * normal_core_elem_num * sizeof(DType_in);        \
+    int8_t *const output_start =                                               \
+        output_gdram + taskId * normal_core_elem_num * sizeof(DType_out);      \
+    const size_t num_cur_core =                                                \
+        (taskId + 1 == taskDim) ? tail_core_elem_num : normal_core_elem_num;   \
+                                                                               \
+    const uint32_t repeat = num_cur_core / span_num_deal;                      \
+    const uint32_t rem = num_cur_core % span_num_deal;                         \
+    const uint32_t align_rem = CEIL_ALIGN(rem, align_num);                     \
+    int8_t *ping_output = nram_buffer;                                         \
+    int8_t *ping_input = nram_buffer + output_input_gap;                       \
+    int8_t *auxiliary_a = nram_buffer + auxiliary_a_gap;                       \
+    int8_t *auxiliary_b = nram_buffer + auxiliary_b_gap;                       \
+    size_t span_load_size = span_num_deal * U32_SIZE_OF(DType_in);             \
+    size_t span_store_size = span_num_deal * U32_SIZE_OF(DType_out);           \
+                                                                               \
+    if (repeat > 0) {                                                          \
+      __memcpy_async(ping_input, input_start, span_load_size, GDRAM2NRAM);     \
+      __asm__ volatile("sync;");                                               \
+    }                                                                          \
+    if (repeat > 1) {                                                          \
+      __memcpy_async(ping_input + ping_pong_gap, input_start + span_load_size, \
+                     span_load_size, GDRAM2NRAM);                              \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output, ping_input, auxiliary_a, auxiliary_b, span_num_deal,    \
+          span_num_deal, args...);                                             \
+      __asm__ volatile("sync;");                                               \
+    }                                                                          \
+                                                                               \
+    const uint32_t lcs_loop_num = repeat >= 2 ? (repeat - 2) : 0;              \
+    uint32_t ith_buffer_offset = 0;                                            \
+    uint32_t i_plus_th_buffer_offset = ith_buffer_offset ^ ping_pong_gap;      \
+    for (uint32_t i = 0; i < lcs_loop_num; ++i) {                              \
+      __memcpy_async(output_start + i * span_store_size,                       \
+                     ping_output + ith_buffer_offset, span_store_size,         \
+                     NRAM2GDRAM);                                              \
+      __memcpy_async(ping_input + ith_buffer_offset,                           \
+                     input_start + (i + 2) * span_load_size, span_load_size,   \
+                     GDRAM2NRAM);                                              \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output + i_plus_th_buffer_offset,                               \
+          ping_input + i_plus_th_buffer_offset, auxiliary_a, auxiliary_b,      \
+          span_num_deal, span_num_deal, args...);                              \
+      ith_buffer_offset = ith_buffer_offset ^ ping_pong_gap;                   \
+      i_plus_th_buffer_offset = ith_buffer_offset ^ ping_pong_gap;             \
+      __asm__ volatile("sync;");                                               \
+    }                                                                          \
+                                                                               \
+    if (repeat > 1) {                                                          \
+      const uint32_t lcs_loop_num_th_buffer_offset = ith_buffer_offset;        \
+      __memcpy_async(output_start + lcs_loop_num * span_store_size,            \
+                     ping_output + lcs_loop_num_th_buffer_offset,              \
+                     span_store_size, NRAM2GDRAM);                             \
+    }                                                                          \
+    const uint32_t repeat_th_buffer_offset =                                   \
+        (repeat == 1) ? i_plus_th_buffer_offset : ith_buffer_offset;           \
+    if (rem > 0) {                                                             \
+      __memcpy_async(ping_input + repeat_th_buffer_offset,                     \
+                     input_start + repeat * span_load_size,                    \
+                     rem * U32_SIZE_OF(DType_in), GDRAM2NRAM);                 \
+    }                                                                          \
+    /* if repeat ==1, repeat-1 == i  */                                        \
+    const uint32_t repeat_minus_1_th_buffer_offset =                           \
+        (repeat == 1) ? ith_buffer_offset : i_plus_th_buffer_offset;           \
+    if (repeat > 0) {                                                          \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output + repeat_minus_1_th_buffer_offset,                       \
+          ping_input + repeat_minus_1_th_buffer_offset, auxiliary_a,           \
+          auxiliary_b, span_num_deal, span_num_deal, args...);                 \
+    }                                                                          \
+    __asm__ volatile("sync;");                                                 \
+    if (repeat > 0) {                                                          \
+      __memcpy_async(output_start + (repeat - 1) * span_store_size,            \
+                     ping_output + repeat_minus_1_th_buffer_offset,            \
+                     span_store_size, NRAM2GDRAM);                             \
+    }                                                                          \
+    if (rem > 0) {                                                             \
+      compute##Op##Prefer<DType_in, DType_out>(                                \
+          ping_output + repeat_th_buffer_offset,                               \
+          ping_input + repeat_th_buffer_offset, auxiliary_a, auxiliary_b,      \
+          align_rem, rem, args...);                                            \
+      __asm__ volatile("sync;");                                               \
+      __memcpy_async(output_start + repeat * span_store_size,                  \
+                     ping_output + repeat_th_buffer_offset,                    \
+                     rem * U32_SIZE_OF(DType_out), NRAM2GDRAM);                \
+    }                                                                          \
+  }
+
+#endif  // KERNELS_UNARY_OP_UNARY_OP_3PIPELINE_H_
+
+
+#define SQRT_HIGH_BOUND 1e4
+#define SQRT_SCALE 1e-6
+#define SQRT_RECOVER 1e3
+
+__nram__ float nram_tmp[NFU_ALIGN_SIZE];
+__nram__ int8_t nram_buffer[BINARY_NRAM_SIZE];
+#if __BANG_ARCH__ != 520
+__mlu_shared__ int8_t sram_buffer[BINARY_NRAM_SIZE];
+#endif
+
+template <typename T1, typename T2>
+__mlu_func__ void auxFunc3SqrtFast(size_t &output_input_gap,
+                                   size_t &ping_pong_gap,
+                                   size_t &auxiliary_a_gap,
+                                   size_t &auxiliary_b_gap,
+                                   size_t &span_num_deal, size_t &align_num) {
+  align_num = NFU_ALIGN_SIZE / sizeof(T1);
+  // ping input/output | pong input/output
+  span_num_deal = PAD_DOWN(UNARY_NRAM_SIZE / sizeof(T1) / 2, align_num);
+  ping_pong_gap = span_num_deal * sizeof(T1);
+  output_input_gap = 0;
+  auxiliary_a_gap = 0;
+  auxiliary_b_gap = 0;
 }
 
-extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
-    cnrtDim3_t dim = {128, 1, 1};
-    if(s[1] == 1){
-        bench_sqrt_backward<half><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((half *)p[0], (half *)p[1], (half *)p[2], s[3]);
-    }else{
-        bench_sqrt_backward<float><<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3]);
+template <typename T1, typename T2>
+__mlu_func__ void auxFunc3SqrtHighAcc(
+    size_t &output_input_gap, size_t &ping_pong_gap, size_t &auxiliary_a_gap,
+    size_t &auxiliary_b_gap, size_t &span_num_deal, size_t &align_num) {
+  align_num = NFU_ALIGN_SIZE / sizeof(T1);
+  // ping output | ping input | pong...
+  span_num_deal = PAD_DOWN(UNARY_NRAM_SIZE / sizeof(T1) / 4, align_num);
+  output_input_gap = span_num_deal * sizeof(T1);
+  ping_pong_gap = 2 * output_input_gap;
+  auxiliary_a_gap = 0;
+  auxiliary_b_gap = 0;
+}
+
+__mlu_func__ void funcSqrtFast(float *nram_output, float *nram_input,
+                               float *auxiliary_a, float *auxiliary_b,
+                               size_t actual_num, size_t deal_num) {
+  __bang_sqrt((float *)nram_output, (float *)nram_input, actual_num);
+}
+
+__mlu_func__ void funcSqrtFast(float *nram_output, int *nram_input,
+                               float *auxiliary_a, float *auxiliary_b,
+                               size_t actual_num, size_t deal_num) {
+  __bang_int322float((float *)nram_output, (int *)nram_input, deal_num, 0);
+  __bang_sqrt((float *)nram_output, (float *)nram_output, actual_num);
+}
+
+__mlu_func__ void funcSqrtFast(bfloat16_t *nram_output, bfloat16_t *nram_input,
+                               bfloat16_t *auxiliary_a, bfloat16_t *auxiliary_b,
+                               size_t actual_num, size_t deal_num) {
+#if __BANG_ARCH__ >= 592
+  __bang_sqrt((bfloat16_t *)nram_output, (bfloat16_t *)nram_input, actual_num);
+#endif
+}
+
+template <typename T1, typename T2>
+__mlu_func__ void computeSqrtFast(int8_t *nram_output, int8_t *nram_input,
+                                  int8_t *auxiliary_a, int8_t *auxiliary_b,
+                                  size_t deal_num, size_t actual_num) {
+  funcSqrtFast((T2 *)nram_output, (T1 *)nram_input, (T2 *)auxiliary_a,
+               (T2 *)auxiliary_b, actual_num, deal_num);
+}
+
+template <typename T1, typename T2>
+__mlu_func__ void computeSqrtHighAcc(int8_t *nram_output, int8_t *nram_input,
+                                     int8_t *auxiliary_a, int8_t *auxiliary_b,
+                                     size_t deal_num, size_t actual_num) {
+  __bang_half2float((float *)nram_output, (half *)nram_input, deal_num);
+  __bang_sqrt((float *)nram_output, (float *)nram_output, actual_num);
+  __mluop_float2half((half *)nram_output, (float *)nram_output, deal_num);
+}
+
+template <typename DType_in1, typename DType_in2 = DType_in1,
+          typename DType_out = DType_in1>
+__mlu_func__ void auxFunc3SqrtBackwardHighAcc(
+    size_t &output_input1_gap, size_t &output_input2_gap, size_t &ping_pong_gap,
+    size_t &auxiliary_a_gap, size_t &auxiliary_b_gap, size_t &auxiliary_c_gap,
+    size_t &span_num_deal, size_t &align_num) {
+#if __BANG_ARCH__ != 520  // TODO(sram): tp_520
+  // x - y - x_pong - y_pong
+  // x half->float bit_up
+  // fp_x-hf_x-fp_y-hf_y
+  span_num_deal = (BINARY_NRAM_SIZE / sizeof(DType_in1)) / 8;
+  span_num_deal = PAD_DOWN(span_num_deal, BINARY_ALIGN_NUM);
+  ping_pong_gap = 4 * span_num_deal * sizeof(DType_in1);
+  // pong_xx = ping_xx + ping_pong_gap
+  // ping_output = nram_buffer
+  // ping_input_1 = nram_buffer + output_input1_gap
+  output_input1_gap = span_num_deal * sizeof(DType_in1);
+  // ping_input_2 = nram_buffer + output_input2_gap
+  output_input2_gap = output_input1_gap + 2 * span_num_deal * sizeof(DType_in1);
+
+  auxiliary_a_gap =
+      output_input2_gap + ping_pong_gap + span_num_deal * sizeof(DType_in1);
+  auxiliary_b_gap = auxiliary_a_gap;
+  auxiliary_c_gap = auxiliary_b_gap;
+#endif
+}
+
+template <typename DType_in1, typename DType_in2 = DType_in1,
+          typename DType_out = DType_in1>
+__mlu_func__ void auxFunc3SqrtBackwardFast(
+    size_t &output_input1_gap, size_t &output_input2_gap, size_t &ping_pong_gap,
+    size_t &auxiliary_a_gap, size_t &auxiliary_b_gap, size_t &auxiliary_c_gap,
+    size_t &span_num_deal, size_t &align_num) {
+#if __BANG_ARCH__ != 520  // TODO(sram): tp_520
+  // x - x_pong - y - y_pong
+  span_num_deal = (BINARY_NRAM_SIZE / sizeof(DType_in1)) / 4;
+  span_num_deal = PAD_DOWN(span_num_deal, BINARY_ALIGN_NUM);
+  ping_pong_gap = span_num_deal * sizeof(DType_in1);
+  output_input1_gap = 0;
+  output_input2_gap = output_input1_gap + 2 * span_num_deal * sizeof(DType_in1);
+
+  auxiliary_a_gap = output_input2_gap + 2 * span_num_deal * sizeof(DType_in1);
+  auxiliary_b_gap = auxiliary_a_gap;
+  auxiliary_c_gap = auxiliary_b_gap;
+#endif
+}
+
+template <typename DType_in1, typename DType_in2 = DType_in1,
+          typename DType_out = DType_in1>
+__mlu_func__ void auxFunc5SqrtBackwardHighAcc(
+    size_t &span_num_deal, size_t &output_input1_gap, size_t &output_input2_gap,
+    size_t &auxiliary_a_gap, size_t &auxiliary_b_gap, size_t &auxiliary_c_gap,
+    size_t &align_num) {
+#if __BANG_ARCH__ != 520  // TODO(sram): tp_520
+  int sram_limit = (BINARY_SRAM_SIZE / sizeof(DType_in1)) / 16;
+  span_num_deal = (BINARY_NRAM_SIZE / sizeof(DType_in1)) / 4;
+  span_num_deal = span_num_deal < sram_limit ? span_num_deal : sram_limit;
+  span_num_deal = PAD_DOWN(span_num_deal, BINARY_ALIGN_NUM);
+  // x - hf_x - y - hf_y
+  output_input1_gap = span_num_deal * sizeof(DType_in1);
+  output_input2_gap = span_num_deal * 3 * sizeof(DType_in1);
+#endif
+}
+
+template <typename DType_in1, typename DType_in2 = DType_in1,
+          typename DType_out = DType_in1>
+__mlu_func__ void auxFunc5SqrtBackwardFast(
+    size_t &span_num_deal, size_t &output_input1_gap, size_t &output_input2_gap,
+    size_t &auxiliary_a_gap, size_t &auxiliary_b_gap, size_t &auxiliary_c_gap,
+    size_t &align_num) {
+#if __BANG_ARCH__ != 520  // TODO(sram): tp_520
+  int sram_limit = (BINARY_SRAM_SIZE / sizeof(DType_in1)) / 16;
+
+  span_num_deal = (BINARY_NRAM_SIZE / sizeof(DType_in1)) / 2;
+  span_num_deal = span_num_deal < sram_limit ? span_num_deal : sram_limit;
+  span_num_deal = PAD_DOWN(span_num_deal, BINARY_ALIGN_NUM);
+  output_input1_gap = 0;
+  // x - y
+  output_input2_gap = span_num_deal * sizeof(DType_in1);
+#endif
+}
+
+/* 1. 370 surpass half
+ * 2. 200 active half with COMPUTATION_HIGH_PRECISION
+ */
+template <typename DType_in1, typename DType_in2 = DType_in1,
+          typename DType_out = DType_in1>
+__mlu_func__ void computeSqrtBackwardHighAcc(
+    int8_t *nram_output, int8_t *nram_input1, int8_t *nram_input2,
+    int8_t *auxiliary_a, int8_t *auxiliary_b, int8_t *auxiliary_c,
+    size_t deal_num, size_t actual_num) {
+#if __BANG_ARCH__ != 520  // TODO(sram): tp_520
+  float *nram_fp_y = (float *)((DType_in1 *)nram_input1 - deal_num);
+  float *nram_fp_dy = (float *)((DType_in1 *)nram_input2 - deal_num);
+  // bit-up
+  __bang_half2float(nram_fp_y, (DType_in1 *)nram_input1, deal_num);
+  __bang_half2float(nram_fp_dy, (DType_in1 *)nram_input2, deal_num);
+#if __BANG_ARCH__ >= 592
+  __bang_recip(nram_fp_y, nram_fp_y, actual_num);
+#endif
+  __bang_mul_scalar(nram_fp_dy, nram_fp_dy, (float)0.5, deal_num);
+  __bang_mul(nram_fp_y, nram_fp_y, nram_fp_dy, deal_num);
+  __mluop_float2half((DType_in1 *)nram_output, (float *)nram_fp_y, deal_num);
+#endif
+}
+
+/* 1. 370 surpass float
+ * 2. 2x0 active float
+ */
+template <typename DType_in1, typename DType_in2 = DType_in1,
+          typename DType_out = DType_in1>
+__mlu_func__ void computeSqrtBackwardFast(
+    int8_t *nram_output, int8_t *nram_input1, int8_t *nram_input2,
+    int8_t *auxiliary_a, int8_t *auxiliary_b, int8_t *auxiliary_c,
+    size_t deal_num, size_t actual_num) {
+#if __BANG_ARCH__ >= 592
+  __bang_mul_scalar((DType_in1 *)nram_input2, (DType_in1 *)nram_input2,
+                    (DType_in1)0.5, deal_num);
+  __bang_recip((DType_in1 *)nram_input1, (DType_in1 *)nram_input1, actual_num);
+  __bang_mul((DType_in1 *)nram_output, (DType_in1 *)nram_input2,
+             (DType_in1 *)nram_input1, deal_num);
+#endif
+}
+
+UNARY_OP_KERNEL_3PIPELINE_IMPLE(Sqrt, Fast);
+UNARY_OP_KERNEL_3PIPELINE_IMPLE(Sqrt, HighAcc);
+
+// function implementation
+BINARY_OP_KERNEL_3PIPELINE(SqrtBackward, Fast);
+BINARY_OP_KERNEL_3PIPELINE(SqrtBackward, HighAcc);
+
+#undef KERNEL_CHECK
+#define KERNEL_CHECK(...) do{ \
+    cnrtGetLastError(); \
+    __VA_ARGS__; \
+    if(cnrtPeekAtLastError() != cnrtSuccess){ \
+        return MLUOP_STATUS_EXECUTION_FAILED; \
+    } \
+}while(false);
+mluOpStatus_t MLUOP_WIN_API Kernel3StagePipelineSqrt(
+    cnrtDim3_t k_dim, cnrtFunctionType_t k_type, cnrtQueue_t queue,
+    mluOpDataType_t d_type, const mluOpComputationPreference_t prefer,
+    const void *x, void *y, size_t num) {
+  // launch kernel
+  if (d_type == mluOpDataType_t::MLUOP_DTYPE_FLOAT) {
+    KERNEL_CHECK(MLUBlockKernel3StagePipelineSqrtFast<float, float>
+                 <<<k_dim, k_type, queue>>>((int8_t *)x, (int8_t *)y, num));
+  } else if (d_type == mluOpDataType_t::MLUOP_DTYPE_INT32) {
+    KERNEL_CHECK(MLUBlockKernel3StagePipelineSqrtFast<int32_t, float>
+                 <<<k_dim, k_type, queue>>>((int8_t *)x, (int8_t *)y, num));
+  } else if (d_type == mluOpDataType_t::MLUOP_DTYPE_HALF) {
+    KERNEL_CHECK(MLUBlockKernel3StagePipelineSqrtHighAcc<half, half>
+                 <<<k_dim, k_type, queue>>>((int8_t *)x, (int8_t *)y, num));
+  } else {
+    // bfloat16
+    KERNEL_CHECK(MLUBlockKernel3StagePipelineSqrtFast<bfloat16_t, bfloat16_t>
+                 <<<k_dim, k_type, queue>>>((int8_t *)x, (int8_t *)y, num));
+  }
+  return MLUOP_STATUS_SUCCESS;
+}
+
+mluOpStatus_t MLUOP_WIN_API Kernel3StagePipelineSqrtBackward(
+    cnrtDim3_t k_dim, cnrtFunctionType_t k_type, cnrtQueue_t queue,
+    mluOpDataType_t d_type, const void *y, const void *diff_y, void *x,
+    size_t num) {
+  // launch kernel
+  if (d_type == mluOpDataType_t::MLUOP_DTYPE_HALF) {
+    KERNEL_CHECK(
+        MLUBlockKernel3StagePipelineSqrtBackwardHighAcc<half, half, half>
+        <<<k_dim, k_type, queue>>>((int8_t *)y, (int8_t *)diff_y, (int8_t *)x,
+                                   num));
+  } else {
+    // half
+    KERNEL_CHECK(
+        MLUBlockKernel3StagePipelineSqrtBackwardFast<float, float, float>
+        <<<k_dim, k_type, queue>>>((int8_t *)y, (int8_t *)diff_y, (int8_t *)x,
+                                   num));
+  }
+  return MLUOP_STATUS_SUCCESS;
+}
+
+
+static size_t bench_num(const int *s, int index){
+    const int *t = s+8*index;
+    size_t num = 1;
+    for(int i=0; i<t[0]; ++i){
+        num *= t[3+i];
+    }
+    return num;
+}
+
+static size_t bench_bytes(const int *s, int index){
+    const int widths[] = {4, 2, 4, 8, 1, 2, 8};
+    return bench_num(s, index)*widths[s[index*8+1]];
+}
+
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *scratch){
+    int device = -1, cores = 0;
+    CNcontext context;
+    CNctxConfigParam config;
+    if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
+       cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
+       cnCtxGetCurrent(&context)!=CN_SUCCESS ||
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
+       cores<=0 || config.visibleClusterNumber<=0){
+        return -1;
+    }
+    const uint32_t clusters = config.visibleClusterNumber;
+    const uint32_t total = clusters*cores;
+    cnrtQueue_t queue = (cnrtQueue_t)stream;
+    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
+    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
+    int status = 0;
+    dim.y = std::min<uint32_t>(clusters, (((bench_bytes(s, 0)+127)/128)+cores-1)/cores);
+    status = Kernel3StagePipelineSqrtBackward(dim, kind, queue, dtype, p[0], p[1], p[2], s[3]);
+    if(status){
+        return status;
     }
     return (int)cnrtGetLastError();
 }

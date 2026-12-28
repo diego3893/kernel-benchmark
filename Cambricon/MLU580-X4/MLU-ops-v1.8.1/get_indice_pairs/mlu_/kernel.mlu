@@ -1,40 +1,165 @@
+// Cambricon/mlu-ops v1.8.1 (9b0c8565f28ba8313cf0e6895133f3c69c305dd3), kernels/get_indice_pairs
 #include <bang.h>
 #include <cnrt.h>
-#include <math.h>
+#include <cn_api.h>
+#include "mlu_op.h"
+#include "kernels/kernel.h"
+#include <algorithm>
+#include <cmath>
 #include <stdint.h>
 
-__mlu_global__ void bench_get_indice_pairs(const int *x0, int *x1, int *x2, int *x3, int n){
-    for(int i=taskId; i<n*4; i+=taskDim){
-        x1[i] = x0[i];
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+__nram__ int8_t nbuf_total[MAX_NRAM_SIZE];
+__mlu_func__ void assignTask(const int32_t num_total_task,
+                             const int32_t &taskid, const int32_t &taskdim,
+                             int32_t &task_offset, int32_t &num_cur_task) {
+  int32_t num_per_task = num_total_task / taskdim;
+  int32_t rem_idx = num_total_task % taskdim;
+  if (taskid < rem_idx) {
+    task_offset = taskid * (num_per_task + 1);
+    num_cur_task = num_per_task + 1;
+  } else {
+    task_offset = taskid * num_per_task + rem_idx;
+    num_cur_task = num_per_task;
+  }
+}
+__mlu_global__ void MLUBlockDefaultGetIndicePairKernel3(
+    void *indice_pair, void *indice_index_ptr, void *mask_all, int32_t len_l,
+    int32_t kernel_volume, int32_t core_num_l) {
+  int32_t len_l_job = 0, offset_l_job = 0;
+  assignTask(2 * kernel_volume, taskIdY, taskDimY, offset_l_job, len_l_job);
+  float *nram_input = (float *)nbuf_total;
+  float *nram_mask = (float *)nram_input + core_num_l;
+  float *nram_output = (float *)nram_input + core_num_l * 2;
+  float *nram_aux = (float *)nram_input + core_num_l * 3;
+  // | nram_input  | nram_mask | nram_output  | nram_aux |
+  for (int j = 0; j < len_l_job; ++j) {
+    int32_t mask_offset = (offset_l_job + j) % kernel_volume;
+    int32_t indice_store = ((offset_l_job + j) % kernel_volume) * 2;
+    int32_t store_offset =
+        (offset_l_job + j) < kernel_volume ? indice_store : indice_store + 1;
+    int32_t *index_job_start =
+        (int32_t *)indice_index_ptr + (offset_l_job + j) * len_l;
+    int32_t *mask_job_start = (int32_t *)mask_all + mask_offset * len_l;
+    int32_t core_offset_l_valid = 0;
+    int32_t valid_l_num_now = 0;
+    int32_t repeat = (len_l + core_num_l - 1) / core_num_l;
+    int32_t rem_num_l =
+        len_l % core_num_l == 0 ? core_num_l : len_l % core_num_l;
+    for (int i = 0; i < repeat; ++i) {
+      int32_t load_l_num = i == (repeat - 1) ? rem_num_l : core_num_l;
+      int32_t *index_start = (int32_t *)index_job_start + i * core_num_l;
+      int32_t *mask_start = (int32_t *)mask_job_start + i * core_num_l;
+      __memcpy(nram_input, index_start, load_l_num * sizeof(int), GDRAM2NRAM);
+      __memcpy(nram_mask, mask_start, load_l_num * sizeof(int), GDRAM2NRAM);
+      __bang_int322float_rn((float *)nram_aux, (int32_t *)nram_mask, load_l_num,
+                            0);
+      valid_l_num_now = __bang_count((float *)nram_aux, load_l_num);
+      __bang_filter((float *)nram_output, (float *)nram_input,
+                    (float *)nram_aux, load_l_num);
+      int32_t *store_valid_ptr =
+          (int32_t *)indice_pair + store_offset * len_l + core_offset_l_valid;
+      core_offset_l_valid += valid_l_num_now;
+      if (valid_l_num_now > 0) {
+        __memcpy((int8_t *)store_valid_ptr, (int8_t *)nram_output,
+                 valid_l_num_now * sizeof(int32_t), NRAM2GDRAM);
+      }
+    }
+  }
+}
+static size_t bench_num(const int *s, int index){
+    const int *t = s+8*index;
+    size_t num = 1;
+    for(int i=0; i<t[0]; ++i){
+        num *= t[3+i];
+    }
+    return num;
+}
+
+static size_t bench_bytes(const int *s, int index){
+    const int widths[] = {4, 2, 4, 8, 1, 2, 8};
+    return bench_num(s, index)*widths[s[index*8+1]];
+}
+
+
+// Local submanifold coordinate matching replaces the library gather/scatter.
+__mlu_global__ void bench_neighbors(const int *input, int *output, int *pairs, int *counts, int *index, int *mask, int n){
+    for(int i=taskId; i<4*n; i+=taskDim){
+        output[i] = input[i];
     }
     for(int k=taskId; k<27; k+=taskDim){
-        int *pairs = x2+k*2*n;
         int used = 0;
         for(int i=0; i<n; ++i){
-            const int *p = x0+i*4;
-            int z = p[1]+1-k/9;
-            int y = p[2]+1-k/3%3;
-            int x = p[3]+1-k%3;
+            const int *p = input+4*i;
+            int pos = k*n+i;
+            int match = -1;
             for(int j=0; j<n; ++j){
-                const int *q = x0+j*4;
-                if(q[0]==p[0] && q[1]==z && q[2]==y && q[3]==x){
-                    pairs[used] = i;
-                    pairs[n+used] = j;
-                    ++used;
+                const int *q = input+4*j;
+                if(q[0]==p[0] && q[1]==p[1]+1-k/9 && q[2]==p[2]+1-k/3%3 && q[3]==p[3]+1-k%3){
+                    match = j;
                     break;
                 }
             }
+            mask[pos] = match>=0;
+            used += mask[pos];
+            index[pos] = i;
+            index[pos+27*n] = match;
+            pairs[pos] = -1;
+            pairs[pos+27*n] = -1;
         }
-        x3[k] = used;
-        for(int i=used; i<n; ++i){
-            pairs[i] = -1;
-            pairs[n+i] = -1;
-        }
+        counts[k] = used;
     }
 }
 
-extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
-    cnrtDim3_t dim = {128, 1, 1};
-    bench_get_indice_pairs<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((int *)p[0], (int *)p[1], (int *)p[2], (int *)p[3], s[3]);
+extern "C" size_t bench_workspace_bytes(const int *s){
+    return (size_t)s[3]*81*sizeof(int);
+}
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *scratch){
+    int device = -1, cores = 0;
+    CNcontext context;
+    CNctxConfigParam config;
+    if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
+       cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
+       cnCtxGetCurrent(&context)!=CN_SUCCESS ||
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
+       cores<=0 || config.visibleClusterNumber<=0){
+        return -1;
+    }
+    const uint32_t clusters = config.visibleClusterNumber;
+    const uint32_t total = clusters*cores;
+    cnrtQueue_t queue = (cnrtQueue_t)stream;
+    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
+    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
+    if(!scratch){return -2;}
+
+    int n = s[3];
+    int *index = (int *)scratch, *mask = index+54*n;
+    kind = cnrtFuncTypeBlock;
+    bench_neighbors<<<dim, kind, queue>>>((int *)p[0], (int *)p[1], (int *)p[2], (int *)p[3], index, mask, n);
+    if(cnrtGetLastError() != cnrtSuccess){return -3;}
+    dim = {1, std::min<uint32_t>(54, total), 1};
+    MLUBlockDefaultGetIndicePairKernel3<<<dim, kind, queue>>>(p[2], index, mask, n, 27, 1024);
     return (int)cnrtGetLastError();
 }

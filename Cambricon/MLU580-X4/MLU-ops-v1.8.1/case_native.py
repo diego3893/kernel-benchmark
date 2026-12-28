@@ -89,6 +89,40 @@ def attributes(case):
     return [float(groups[k][key]) for k, keys in values.items() if k in groups for key in keys]
 
 
+def _fft_plan(n):
+    """Pack the v1.8.1 R2C factor, twiddle and DFT tables for the six benchmark lengths."""
+    import math
+    import struct
+    if n not in (8, 16, 32, 64, 128, 256):
+        raise ValueError(f"Unsupported R2C length {n}")
+    plan = bytearray(16384*4)
+    radices = [n] if n <= 32 else [16, n//16]
+    struct.pack_into("<10i", plan, 0, 1, n, 0, 0, 0, n, 1, 1, 1, 32)
+    tw = []
+    if len(radices) > 1:
+        angles = [-math.tau*k*j/n for k in range(1, radices[1]) for j in range(9)]
+        tw = [fn(x) for fn in (math.cos, math.sin) for x in angles]
+        struct.pack_into(f"<{len(tw)}f", plan, 288*4, *tw)
+    struct.pack_into("<4i", plan, 32*4, len(radices), 0, len(tw)*4, 1)
+    stride = 1
+    for i, radix in enumerate(radices):
+        struct.pack_into("<4i", plan, (36+4*i)*4, radix, n//(radix*stride), stride, n//radix)
+        stride *= radix
+    table = 1344*4
+    struct.pack_into("<18i", plan, table, *([-1]*18))
+    offset = 9
+    for i, radix in enumerate(dict.fromkeys(radices)):
+        struct.pack_into("<ii", plan, table+8*i, radix, offset)
+        width = (radix+15)//16*16
+        for plane, fn in enumerate((math.cos, math.sin)):
+            for k in range(radix):
+                row = [fn(-math.tau*k*j/radix) for j in range(radix)]
+                start = table+offset*8+(plane*radix+k)*width*4
+                struct.pack_into(f"<{radix}f", plan, start, *row)
+        offset += width*radix
+    return plan
+
+
 class Native:
     def __init__(self, library, case, stream):
         import torch
@@ -121,6 +155,18 @@ class Native:
                 except Exception:
                     self.close()
                     raise
+
+        elif hasattr(self.lib, "bench_workspace_bytes"):
+            # Allocate once per stream and case, outside graph replay and profiling.
+            size_fn = self.lib.bench_workspace_bytes
+            size_fn.argtypes = [ct.POINTER(I)]
+            size_fn.restype = ct.c_size_t
+            size = size_fn(shape)
+            if size:
+                self.workspace = torch.empty(size, dtype=torch.uint8, device="mlu:0")
+                if case["operator"] == "fft":
+                    plan = torch.frombuffer(_fft_plan(shape[4]), dtype=torch.uint8)
+                    self.workspace.copy_(plan)
 
     def close(self):
         if self.ctx:
@@ -157,7 +203,8 @@ def dispatch(root, library, tensors, case_id):
         _cache[key] = Native(path, case, stream)
     native = _cache[key]
     bound = list(tensors)
-    if library == "official.so":
+    if library == "official.so" or root.name in {"adam_w", "moe_dispatch_forward",
+                                                 "mutual_information_forward", "mutual_information_backward"}:
         # MLU-OPS updates these arguments in place. Do not mutate source tensors.
         copies = {"moe_dispatch_forward": [(5, 4)], "adam_w": [(5+i, i) for i in range(4)],
                   "mutual_information_forward": [(4, 3)], "mutual_information_backward": [(5, 4)]}

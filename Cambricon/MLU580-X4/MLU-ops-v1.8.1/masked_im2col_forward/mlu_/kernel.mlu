@@ -1,19 +1,192 @@
+// Cambricon/mlu-ops v1.8.1, 9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+// Port of kernels/masked_im2col/masked_im2col_forward/masked_im2col_forward_union1.mlu for the dense benchmark cases.
+
 #include <bang.h>
 #include <cnrt.h>
+#include <cn_api.h>
+#include "mlu_op.h"
+#include "kernels/kernel.h"
+#include <algorithm>
+#include <cmath>
+#include <stdint.h>
+/*************************************************************************
+ * Copyright (C) [2023] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+#include "kernels/masked_im2col/masked_im2col_forward/masked_im2col_forward.h"
 
-__mlu_global__ void bench_masked_im2col_forward(const float *x0, const int *x1, const int *x2, float *x3, int c, int height, int width, int k, int kh, int kw, int ph, int pw){
-    for(int i=taskId; i<c*kh*kw*k; i+=taskDim){
-        int j = i%k;
-        int row = i/k;
-        int y = x1[j]+row/kw%kh-ph;
-        int x = x2[j]+row%kw-pw;
-        int ch = row/(kh*kw);
-        x3[i] = y>=0 && y<height && x>=0 && x<width ? x0[(ch*height+y)*width+x] : 0.0f;
+
+
+
+#include "kernels/utils/common.h"
+#undef KERNEL_CHECK
+#define KERNEL_CHECK(...) do{ \
+    cnrtGetLastError(); \
+    __VA_ARGS__; \
+    if(cnrtPeekAtLastError() != cnrtSuccess){ \
+        return MLUOP_STATUS_EXECUTION_FAILED; \
+    } \
+}while(false);
+
+template <typename T>
+__mlu_func__ void MLUMultiKernelMaskedIm2colForward(
+    const T *feature, const int height, const int width, const int channels,
+    const int kernel_h, const int kernel_w, const int pad_h, const int pad_w,
+    const int32_t *mask_h_idx, const int32_t *mask_w_idx, const int mask_cnt,
+    T *data_col) {
+  for (int index = taskId; index < mask_cnt; index += taskDim) {
+    const int h_col = mask_h_idx[index];
+    const int w_col = mask_w_idx[index];
+    const int h_offset = h_col - pad_h;
+    const int w_offset = w_col - pad_w;
+    int h_start = h_offset;
+    int h_end = h_offset + kernel_h - 1;
+    int w_start = w_offset;
+    int w_end = w_start + kernel_w - 1;
+    if (h_start >= height || w_start >= width || h_end < 0 || w_end < 0) {
+      continue;
+    } else {
+      int h_start_valid = __mluop_max(0, h_start);
+      int h_end_valid = __mluop_min(height - 1, h_end);
+      int w_start_valid = __mluop_max(0, w_start);
+      int w_end_valid = __mluop_min(width - 1, w_end);
+      __memcpy(
+          data_col + index * kernel_h * kernel_w * channels +
+              ((h_start_valid - h_start) * kernel_w +
+               (w_start_valid - w_start)) *
+                  channels,
+          feature + h_start_valid * width * channels + w_start_valid * channels,
+          (w_end_valid - w_start_valid + 1) * channels * sizeof(T), GDRAM2GDRAM,
+          kernel_w * channels * sizeof(T), width * channels * sizeof(T),
+          h_end_valid - h_start_valid);
+    }
+  }
+}
+
+__mlu_global__ void MLUUnion1MaskedIm2colForward(
+    const mluOpDataType_t data_dtype, const void *feature, const int height,
+    const int width, const int channels, const int kernel_h, const int kernel_w,
+    const int pad_h, const int pad_w, const void *mask_h_idx,
+    const void *mask_w_idx, const int mask_cnt, void *data_col) {
+  if (__is_mpu()) {
+    return;
+  }
+
+  switch (data_dtype) {
+    case MLUOP_DTYPE_HALF: {
+      MLUMultiKernelMaskedIm2colForward(
+          (half *)feature, height, width, channels, kernel_h, kernel_w, pad_h,
+          pad_w, (int32_t *)mask_h_idx, (int32_t *)mask_w_idx, mask_cnt,
+          (half *)data_col);
+    }; break;
+    case MLUOP_DTYPE_FLOAT: {
+      MLUMultiKernelMaskedIm2colForward(
+          (float *)feature, height, width, channels, kernel_h, kernel_w, pad_h,
+          pad_w, (int32_t *)mask_h_idx, (int32_t *)mask_w_idx, mask_cnt,
+          (float *)data_col);
+    }; break;
+    default:
+      break;
+  }
+}
+
+mluOpStatus_t MLUOP_WIN_API KernelMaskedIm2colForward(
+    cnrtDim3_t k_dim, cnrtFunctionType_t k_type, cnrtQueue_t queue,
+    const mluOpDataType_t data_dtype, const void *feature, const int height,
+    const int width, const int channels, const int kernel_h, const int kernel_w,
+    const int pad_h, const int pad_w, const void *mask_h_idx,
+    const void *mask_w_idx, const int mask_cnt, void *data_col) {
+  KERNEL_CHECK(MLUUnion1MaskedIm2colForward<<<k_dim, k_type, queue>>>(
+      data_dtype, feature, height, width, channels, kernel_h, kernel_w, pad_h,
+      pad_w, mask_h_idx, mask_w_idx, mask_cnt, data_col));
+  return MLUOP_STATUS_SUCCESS;
+}
+
+
+static size_t bench_num(const int *s, int index){
+    const int *t = s+8*index;
+    size_t num = 1;
+    for(int i=0; i<t[0]; ++i){
+        num *= t[3+i];
+    }
+    return num;
+}
+
+static size_t bench_bytes(const int *s, int index){
+    const int widths[] = {4, 2, 4, 8, 1, 2, 8};
+    return bench_num(s, index)*widths[s[index*8+1]];
+}
+
+// Transpose batches of [rows, cols] without a tensor-library dependency.
+template<typename T>
+__mlu_global__ void bench_transpose(T *dst, const T *src, int batches, int rows, int cols, int middle){
+    for(int i=taskId; i<batches*rows*cols*middle; i+=taskDim){
+        int c = i%cols, m = i/cols%middle, r = i/cols/middle%rows;
+        int b = i/cols/middle/rows;
+        dst[((b*cols+c)*middle+m)*rows+r] = src[i];
     }
 }
 
-extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
-    cnrtDim3_t dim = {128, 1, 1};
-    bench_masked_im2col_forward<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (int *)p[1], (int *)p[2], (float *)p[3], s[4], s[5], s[6], s[11], (int)a[0], (int)a[1], (int)a[2], (int)a[3]);
+extern "C" size_t bench_workspace_bytes(const int *s){
+    return bench_bytes(s, 0)+bench_bytes(s, 3);
+}
+
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *scratch){
+    int device = -1, cores = 0;
+    CNcontext context;
+    CNctxConfigParam config;
+    if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
+       cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
+       cnCtxGetCurrent(&context)!=CN_SUCCESS ||
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
+       cores<=0 || config.visibleClusterNumber<=0){
+        return -1;
+    }
+    const uint32_t clusters = config.visibleClusterNumber;
+    const uint32_t total = clusters*cores;
+    cnrtQueue_t queue = (cnrtQueue_t)stream;
+    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
+    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
+    int status = 0;
+    if(!scratch){
+        return -2;
+    }
+    dim.y = std::min<uint32_t>(clusters, ((s[11])+cores-1)/cores);
+    void *tmp = (uint8_t *)scratch+bench_bytes(s, 0);
+    if(dtype == MLUOP_DTYPE_HALF){
+        bench_transpose<half><<<dim, cnrtFuncTypeBlock, queue>>>((half *)scratch, (const half *)p[0], 1, s[4], s[5]*s[6], 1);
+    }else{
+        bench_transpose<float><<<dim, cnrtFuncTypeBlock, queue>>>((float *)scratch, (const float *)p[0], 1, s[4], s[5]*s[6], 1);
+    }
+    if(cnrtGetLastError() != cnrtSuccess){return -6;}
+    status = KernelMaskedIm2colForward(dim, kind, queue, dtype, scratch, s[5], s[6], s[4], a[0], a[1], a[2], a[3], p[1], p[2], s[11], tmp);
+    if(status){
+        return status;
+    }
+    if(dtype == MLUOP_DTYPE_HALF){
+        bench_transpose<half><<<dim, cnrtFuncTypeBlock, queue>>>((half *)p[3], (const half *)tmp, 1, s[11], s[4], (int)a[0]*(int)a[1]);
+    }else{
+        bench_transpose<float><<<dim, cnrtFuncTypeBlock, queue>>>((float *)p[3], (const float *)tmp, 1, s[11], s[4], (int)a[0]*(int)a[1]);
+    }
+    if(cnrtGetLastError() != cnrtSuccess){return -6;}
     return (int)cnrtGetLastError();
 }

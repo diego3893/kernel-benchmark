@@ -1,29 +1,378 @@
+// Cambricon/mlu-ops v1.8.1, 9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+// Port of kernels/ball_query/ball_query_union1.mlu for the dense benchmark cases.
+
 #include <bang.h>
 #include <cnrt.h>
+#include <cn_api.h>
+#include "mlu_op.h"
+#include "kernels/kernel.h"
+#include <algorithm>
+#include <cmath>
+#include <stdint.h>
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+#include "kernels/ball_query/ball_query.h"
 
-__mlu_global__ void bench_ball_query(const float *x0, const float *x1, int *x2, int b, int m, int n, float lo, float hi, int k){
-    for(int i=taskId; i<b*m; i+=taskDim){
-        int found = 0;
-        for(int j=0; j<n && found<k; ++j){
-            int q = (i/m*n+j)*3;
-            float dx = x0[i*3]-x1[q];
-            float dy = x0[i*3+1]-x1[q+1];
-            float dz = x0[i*3+2]-x1[q+2];
-            float d = dx*dx+dy*dy+dz*dz;
-            if(d==0 || (d>=lo*lo && d<hi*hi)){
-                x2[i*k+found] = j;
-                ++found;
-            }
-        }
-        int fill = found ? x2[i*k] : 0;
-        for(int j=found; j<k; ++j){
-            x2[i*k+j] = fill;
-        }
-    }
+
+
+#include <type_traits>
+
+
+#include "kernels/debug.h"
+#include "kernels/kernel.h"
+#include "kernels/utils/common.h"
+#undef KERNEL_CHECK
+#define KERNEL_CHECK(...) do{ \
+    cnrtGetLastError(); \
+    __VA_ARGS__; \
+    if(cnrtPeekAtLastError() != cnrtSuccess){ \
+        return MLUOP_STATUS_EXECUTION_FAILED; \
+    } \
+}while(false);
+
+#define COORD_NUM 3
+#define REM_FOR_FLOAT2INT32 128
+#define ALIGN_NUM 64
+
+__nram__ int8_t nram_buffer[MAX_NRAM_SIZE];
+
+template <typename T>
+__mlu_func__ void genIndexFunc(T *index, const uint32_t max_index,
+                               const uint32_t base_num) {
+  for (uint32_t i = 0; i < base_num; i++) {
+    index[i] = (T)i;
+  }
+  uint32_t offset = 1;
+  for (; offset < max_index / base_num; offset *= 2) {
+    __bang_add_scalar(index + offset * base_num, index, (T)(offset * base_num),
+                      offset * base_num);
+  }
+  offset = offset / 2;
+  uint32_t remain_num = max_index - offset * base_num;
+  if (remain_num != 0)
+    __memcpy(index + offset * base_num, index, remain_num * sizeof(T),
+             NRAM2NRAM);
+
+  uint32_t offset_num = offset * base_num;
+  __bang_add_scalar(index + offset_num, index + offset_num, (T)offset_num,
+                    remain_num);
 }
 
-extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
-    cnrtDim3_t dim = {128, 1, 1};
-    bench_ball_query<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (int *)p[2], s[3], s[4], s[12], a[0], a[1], s[21]);
+template <typename T>
+__mlu_func__ void convertFloat2Int(int32_t *dst, float *dst_addtion,
+                                   const void *src_origin,
+                                   const float *src_addtion,
+                                   const uint32_t elem_count,
+                                   const uint32_t offset) {
+  if (elem_count == 0) return;
+  int32_t *src = (int32_t *)src_origin;
+  __bang_add_scalar((int32_t *)dst, (int32_t *)src, offset, elem_count);
+}
+
+__mlu_func__ void checkPointsValid(float *distance2, float *tmp_addr,
+                                   float *output_addr, float *zeros_addr,
+                                   uint32_t num_deal_xyz, float min_radius2,
+                                   float max_radius2) {
+  // distance2 >= min_radius2
+  __bang_ge_scalar(tmp_addr, distance2, min_radius2, num_deal_xyz);
+  // distance2 < max_radius2
+  __bang_lt_scalar(output_addr, distance2, max_radius2, num_deal_xyz);
+  // min_radius2 <= distance2 < max_radius2
+  __bang_and(tmp_addr, tmp_addr, output_addr, num_deal_xyz);
+  // distance2 == 0
+  __bang_eq_scalar(output_addr, distance2, 0, num_deal_xyz);
+  // distance2 == 0 | min_radius2 <= distance2 < max_radius2
+  __bang_or(output_addr, output_addr, tmp_addr, num_deal_xyz);
+}
+
+template <typename T>
+__mlu_func__ void ballQueryWorkflow(
+    T *vec_new_x1, T *vec_new_y1, T *vec_new_z1, int32_t *vec_idx_num,
+    T *vec_x1, T *vec_y1, T *vec_z1, int32_t *vec_index, T *vec_sub_x1,
+    T *vec_sub_y1, T *vec_sub_z1, void *tmp1, void *out1, void *out2,
+    void *out3, void *tmp2, float *src_addtion, T *new_xyz, T *xyz,
+    int32_t *idx, const uint32_t num_stride, const uint32_t b, const uint32_t n,
+    const uint32_t m, const int32_t nsample, const float min_radius2,
+    const float max_radius2, const uint32_t nfu_align_size) {
+  const uint32_t task_stride = b * m / taskDim;
+  const uint32_t rem_task = b * m % taskDim;
+  const uint32_t task_start = taskId * task_stride;
+  const uint32_t num_per_task =
+      task_stride + (taskId == taskDim - 1) * rem_task;
+
+  uint32_t num_loop_new_xyz = num_per_task / num_stride;
+  const uint32_t rem_num_new_xyz = num_per_task % num_stride;
+  num_loop_new_xyz =
+      rem_num_new_xyz > 0 ? num_loop_new_xyz + 1 : num_loop_new_xyz;
+
+  uint32_t num_loop_xyz = n / num_stride;
+  const uint32_t rem_num_xyz = n % num_stride;
+  num_loop_xyz = rem_num_xyz > 0 ? num_loop_xyz + 1 : num_loop_xyz;
+
+  uint32_t index_start = 0, cur_batch_id = 0;
+  uint32_t same_batch_s = 0, same_batch_e = 0;
+  for (uint32_t i = 0; i < num_loop_new_xyz; ++i) {
+    uint32_t index_new_xyz = task_start + i * num_stride;
+    uint32_t num_deal_new_xyz = i * num_stride + num_stride > num_per_task
+                                    ? rem_num_new_xyz
+                                    : num_stride;
+    uint32_t b1 = index_new_xyz;
+    uint64_t base1 = b1 * COORD_NUM;
+
+    T *new_xyz_nram = vec_new_x1;
+    __memcpy(new_xyz_nram, &new_xyz[base1], num_deal_new_xyz * 3 * sizeof(T),
+             GDRAM2NRAM);
+    __bang_write_value(vec_idx_num, num_stride, (int32_t)0);
+
+    for (uint32_t new_index = index_new_xyz;
+         new_index < (index_new_xyz + num_deal_new_xyz);) {
+      if (i == 0 && new_index == index_new_xyz) {
+        index_start = index_new_xyz;
+      }
+      cur_batch_id = index_start / m;
+      same_batch_s = index_start - index_new_xyz;
+      uint32_t tmp_num = 0;
+      for (int k = index_start; k < (index_new_xyz + num_deal_new_xyz); ++k) {
+        if (k / m == cur_batch_id) {
+          tmp_num += 1;
+        } else {
+          break;
+        }
+      }
+      same_batch_e = same_batch_s + tmp_num;  // [same_batch_s, same_batch_e)
+      index_start = same_batch_e + index_new_xyz;
+      new_index += tmp_num;
+
+      for (uint32_t j = 0; j < num_loop_xyz; ++j) {
+        uint32_t index_xyz_same_batch = j * num_stride;
+        uint64_t index_xyz = cur_batch_id * n + index_xyz_same_batch;
+        uint32_t num_deal_xyz =
+            index_xyz_same_batch + num_stride > n ? rem_num_xyz : num_stride;
+        __bang_write_value(vec_x1, CEIL_ALIGN(num_deal_xyz, nfu_align_size),
+                           (T)(INFINITY));
+        __memcpy(vec_sub_x1, &xyz[index_xyz * COORD_NUM],
+                 num_deal_xyz * 3 * sizeof(T), GDRAM2NRAM);
+        __memcpy(vec_x1, (T *)vec_sub_x1, sizeof(T), NRAM2NRAM, sizeof(T),
+                 (COORD_NUM) * sizeof(T), num_deal_xyz - 1);
+        __memcpy(vec_y1, (T *)vec_sub_x1 + 1, sizeof(T), NRAM2NRAM, sizeof(T),
+                 (COORD_NUM) * sizeof(T), num_deal_xyz - 1);
+        __memcpy(vec_z1, (T *)vec_sub_x1 + 2, sizeof(T), NRAM2NRAM, sizeof(T),
+                 (COORD_NUM) * sizeof(T), num_deal_xyz - 1);
+        if (num_deal_xyz == rem_num_xyz) {
+          num_deal_xyz = CEIL_ALIGN(num_deal_xyz, nfu_align_size);
+        }
+        for (uint32_t k = same_batch_s; k < same_batch_e; ++k) {
+          // (x1 - x2)
+          __bang_sub_scalar(vec_sub_x1, vec_x1, new_xyz_nram[3 * k],
+                            num_deal_xyz);
+          // (y1 - y2)
+          __bang_sub_scalar(vec_sub_y1, vec_y1, new_xyz_nram[3 * k + 1],
+                            num_deal_xyz);
+          // (z1 - z2)
+          __bang_sub_scalar(vec_sub_z1, vec_z1, new_xyz_nram[3 * k + 2],
+                            num_deal_xyz);
+          // (x1 - x2)^2
+          __bang_square(vec_sub_x1, vec_sub_x1, num_deal_xyz);
+          // (y1 - y2)^2
+          __bang_square(vec_sub_y1, vec_sub_y1, num_deal_xyz);
+          // (z1 - z2)^2
+          __bang_square(vec_sub_z1, vec_sub_z1, num_deal_xyz);
+          // (x1 - x2)^2 + (y1 - y2)^2
+          __bang_add(vec_sub_x1, vec_sub_x1, vec_sub_y1, num_deal_xyz);
+          // (x1 - x2)^2 + (y1 - y2)^2 + (z1 - z2)^2
+          __bang_add(vec_sub_x1, vec_sub_x1, vec_sub_z1, num_deal_xyz);
+
+          if (!std::is_same<T, float>::value) {
+            __bang_half2float((float *)out1, (half *)vec_sub_x1, num_deal_xyz);
+            checkPointsValid((float *)out1, (float *)vec_sub_x1,
+                             (float *)vec_sub_z1, (float *)tmp2, num_deal_xyz,
+                             min_radius2, max_radius2);
+          } else {
+            checkPointsValid((float *)vec_sub_x1, (float *)out1,
+                             (float *)vec_sub_z1, (float *)tmp2, num_deal_xyz,
+                             min_radius2, max_radius2);
+          }
+
+          uint32_t selected_num =
+              __bang_filter((float *)out3, (float *)vec_index,
+                            (float *)vec_sub_z1, num_deal_xyz);
+
+          if (selected_num > 0) {
+            convertFloat2Int<T>((int32_t *)vec_sub_z1, (float *)out1, out3,
+                                (float *)src_addtion, selected_num,
+                                index_xyz_same_batch);
+            int32_t *in_ball_idx = (int32_t *)vec_sub_z1;
+            uint32_t gdram_offset = index_new_xyz * nsample + k * nsample;
+            if (vec_idx_num[k] == 0) {
+              __gdramset(idx + gdram_offset, nsample, in_ball_idx[0]);
+            }
+            gdram_offset += vec_idx_num[k];
+            selected_num = (nsample - vec_idx_num[k]) > selected_num
+                               ? selected_num
+                               : (nsample - vec_idx_num[k]);
+            if (selected_num == 0) {
+              continue;
+            }
+            __memcpy(idx + gdram_offset, in_ball_idx,
+                     selected_num * sizeof(int32_t), NRAM2GDRAM);
+            vec_idx_num[k] += selected_num;
+          }
+        }
+      }
+    }
+  }
+}
+
+template <typename T>
+__mlu_global__ void MLUUnion1KernelBallQuery(
+    const uint32_t b, const uint32_t n, const uint32_t m,
+    const float min_radius, const float max_radius, const int nsample,
+    const T *new_xyz, const T *xyz, int32_t *idx) {
+  if (__is_mpu()) {
+    return;
+  }
+  /*
+   * NRAM partition
+   *  |------------------------------------------------------------------|
+   *  |   vec_new_x1   |  vec_new_y1   |   vec_new_z1  |   vec_idx_num   |
+   *  |------------------------------------------------------------------|
+   *  |     vec_x1     |    vec_y1     |     vec_z1    |    vec_index    |
+   *  |------------------------------------------------------------------|
+   *  |   vec_sub_x1   |  vec_sub_y1   |   vec_sub_z1  |       tmp1      |
+   *  |------------------------------------------------------------------|
+   *  |       out1     |      out2     |     out3      |       tmp2      |
+   *  |------------------------------------------------------------------|
+   *  |   128Bytes|                                                      |
+   *  |------------------------------------------------------------------|
+   *
+   */
+  const uint32_t nfu_align_size = NFU_ALIGN_SIZE / sizeof(T);
+  uint32_t max_nram_size = MAX_NRAM_SIZE - REM_FOR_FLOAT2INT32;
+  // from the NRAM partion view, nram space will be divided into 4.
+  const uint32_t nram_split_num = 4;
+  uint32_t num_stride1 =
+      FLOOR_ALIGN(max_nram_size / nram_split_num /
+                      (COORD_NUM * sizeof(T) + sizeof(int32_t)),
+                  nfu_align_size);
+  const uint32_t num_stride = FLOOR_ALIGN(num_stride1, 64);
+
+  int8_t *vec_new_x1 = nram_buffer;
+  int8_t *vec_new_y1 = vec_new_x1 + num_stride * sizeof(T);
+  int8_t *vec_new_z1 = vec_new_y1 + num_stride * sizeof(T);
+  int8_t *vec_idx_num = vec_new_z1 + num_stride * sizeof(T);
+
+  int8_t *vec_x1 = vec_idx_num + num_stride * sizeof(int32_t);
+  int8_t *vec_y1 = vec_x1 + num_stride * sizeof(T);
+  int8_t *vec_z1 = vec_y1 + num_stride * sizeof(T);
+  int8_t *vec_index = vec_z1 + num_stride * sizeof(T);
+
+  int8_t *vec_sub_x1 = vec_index + num_stride * sizeof(int32_t);
+  int8_t *vec_sub_y1 = vec_sub_x1 + num_stride * sizeof(T);
+  int8_t *vec_sub_z1 = vec_sub_y1 + num_stride * sizeof(T);
+  int8_t *tmp1 = vec_sub_z1 + num_stride * sizeof(T);
+
+  int8_t *out1 = tmp1 + num_stride * sizeof(int32_t);
+  int8_t *out2 = out1 + num_stride * sizeof(T);
+  int8_t *out3 = out2 + num_stride * sizeof(T);
+  int8_t *tmp2 = out3 + num_stride * sizeof(T);
+
+  int8_t *src_addtion = tmp2 + num_stride * sizeof(int32_t);
+
+  const float min_radius2 = min_radius * min_radius;
+  const float max_radius2 = max_radius * max_radius;
+
+  genIndexFunc<int32_t>((int32_t *)vec_index, num_stride, nfu_align_size);
+
+  ballQueryWorkflow(
+      (T *)vec_new_x1, (T *)vec_new_y1, (T *)vec_new_z1, (int32_t *)vec_idx_num,
+      (T *)vec_x1, (T *)vec_y1, (T *)vec_z1, (int32_t *)vec_index,
+      (T *)vec_sub_x1, (T *)vec_sub_y1, (T *)vec_sub_z1, (void *)tmp1,
+      (void *)out1, (void *)out2, (void *)out3, (void *)tmp2,
+      (float *)src_addtion, (T *)new_xyz, (T *)xyz, (int32_t *)idx, num_stride,
+      b, n, m, nsample, min_radius2, max_radius2, nfu_align_size);
+}
+
+mluOpStatus_t MLUOP_WIN_API KernelBallQuery(
+    cnrtDim3_t k_dim, cnrtFunctionType_t k_type, cnrtQueue_t queue,
+    mluOpDataType_t d_type, const uint32_t b, const uint32_t n,
+    const uint32_t m, const float min_radius, const float max_radius,
+    const int nsample, const void *new_xyz, const void *xyz, int32_t *idx) {
+  switch (d_type) {
+    /* Only float and half data types are supported
+       in host-side CPP file fool-proof processing. */
+    case MLUOP_DTYPE_FLOAT: {
+      KERNEL_CHECK(MLUUnion1KernelBallQuery<float><<<k_dim, k_type, queue>>>(
+          b, n, m, min_radius, max_radius, nsample, (float *)new_xyz,
+          (float *)xyz, (int32_t *)idx));
+    }; break;
+    case MLUOP_DTYPE_HALF: {
+      KERNEL_CHECK(MLUUnion1KernelBallQuery<half><<<k_dim, k_type, queue>>>(
+          b, n, m, min_radius, max_radius, nsample, (half *)new_xyz,
+          (half *)xyz, (int32_t *)idx));
+    }; break;
+    default:
+      break;
+  }
+  return MLUOP_STATUS_SUCCESS;
+}
+
+
+static size_t bench_num(const int *s, int index){
+    const int *t = s+8*index;
+    size_t num = 1;
+    for(int i=0; i<t[0]; ++i){
+        num *= t[3+i];
+    }
+    return num;
+}
+
+static size_t bench_bytes(const int *s, int index){
+    const int widths[] = {4, 2, 4, 8, 1, 2, 8};
+    return bench_num(s, index)*widths[s[index*8+1]];
+}
+
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *scratch){
+    int device = -1, cores = 0;
+    CNcontext context;
+    CNctxConfigParam config;
+    if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
+       cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
+       cnCtxGetCurrent(&context)!=CN_SUCCESS ||
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
+       cores<=0 || config.visibleClusterNumber<=0){
+        return -1;
+    }
+    const uint32_t clusters = config.visibleClusterNumber;
+    const uint32_t total = clusters*cores;
+    cnrtQueue_t queue = (cnrtQueue_t)stream;
+    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
+    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
+    int status = 0;
+    dim.y = std::min<uint32_t>(clusters, ((bench_num(s, 0))+cores-1)/cores);
+    status = KernelBallQuery(dim, kind, queue, dtype, s[3], s[12], s[4], a[0], a[1], a[2], p[0], p[1], (int32_t *)p[2]);
+    if(status){
+        return status;
+    }
     return (int)cnrtGetLastError();
 }

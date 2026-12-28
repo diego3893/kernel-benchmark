@@ -1,84 +1,190 @@
+// Cambricon/mlu-ops v1.8.1, 9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+// Port of kernels/box_iou_rotated/box_iou_rotated_union1.mlu for the dense benchmark cases.
+
 #include <bang.h>
 #include <cnrt.h>
-#include <math.h>
+#include <cn_api.h>
+#include "mlu_op.h"
+#include "kernels/kernel.h"
+#include <algorithm>
+#include <cmath>
 #include <stdint.h>
-struct XY{
-    float x, y;
-};
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+#include "kernels/box_iou_rotated/box_iou_rotated.h"
 
-__mlu_func__ float side(XY a, XY b, XY p){
-    return (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
+
+
+
+#include "kernels/box_iou_rotated/box_iou_rotated_aligned.h"
+#include "kernels/box_iou_rotated/box_iou_rotated_nonaligned.h"
+#include "kernels/debug.h"
+#include "kernels/kernel.h"
+#undef KERNEL_CHECK
+#define KERNEL_CHECK(...) do{ \
+    cnrtGetLastError(); \
+    __VA_ARGS__; \
+    if(cnrtPeekAtLastError() != cnrtSuccess){ \
+        return MLUOP_STATUS_EXECUTION_FAILED; \
+    } \
+}while(false);
+
+__mlu_global__ void MLUKernelBoxIouRotated(const float *box1, const float *box2,
+                                           float *ious, const int32_t num_box1,
+                                           const int32_t num_box2,
+                                           const int32_t mode,
+                                           const bool aligned) {
+  // At first, judge current mlu core deal box range, aligned or non-aligned
+  //
+  // For multi-core partition strategy:
+  // - When aligned = false
+  // Each mlu core does different box1 range, and all box2 with whole loop.
+  // TODO(perf): Further more, when num_boxes2 >> num_boxes1, and num_boxes1
+  //             is small enough that not all mlu cores do effective works,
+  //             should adjust job partition strategy to optimize,
+  //             different mlu cores in each cluster, also partition on box2,
+  //             to improve efficiency.
+  // - When aligned = true
+  // Just make plane job partition on N, num of box1 is equal with num of box2,
+  //
+  // Job partition graph
+  //
+  //  |    Cluster 1    |    Cluster 2    |    Cluster ...  |  Cluster X  |
+  //  |Core 0|...|Core X|  \                  ...                         |
+  //  |                        \
+  //  |                            \
+  //  |                                \
+  //  | n=n0~n1, m=m0~m1| n=n1~n2, m=m0~m1|...|
+  //  |     Block       |  Block job is also supported, because not using SM
+
+  // For mlu core loop algorithm:
+  // - When aligned = true
+  //  Load Nx5 and Mx5, box1 and box2, do element-wise computing
+  // - When aligned = false
+  //  load N and M, M is large, N broadcast 1x5 box data once, loop N onchip;
+  //  loop N offchip, reuse area2 result onchip;
+  //  loop M offchip, compute area2, trans, restore N offchip offset back to 0
+  //
+  // For mlu core computing algorithm:
+  // 1. load input box1 and box2
+  // 2. transpose (distinguish MLU arch >= 300)
+  // 3. calculate new points and area, set which area < 1e-14 valid_box = false
+  // 4. calculate rotated vertices
+  // 5. calculate intersection points, set which nums_in <= 2 valid_box = false
+  // 6. convex-hull-graham, set which num_convex <= 2 valid_box = false
+  // 7. compute polygon area and final ious according to mode
+
+  // Not use shared memory core
+  if (__is_mpu()) {
+    return;
+  }
+
+  uint32_t num_total = num_box1;
+  uint32_t num_per_core = FLOOR_ALIGN(num_total / taskDim, COMPUTE_COUNT_ALIGN);
+  uint32_t rem_for_all = num_total - taskDim * num_per_core;
+  // last mlu core does more work
+  uint32_t current_core_num =
+      num_per_core + (taskId == taskDim - 1) * rem_for_all;
+  uint32_t current_box1_offset = taskId * num_per_core * SINGLE_BOX_DIM;
+  uint32_t current_box2_offset;
+  uint32_t current_ious_offset;
+
+  MLULOG("taskId             : %d\n", taskId);
+  MLULOG("taskDim            : %d\n", taskDim);
+  MLULOG("num_total          : %d\n", num_total);
+  MLULOG("num_per_core       : %d\n", num_per_core);
+  MLULOG("rem_for_all        : %d\n", rem_for_all);
+  MLULOG("current_core_num   : %d\n", current_core_num);
+  MLULOG("current_box1_offset: %d\n", current_box1_offset);
+
+  if (aligned) {
+    current_box2_offset = current_box1_offset;
+    current_ious_offset = taskId * num_per_core;
+    MLULOG("aligned current_box2_offset: %d\n", current_box2_offset);
+    MLULOG("aligned current_ious_offset: %d\n", current_ious_offset);
+    MLUUnion1BoxIouRotatedAligned(
+        box1 + current_box1_offset, box2 + current_box2_offset,
+        ious + current_ious_offset, current_core_num, mode);
+  } else {
+    current_box2_offset = 0;
+    current_ious_offset = taskId * num_per_core * num_box2;
+    MLULOG("non-aligned current_box2_offset: %d\n", current_box2_offset);
+    MLULOG("non-aligned current_ious_offset: %d\n", current_ious_offset);
+    MLUUnion1BoxIouRotatedNonAligned(box1 + current_box1_offset, box2,
+                                     ious + current_ious_offset,
+                                     current_core_num, num_box2, mode);
+  }
 }
 
-__mlu_func__ float signedArea(XY *v, int n){
-    float area = 0;
-    for(int i=2; i<n; ++i){
-        area += side(v[0], v[i-1], v[i]);
+mluOpStatus_t MLUOP_WIN_API
+KernelBoxIouRotated(cnrtDim3_t k_dim, cnrtFunctionType_t k_type,
+                    cnrtQueue_t queue, mluOpDataType_t d_type, const void *box1,
+                    const void *box2, void *ious, const int num_box1,
+                    const int num_box2, const int mode, const bool aligned) {
+  /* Only float data type is supported in host-side CPP file
+       fool-proof processing.*/
+  KERNEL_CHECK(MLUKernelBoxIouRotated<<<k_dim, k_type, queue>>>(
+      (float *)box1, (float *)box2, (float *)ious, num_box1, num_box2, mode,
+      aligned));
+  return MLUOP_STATUS_SUCCESS;
+}
+
+
+static size_t bench_num(const int *s, int index){
+    const int *t = s+8*index;
+    size_t num = 1;
+    for(int i=0; i<t[0]; ++i){
+        num *= t[3+i];
     }
-    return area*0.5f;
+    return num;
 }
 
-__mlu_func__ void corners(const float *r, XY *v, int kind){
-    for(int i=0; i<4; ++i){
-        int right = i==1 || i==2;
-        int bottom = i>=2;
-        if(kind == 4){
-            v[i] = {r[right*2], r[bottom*2+1]};
-        }else if(kind == 5){
-            float u = (right ? 0.5f : -0.5f)*r[2];
-            float w = (bottom ? 0.5f : -0.5f)*r[3];
-            v[i] = {r[0]+u*cosf(r[4])-w*sinf(r[4]), r[1]+u*sinf(r[4])+w*cosf(r[4])};
-        }else{
-            v[i] = {r[2*i], r[2*i+1]};
-        }
+static size_t bench_bytes(const int *s, int index){
+    const int widths[] = {4, 2, 4, 8, 1, 2, 8};
+    return bench_num(s, index)*widths[s[index*8+1]];
+}
+
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *scratch){
+    int device = -1, cores = 0;
+    CNcontext context;
+    CNctxConfigParam config;
+    if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
+       cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
+       cnCtxGetCurrent(&context)!=CN_SUCCESS ||
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
+       cores<=0 || config.visibleClusterNumber<=0){
+        return -1;
     }
-}
-
-// Clip a convex quadrilateral against the four oriented edges of the other.
-__mlu_func__ float overlap(const float *a, const float *b, int kind, int mode){
-    XY src[12], tmp[12], clip[4];
-    corners(a, src, kind);
-    corners(b, clip, kind);
-    float area = fabsf(signedArea(src, 4));
-    float other = signedArea(clip, 4);
-    float sign = other<0 ? -1.0f : 1.0f;
-    int n = 4;
-    for(int k=0; k<4 && n>=3; ++k){
-        int m = 0;
-        for(int i=0; i<n; ++i){
-            XY p = src[i];
-            XY q = src[(i+1)%n];
-            float u = sign*side(clip[k], clip[(k+1)%4], p);
-            float v = sign*side(clip[k], clip[(k+1)%4], q);
-            if(u>=0 && m<12){
-                tmp[m++] = p;
-            }
-            if(u*v<0 && m<12){
-                float t = u/(u-v);
-                tmp[m++] = {p.x+t*(q.x-p.x), p.y+t*(q.y-p.y)};
-            }
-        }
-        n = m;
-        for(int i=0; i<n; ++i){
-            src[i] = tmp[i];
-        }
+    const uint32_t clusters = config.visibleClusterNumber;
+    const uint32_t total = clusters*cores;
+    cnrtQueue_t queue = (cnrtQueue_t)stream;
+    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
+    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
+    int status = 0;
+    status = KernelBoxIouRotated(dim, kind, queue, dtype, p[0], p[1], p[2], s[3], s[11], a[0], a[1]);
+    if(status){
+        return status;
     }
-    float inter = fabsf(signedArea(src, n));
-    float denom = mode ? area : area+fabsf(other)-inter;
-    return denom>0 ? inter/denom : 0.0f;
-}
-
-__mlu_global__ void bench_box_iou_rotated(const float *x0, const float *x1, float *x2, int m, int n, int mode, int aligned){
-    int count = aligned ? m : m*n;
-    for(int i=taskId; i<count; i+=taskDim){
-        int a = aligned ? i : i/n;
-        int b = aligned ? i : i%n;
-        x2[i] = overlap(x0+a*5, x1+b*5, 5, mode);
-    }
-}
-
-extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
-    cnrtDim3_t dim = {128, 1, 1};
-    bench_box_iou_rotated<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], s[3], s[11], (int)a[0], (int)a[1]);
     return (int)cnrtGetLastError();
 }

@@ -1,41 +1,641 @@
+// Cambricon/mlu-ops v1.8.1, 9b0c8565f28ba8313cf0e6895133f3c69c305dd3
+// Port of kernels/roipoint_pool3d/roipoint_pool3d_union1.mlu for the dense benchmark cases.
+
 #include <bang.h>
 #include <cnrt.h>
-#include <math.h>
+#include <cn_api.h>
+#include "mlu_op.h"
+#include "kernels/kernel.h"
+#include <algorithm>
+#include <cmath>
 #include <stdint.h>
-__mlu_func__ bool inside(const float *p, const float *box, float *local){
-    float c = cosf(box[6]);
-    float s = sinf(box[6]);
-    float dx = p[0]-box[0];
-    float dy = p[1]-box[1];
-    local[0] = dx*c+dy*s;
-    local[1] = dy*c-dx*s;
-    local[2] = p[2]-box[2];
-    return fabsf(local[0])<box[3]*0.5f && fabsf(local[1])<box[4]*0.5f && local[2]>=0 && local[2]<=box[5];
+/*************************************************************************
+ * Copyright (C) [2022] by Cambricon, Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a
+ * copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included
+ * in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ *************************************************************************/
+#include "kernels/roipoint_pool3d/roipoint_pool3d.h"
+
+
+
+#include <cmath>
+
+
+#include "kernels/debug.h"
+#include "kernels/kernel.h"
+#include "kernels/utils/common.h"
+#undef KERNEL_CHECK
+#define KERNEL_CHECK(...) do{ \
+    cnrtGetLastError(); \
+    __VA_ARGS__; \
+    if(cnrtPeekAtLastError() != cnrtSuccess){ \
+        return MLUOP_STATUS_EXECUTION_FAILED; \
+    } \
+}while(false);
+
+#define MIN(x, y) ((x) < (y) ? (x) : (y))
+
+/***********************************************************************************************
+ * | boxes3d                   | cnt                      |
+ * | ping points               | pong points              | aux_a ~ aux_f | |
+ *boxes_num * 7 * sizeof(T) | boxes_num * sizeof(int)  | | 3 * deal_num *
+ *sizeof(T)  | 3 * deal_num * sizeof(T) | 6 * deal_num * sizeof(T) |
+ ***********************************************************************************************/
+#define TWELVE_SPLIT 12
+
+__nram__ int8_t nram_buffer[MAX_NRAM_SIZE];
+
+template <typename T>
+__mlu_func__ void checkPointsInBox3d(const T *boxes3d, const size_t deal_num,
+                                     T *x, T *y, T *z, T *auxiliary_a,
+                                     T *auxiliary_b, T *auxiliary_c,
+                                     T *auxiliary_d, T *auxiliary_e,
+                                     T *auxiliary_f, T *pts_assign) {
+  // param box3d: (cx, cy, cz, dx, dy, dz, rz) in LiDAR coordinate, cz in the
+  // bottom center
+  T cx = boxes3d[0];
+  T cy = boxes3d[1];
+  T cz = boxes3d[2];
+  T dx = boxes3d[3];
+  T dy = boxes3d[4];
+  T dz = boxes3d[5];
+  T rz = boxes3d[6];
+  // shift to the center since cz in box3d is the bottom center
+  cz += 0.5 * dz;
+
+  T cosa = (T)std::cos(-rz);
+  T sina = (T)std::sin(-rz);
+
+  // x - cx
+  __bang_sub_scalar((T *)auxiliary_a, (T *)x, (T)cx, deal_num);
+  // y - cy
+  __bang_sub_scalar((T *)auxiliary_b, (T *)y, (T)cy, deal_num);
+  // z - cz
+  __bang_sub_scalar((T *)auxiliary_c, (T *)z, (T)cz, deal_num);
+  // |z - cz|
+  __bang_active_abs((T *)auxiliary_c, (T *)auxiliary_c, deal_num);
+  // |z - cz| > dz / 2.0
+  __bang_gt_scalar((T *)auxiliary_c, (T *)auxiliary_c, (T)(0.5 * dz), deal_num);
+  // !(|z - cz| > dz / 2.0)
+  __bang_not((T *)auxiliary_c, (T *)auxiliary_c, deal_num);
+  // (x - cx) * cos(-rz)
+  __bang_mul_scalar((T *)auxiliary_d, (T *)auxiliary_a, (T)cosa, deal_num);
+  // (y - cy) * sin(-rz)
+  __bang_mul_scalar((T *)auxiliary_e, (T *)auxiliary_b, (T)sina, deal_num);
+  // local_x = (x - cx) * cos(-rz) + (y - cy) * -sin(-rz)
+  __bang_sub((T *)auxiliary_d, (T *)auxiliary_d, (T *)auxiliary_e, deal_num);
+  // |local_x|
+  __bang_active_abs((T *)auxiliary_d, (T *)auxiliary_d, deal_num);
+  // |local_x| < dx / 2.0
+  __bang_lt_scalar(auxiliary_d, auxiliary_d, (T)(0.5 * dx), deal_num);
+  // (x - cx) * sin(-rz)
+  __bang_mul_scalar((T *)auxiliary_e, (T *)auxiliary_a, (T)sina, deal_num);
+  // (y - cy) * cos(-rz)
+  __bang_mul_scalar((T *)auxiliary_f, (T *)auxiliary_b, (T)cosa, deal_num);
+  // local_y = (x - cx) * sin(-rz) + (y - cy) * cos(-rz)
+  __bang_add((T *)auxiliary_e, (T *)auxiliary_e, (T *)auxiliary_f, deal_num);
+  // |local_y|
+  __bang_active_abs((T *)auxiliary_e, (T *)auxiliary_e, deal_num);
+  // |local_y| < dy / 2.0
+  __bang_lt_scalar(auxiliary_e, auxiliary_e, (T)(0.5 * dy), deal_num);
+  // pts_assign = |x - cx| < dx / 2.0 && |y - cy| < dy / 2.0 && |z - cz| <= dz
+  // / 2.0
+  __bang_mul((T *)pts_assign, (T *)auxiliary_c, (T *)auxiliary_d, deal_num);
+  __bang_mul((T *)pts_assign, (T *)pts_assign, (T *)auxiliary_e, deal_num);
 }
 
-__mlu_global__ void bench_roipoint_pool3d(const float *x0, const float *x1, const float *x2, float *x3, int *x4, int b, int n, int c, int m, int k){
-    for(int i=taskId; i<b*m; i+=taskDim){
-        int count = 0;
-        float *dst = x3+i*k*(3+c);
-        for(int j=0; j<n && count<k; ++j){
-            int p = i/m*n+j;
-            float local[3];
-            if(inside(x0+p*3, x2+i*7, local)){
-                for(int t=0; t<3+c; ++t){
-                    dst[count*(3+c)+t] = t<3 ? x0[p*3+t] : x1[p*c+t-3];
-                }
-                ++count;
-            }
-        }
-        x4[i] = count==0;
-        for(int t=count*(3+c); t<k*(3+c); ++t){
-            dst[t] = count ? dst[t%(count*(3+c))] : 0.0f;
-        }
+template <typename T>
+__mlu_func__ void computeStoreRoipointPool3d(
+    int8_t *boxes3d, int *cnt, int8_t *points_x, int8_t *points_y,
+    int8_t *points_z, const int8_t *point_features, int8_t *auxiliary_a,
+    int8_t *auxiliary_b, int8_t *auxiliary_c, int8_t *auxiliary_d,
+    int8_t *auxiliary_e, int8_t *auxiliary_f, const int box_idx,
+    const int pts_num, const int feature_in_len, const int sampled_pts_num,
+    const size_t span_num_deal, int8_t *pooled_features_gdram,
+    int8_t *pooled_empty_flag_gdram) {
+  int8_t *pts_assign = auxiliary_a;
+  if (cnt[box_idx] >= sampled_pts_num) {
+    return;
+  }
+  checkPointsInBox3d((T *)(boxes3d + box_idx * 7 * sizeof(T)), span_num_deal,
+                     (T *)points_x, (T *)points_y, (T *)points_z,
+                     (T *)auxiliary_a, (T *)auxiliary_b, (T *)auxiliary_c,
+                     (T *)auxiliary_d, (T *)auxiliary_e, (T *)auxiliary_f,
+                     (T *)pts_assign);
+
+  // __bang_filter returns selected elements vector and the number of selected
+  // elements
+  uint32_t select_num = __bang_filter((T *)auxiliary_b, (T *)points_x,
+                                      (T *)pts_assign, span_num_deal);
+
+  if (select_num == 0) {
+    return;
+  }
+  int sampled_pts_num_rem = sampled_pts_num - cnt[box_idx];
+  int segnum = MIN(select_num, sampled_pts_num_rem) - 1;
+
+  // copy x to pooled_features_gdram
+  // The result of __bang_filter is composed of three parts:
+  // The first 4-byte is the number of selected element, whose data type is
+  // unsigned int. The next 124-byte is zero. The rest bytes are the selected
+  // elements.
+  __memcpy(pooled_features_gdram + (box_idx * sampled_pts_num + cnt[box_idx]) *
+                                       (3 + feature_in_len) * sizeof(T),
+           (T *)auxiliary_b, sizeof(T), NRAM2GDRAM,
+           (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+
+  // copy y to pooled_features_gdram
+  __bang_filter((T *)auxiliary_d, (T *)points_y, (T *)pts_assign,
+                span_num_deal);
+  __memcpy(pooled_features_gdram +
+               (box_idx * sampled_pts_num + cnt[box_idx]) *
+                   (3 + feature_in_len) * sizeof(T) +
+               1 * sizeof(T),
+           (T *)auxiliary_d, sizeof(T), NRAM2GDRAM,
+           (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+
+  // copy z to pooled_features_gdram
+  __bang_filter((T *)auxiliary_e, (T *)points_z, (T *)pts_assign,
+                span_num_deal);
+  __memcpy(pooled_features_gdram +
+               (box_idx * sampled_pts_num + cnt[box_idx]) *
+                   (3 + feature_in_len) * sizeof(T) +
+               2 * sizeof(T),
+           (T *)auxiliary_e, sizeof(T), NRAM2GDRAM,
+           (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+
+  // copy features to pooled_features_gdram
+  for (int c_idx = 0; c_idx < feature_in_len; c_idx++) {
+    __memcpy(auxiliary_d, point_features + c_idx * pts_num * sizeof(T),
+             span_num_deal * sizeof(T), GDRAM2NRAM);
+    __bang_filter((T *)auxiliary_e, (T *)auxiliary_d, (T *)pts_assign,
+                  span_num_deal);
+    __memcpy(pooled_features_gdram +
+                 (box_idx * sampled_pts_num + cnt[box_idx]) *
+                     (3 + feature_in_len) * sizeof(T) +
+                 (3 + c_idx) * sizeof(T),
+             auxiliary_e, sizeof(T), NRAM2GDRAM,
+             (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+  }
+
+  cnt[box_idx] += select_num;
+}
+
+template <typename T>
+__mlu_func__ void computeStoreLastBlockRoipointPool3d(
+    int8_t *boxes3d, int *cnt, int8_t *points_x, int8_t *points_y,
+    int8_t *points_z, const int8_t *point_features, int8_t *auxiliary_a,
+    int8_t *auxiliary_b, int8_t *auxiliary_c, int8_t *auxiliary_d,
+    int8_t *auxiliary_e, int8_t *auxiliary_f, const int box_idx,
+    const int pts_num, const int feature_in_len, const int sampled_pts_num,
+    const size_t span_num_deal, const size_t auxiliary_num_deal,
+    int8_t *pooled_features_gdram, int8_t *pooled_empty_flag_gdram) {
+  int8_t *pts_assign = auxiliary_a;
+  if (cnt[box_idx] >= sampled_pts_num) {
+    // pooled_empty_flag_gdram set 0
+    *((int *)auxiliary_a) = 0;
+    __memcpy(pooled_empty_flag_gdram + box_idx * sizeof(int), auxiliary_a,
+             sizeof(int), NRAM2GDRAM);
+    return;
+  }
+  checkPointsInBox3d((T *)(boxes3d + box_idx * 7 * sizeof(T)), span_num_deal,
+                     (T *)points_x, (T *)points_y, (T *)points_z,
+                     (T *)auxiliary_a, (T *)auxiliary_b, (T *)auxiliary_c,
+                     (T *)auxiliary_d, (T *)auxiliary_e, (T *)auxiliary_f,
+                     (T *)pts_assign);
+
+  // __bang_filter returns selected elements vector and the number of selected
+  // elements
+  uint32_t select_num = __bang_filter((T *)auxiliary_b, (T *)points_x,
+                                      (T *)pts_assign, span_num_deal);
+
+  if (cnt[box_idx] + select_num == 0) {
+    // pooled_empty_flag_gdram set 1
+    *((int *)auxiliary_a) = 1;
+    __memcpy(pooled_empty_flag_gdram + box_idx * sizeof(int), auxiliary_a,
+             sizeof(int), NRAM2GDRAM);
+
+    // pooled_features_gdram set 0
+    int repeat =
+        (sampled_pts_num * (3 + feature_in_len)) / (auxiliary_num_deal * 6);
+    int rem =
+        (sampled_pts_num * (3 + feature_in_len)) % (auxiliary_num_deal * 6);
+    // use auxiliary_a to auxiliary_f
+    __bang_write_value((T *)auxiliary_a,
+                       PAD_UP(auxiliary_num_deal * 6, NFU_ALIGN_SIZE), (T)0);
+    if (repeat > 0) {
+      __memcpy(pooled_features_gdram +
+                   box_idx * sampled_pts_num * (3 + feature_in_len) * sizeof(T),
+               auxiliary_a, auxiliary_num_deal * 6 * sizeof(T), NRAM2GDRAM,
+               auxiliary_num_deal * 6 * sizeof(T), 0, repeat - 1);
+    }
+    if (rem > 0) {
+      __memcpy(
+          pooled_features_gdram +
+              box_idx * sampled_pts_num * (3 + feature_in_len) * sizeof(T) +
+              repeat * auxiliary_num_deal * 6 * sizeof(T),
+          auxiliary_a, rem * sizeof(T), NRAM2GDRAM);
+    }
+    return;
+  }
+
+  if (select_num > 0) {
+    int sampled_pts_num_rem = sampled_pts_num - cnt[box_idx];
+    int segnum = MIN(select_num, sampled_pts_num_rem) - 1;
+
+    // copy x to pooled_features_gdram
+    __memcpy(
+        pooled_features_gdram + (box_idx * sampled_pts_num + cnt[box_idx]) *
+                                    (3 + feature_in_len) * sizeof(T),
+        (T *)auxiliary_b, sizeof(T), NRAM2GDRAM,
+        (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+
+    // copy y to pooled_features_gdram
+    __bang_filter((T *)auxiliary_d, (T *)points_y, (T *)pts_assign,
+                  span_num_deal);
+    __memcpy(pooled_features_gdram +
+                 (box_idx * sampled_pts_num + cnt[box_idx]) *
+                     (3 + feature_in_len) * sizeof(T) +
+                 1 * sizeof(T),
+             (T *)auxiliary_d, sizeof(T), NRAM2GDRAM,
+             (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+
+    // copy z to pooled_features_gdram
+    __bang_filter((T *)auxiliary_e, (T *)points_z, (T *)pts_assign,
+                  span_num_deal);
+    __memcpy(pooled_features_gdram +
+                 (box_idx * sampled_pts_num + cnt[box_idx]) *
+                     (3 + feature_in_len) * sizeof(T) +
+                 2 * sizeof(T),
+             (T *)auxiliary_e, sizeof(T), NRAM2GDRAM,
+             (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+
+    // copy features to pooled_features_gdram
+    for (int c_idx = 0; c_idx < feature_in_len; c_idx++) {
+      __memcpy(auxiliary_d, point_features + c_idx * pts_num * sizeof(T),
+               span_num_deal * sizeof(T), GDRAM2NRAM);
+      __bang_filter((T *)auxiliary_e, (T *)auxiliary_d, (T *)pts_assign,
+                    span_num_deal);
+      __memcpy(pooled_features_gdram +
+                   (box_idx * sampled_pts_num + cnt[box_idx]) *
+                       (3 + feature_in_len) * sizeof(T) +
+                   (3 + c_idx) * sizeof(T),
+               auxiliary_e, sizeof(T), NRAM2GDRAM,
+               (3 + feature_in_len) * sizeof(T), sizeof(T), segnum);
+    }
+  }
+
+  // pooled_empty_flag_gdram set 0
+  *((int *)auxiliary_a) = 0;
+  __memcpy(pooled_empty_flag_gdram + box_idx * sizeof(int), auxiliary_a,
+           sizeof(int), NRAM2GDRAM);
+
+  cnt[box_idx] += select_num;
+  if (cnt[box_idx] < sampled_pts_num) {
+    // duplicate same points for sampling
+    int repeat = sampled_pts_num / cnt[box_idx] - 1;
+    int rem = sampled_pts_num % cnt[box_idx];
+    if (repeat > 0) {
+      __memcpy(
+          pooled_features_gdram + (box_idx * sampled_pts_num + cnt[box_idx]) *
+                                      (3 + feature_in_len) * sizeof(T),
+          pooled_features_gdram +
+              box_idx * sampled_pts_num * (3 + feature_in_len) * sizeof(T),
+          cnt[box_idx] * (3 + feature_in_len) * sizeof(T), GDRAM2GDRAM,
+          cnt[box_idx] * (3 + feature_in_len) * sizeof(T), 0, repeat - 1);
+    }
+    if (rem > 0) {
+      __memcpy(pooled_features_gdram +
+                   (box_idx * sampled_pts_num + (repeat + 1) * cnt[box_idx]) *
+                       (3 + feature_in_len) * sizeof(T),
+               pooled_features_gdram +
+                   box_idx * sampled_pts_num * (3 + feature_in_len) * sizeof(T),
+               rem * (3 + feature_in_len) * sizeof(T), GDRAM2GDRAM);
+    }
+  }
+}
+
+template <typename T>
+__mlu_global__ void MLUKernelRoipointPool3d(
+    const int batch_size, const int pts_num, const int boxes_num,
+    const int feature_in_len, const int sampled_pts_num,
+    const int8_t *points_xyz_gdram, const int8_t *point_features_gdram,
+    const int8_t *boxes3d_gdram, int8_t *pooled_features_gdram,
+    int8_t *pooled_empty_flag_gdram) {
+  if (__is_mpu()) {
+    return;
+  }
+  size_t boxes_per_core = (batch_size * boxes_num) / taskDim;
+  size_t boxes_rem = (batch_size * boxes_num) % taskDim;
+  // calc batch_start, batch_end, first_batch_box_start, last batch_box_end for
+  // each core
+  int32_t batch_start = taskId < (boxes_rem + 1)
+                            ? (taskId * (boxes_per_core + 1)) / boxes_num
+                            : (taskId * boxes_per_core + boxes_rem) / boxes_num;
+  int32_t batch_end =
+      taskId < boxes_rem
+          ? ((taskId + 1) * (boxes_per_core + 1) - 1) / boxes_num
+          : ((taskId + 1) * boxes_per_core + boxes_rem - 1) / boxes_num;
+  size_t first_batch_box_start =
+      taskId < (boxes_rem + 1)
+          ? (taskId * (boxes_per_core + 1)) - batch_start * boxes_num
+          : taskId * boxes_per_core + boxes_rem - batch_start * boxes_num;
+  size_t last_batch_box_end =
+      taskId < boxes_rem
+          ? (taskId + 1) * (boxes_per_core + 1) - batch_end * boxes_num
+          : ((taskId + 1) * boxes_per_core + boxes_rem) - batch_end * boxes_num;
+
+  // points_xyz : [3, B, N]
+  const int8_t *points_x_gdram = points_xyz_gdram;
+  const int8_t *points_y_gdram =
+      points_xyz_gdram + (1 * batch_size * pts_num) * sizeof(T);
+  const int8_t *points_z_gdram =
+      points_xyz_gdram + (2 * batch_size * pts_num) * sizeof(T);
+
+  size_t boxes3d_size = PAD_UP(boxes_num * 7, NFU_ALIGN_SIZE) * sizeof(T);
+  size_t cnt_size = PAD_UP(boxes_num, NFU_ALIGN_SIZE) * sizeof(int);
+  size_t span_num_deal = PAD_DOWN(
+      (MAX_NRAM_SIZE - boxes3d_size - cnt_size) / TWELVE_SPLIT / sizeof(T),
+      NFU_ALIGN_SIZE);
+  size_t align_num = NFU_ALIGN_SIZE;
+  int32_t repeat = pts_num / span_num_deal;
+  size_t rem = pts_num % span_num_deal;
+  size_t align_rem = CEIL_ALIGN(rem, align_num);
+  int8_t *boxes3d = nram_buffer;
+  int8_t *cnt = nram_buffer + boxes3d_size;
+  int8_t *ping_points_x = cnt + cnt_size;
+  int8_t *ping_points_y = ping_points_x + span_num_deal * sizeof(T);
+  int8_t *ping_points_z = ping_points_y + span_num_deal * sizeof(T);
+  size_t ping_pong_gap = 3 * span_num_deal * sizeof(T);
+  int8_t *auxiliary_a = ping_points_x + 2 * ping_pong_gap;
+  int8_t *auxiliary_b = auxiliary_a + span_num_deal * sizeof(T);
+  int8_t *auxiliary_c = auxiliary_b + span_num_deal * sizeof(T);
+  int8_t *auxiliary_d = auxiliary_c + span_num_deal * sizeof(T);
+  int8_t *auxiliary_e = auxiliary_d + span_num_deal * sizeof(T);
+  int8_t *auxiliary_f = auxiliary_e + span_num_deal * sizeof(T);
+  size_t span_load_input1_size = span_num_deal * sizeof(T);
+  size_t span_load_input2_size = span_num_deal * sizeof(T);
+  size_t span_load_input3_size = span_num_deal * sizeof(T);
+  size_t span_load_input4_size = span_num_deal * sizeof(T);
+
+  for (int bs_idx = batch_start; bs_idx <= batch_end; bs_idx++) {
+    __memcpy_async(boxes3d, boxes3d_gdram + bs_idx * boxes_num * 7 * sizeof(T),
+                   boxes_num * 7 * sizeof(T), GDRAM2NRAM);
+    __bang_write_value((int *)cnt, PAD_UP(boxes_num, NFU_ALIGN_SIZE),
+                       (int32_t)0);
+
+    const int8_t *points_x_start =
+        points_x_gdram + bs_idx * pts_num * sizeof(T);
+    const int8_t *points_y_start =
+        points_y_gdram + bs_idx * pts_num * sizeof(T);
+    const int8_t *points_z_start =
+        points_z_gdram + bs_idx * pts_num * sizeof(T);
+    const int8_t *point_features_start =
+        point_features_gdram + bs_idx * feature_in_len * pts_num * sizeof(T);
+    int8_t *pooled_features_start =
+        pooled_features_gdram +
+        (bs_idx * boxes_num * sampled_pts_num * (3 + feature_in_len)) *
+            sizeof(T);
+    int8_t *pooled_empty_flag_start =
+        pooled_empty_flag_gdram + bs_idx * boxes_num * sizeof(int);
+    size_t box_start = bs_idx == batch_start ? first_batch_box_start : 0;
+    size_t box_end = bs_idx == batch_end ? last_batch_box_end : boxes_num;
+
+    if (repeat > 0) {
+      __memcpy_async(ping_points_x, points_x_start, span_load_input1_size,
+                     GDRAM2NRAM);
+      __memcpy_async(ping_points_y, points_y_start, span_load_input2_size,
+                     GDRAM2NRAM);
+      __memcpy_async(ping_points_z, points_z_start, span_load_input3_size,
+                     GDRAM2NRAM);
+      __sync();
+    }
+
+    for (int i = 0; i < repeat - 1; i++) {
+      __memcpy_async(ping_points_x + ((i + 1) % 2) * ping_pong_gap,
+                     points_x_start + (i + 1) * span_load_input1_size,
+                     span_load_input1_size, GDRAM2NRAM);
+      __memcpy_async(ping_points_y + ((i + 1) % 2) * ping_pong_gap,
+                     points_y_start + (i + 1) * span_load_input2_size,
+                     span_load_input2_size, GDRAM2NRAM);
+      __memcpy_async(ping_points_z + ((i + 1) % 2) * ping_pong_gap,
+                     points_z_start + (i + 1) * span_load_input3_size,
+                     span_load_input3_size, GDRAM2NRAM);
+      for (int box_idx = box_start; box_idx < box_end; box_idx++) {
+        computeStoreRoipointPool3d<T>(
+            boxes3d, (int *)cnt, ping_points_x + (i % 2) * ping_pong_gap,
+            ping_points_y + (i % 2) * ping_pong_gap,
+            ping_points_z + (i % 2) * ping_pong_gap,
+            point_features_start + i * span_load_input4_size, auxiliary_a,
+            auxiliary_b, auxiliary_c, auxiliary_d, auxiliary_e, auxiliary_f,
+            box_idx, pts_num, feature_in_len, sampled_pts_num, span_num_deal,
+            pooled_features_start, pooled_empty_flag_start);
+      }
+      __sync();
+    }
+
+    if (rem > 0) {
+      if (sizeof(T) == sizeof(float)) {
+        __bang_write_value((T *)(ping_points_x + (repeat % 2) * ping_pong_gap +
+                                 PAD_DOWN(rem, NFU_ALIGN_SIZE) * sizeof(T)),
+                           NFU_ALIGN_SIZE, (T)NAN);
+        __bang_write_value((T *)(ping_points_y + (repeat % 2) * ping_pong_gap +
+                                 PAD_DOWN(rem, NFU_ALIGN_SIZE) * sizeof(T)),
+                           NFU_ALIGN_SIZE, (T)NAN);
+        __bang_write_value((T *)(ping_points_z + (repeat % 2) * ping_pong_gap +
+                                 PAD_DOWN(rem, NFU_ALIGN_SIZE) * sizeof(T)),
+                           NFU_ALIGN_SIZE, (T)NAN);
+      } else {
+        __bang_write_value((T *)(ping_points_x + (repeat % 2) * ping_pong_gap +
+                                 PAD_DOWN(rem, NFU_ALIGN_SIZE) * sizeof(T)),
+                           NFU_ALIGN_SIZE, (T)NAN);
+        __bang_write_value((T *)(ping_points_y + (repeat % 2) * ping_pong_gap +
+                                 PAD_DOWN(rem, NFU_ALIGN_SIZE) * sizeof(T)),
+                           NFU_ALIGN_SIZE, (T)NAN);
+        __bang_write_value((T *)(ping_points_z + (repeat % 2) * ping_pong_gap +
+                                 PAD_DOWN(rem, NFU_ALIGN_SIZE) * sizeof(T)),
+                           NFU_ALIGN_SIZE, (T)NAN);
+      }
+      __sync();
+      __memcpy_async(ping_points_x + (repeat % 2) * ping_pong_gap,
+                     points_x_start + repeat * span_load_input1_size,
+                     rem * sizeof(T), GDRAM2NRAM);
+      __memcpy_async(ping_points_y + (repeat % 2) * ping_pong_gap,
+                     points_y_start + repeat * span_load_input2_size,
+                     rem * sizeof(T), GDRAM2NRAM);
+      __memcpy_async(ping_points_z + (repeat % 2) * ping_pong_gap,
+                     points_z_start + repeat * span_load_input3_size,
+                     rem * sizeof(T), GDRAM2NRAM);
+    }
+
+    if (repeat > 0 && rem > 0) {
+      for (int box_idx = box_start; box_idx < box_end; box_idx++) {
+        computeStoreRoipointPool3d<T>(
+            boxes3d, (int *)cnt,
+            ping_points_x + ((repeat - 1) % 2) * ping_pong_gap,
+            ping_points_y + ((repeat - 1) % 2) * ping_pong_gap,
+            ping_points_z + ((repeat - 1) % 2) * ping_pong_gap,
+            point_features_start + (repeat - 1) * span_load_input4_size,
+            auxiliary_a, auxiliary_b, auxiliary_c, auxiliary_d, auxiliary_e,
+            auxiliary_f, box_idx, pts_num, feature_in_len, sampled_pts_num,
+            span_num_deal, pooled_features_start, pooled_empty_flag_start);
+      }
+    } else if (repeat > 0 && rem == 0) {
+      for (int box_idx = box_start; box_idx < box_end; box_idx++) {
+        computeStoreLastBlockRoipointPool3d<T>(
+            boxes3d, (int *)cnt,
+            ping_points_x + ((repeat - 1) % 2) * ping_pong_gap,
+            ping_points_y + ((repeat - 1) % 2) * ping_pong_gap,
+            ping_points_z + ((repeat - 1) % 2) * ping_pong_gap,
+            point_features_start + (repeat - 1) * span_load_input4_size,
+            auxiliary_a, auxiliary_b, auxiliary_c, auxiliary_d, auxiliary_e,
+            auxiliary_f, box_idx, pts_num, feature_in_len, sampled_pts_num,
+            span_num_deal, span_num_deal, pooled_features_start,
+            pooled_empty_flag_start);
+      }
+    }
+
+    if (rem > 0) {
+      __sync();
+      for (int box_idx = box_start; box_idx < box_end; box_idx++) {
+        computeStoreLastBlockRoipointPool3d<T>(
+            boxes3d, (int *)cnt, ping_points_x + (repeat % 2) * ping_pong_gap,
+            ping_points_y + (repeat % 2) * ping_pong_gap,
+            ping_points_z + (repeat % 2) * ping_pong_gap,
+            point_features_start + repeat * span_load_input4_size, auxiliary_a,
+            auxiliary_b, auxiliary_c, auxiliary_d, auxiliary_e, auxiliary_f,
+            box_idx, pts_num, feature_in_len, sampled_pts_num, align_rem,
+            span_num_deal, pooled_features_start, pooled_empty_flag_start);
+      }
+    }
+  }
+}
+
+template __mlu_global__ void MLUKernelRoipointPool3d<float>(
+    const int batch_size, const int pts_num, const int boxes_num,
+    const int feature_in_len, const int sampled_pts_num,
+    const int8_t *points_xyz_gdram, const int8_t *point_features_gdram,
+    const int8_t *boxes3d_gdram, int8_t *pooled_features_gdram,
+    int8_t *pooled_empty_flag_gdram);
+
+template __mlu_global__ void MLUKernelRoipointPool3d<half>(
+    const int batch_size, const int pts_num, const int boxes_num,
+    const int feature_in_len, const int sampled_pts_num,
+    const int8_t *points_xyz_gdram, const int8_t *point_features_gdram,
+    const int8_t *boxes3d_gdram, int8_t *pooled_features_gdram,
+    int8_t *pooled_empty_flag_gdram);
+
+mluOpStatus_t MLUOP_WIN_API KernelRoipointPool3d(
+    cnrtDim3_t k_dim, cnrtFunctionType_t k_type, cnrtQueue_t queue,
+    mluOpDataType_t d_type, const int batch_size, const int pts_num,
+    const int boxes_num, const int feature_in_len, const int sampled_pts_num,
+    const int8_t *points_xyz_gdram, const int8_t *point_features_gdram,
+    const int8_t *boxes3d_gdram, int8_t *pooled_features_gdram,
+    int8_t *pooled_empty_flag_gdram) {
+  switch (d_type) {
+    /* Only float and half data types are supported
+       in host-side CPP file fool-proof processing. */
+    case MLUOP_DTYPE_FLOAT: {
+      KERNEL_CHECK(MLUKernelRoipointPool3d<float><<<k_dim, k_type, queue>>>(
+          batch_size, pts_num, boxes_num, feature_in_len, sampled_pts_num,
+          points_xyz_gdram, point_features_gdram, boxes3d_gdram,
+          pooled_features_gdram, pooled_empty_flag_gdram));
+    }; break;
+    case MLUOP_DTYPE_HALF: {
+      KERNEL_CHECK(MLUKernelRoipointPool3d<half><<<k_dim, k_type, queue>>>(
+          batch_size, pts_num, boxes_num, feature_in_len, sampled_pts_num,
+          points_xyz_gdram, point_features_gdram, boxes3d_gdram,
+          pooled_features_gdram, pooled_empty_flag_gdram));
+    }; break;
+    default:
+      break;
+  }
+  return MLUOP_STATUS_SUCCESS;
+}
+
+
+static size_t bench_num(const int *s, int index){
+    const int *t = s+8*index;
+    size_t num = 1;
+    for(int i=0; i<t[0]; ++i){
+        num *= t[3+i];
+    }
+    return num;
+}
+
+static size_t bench_bytes(const int *s, int index){
+    const int widths[] = {4, 2, 4, 8, 1, 2, 8};
+    return bench_num(s, index)*widths[s[index*8+1]];
+}
+
+// Transpose batches of [rows, cols] without a tensor-library dependency.
+template<typename T>
+__mlu_global__ void bench_transpose(T *dst, const T *src, int batches, int rows, int cols, int middle){
+    for(int i=taskId; i<batches*rows*cols*middle; i+=taskDim){
+        int c = i%cols, m = i/cols%middle, r = i/cols/middle%rows;
+        int b = i/cols/middle/rows;
+        dst[((b*cols+c)*middle+m)*rows+r] = src[i];
     }
 }
 
-extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *){
-    cnrtDim3_t dim = {128, 1, 1};
-    bench_roipoint_pool3d<<<dim, cnrtFuncTypeBlock, (cnrtQueue_t)stream>>>((float *)p[0], (float *)p[1], (float *)p[2], (float *)p[3], (int *)p[4], s[3], s[4], s[13], s[20], s[29]);
+extern "C" size_t bench_workspace_bytes(const int *s){
+    return bench_bytes(s, 0)+bench_bytes(s, 1);
+}
+
+extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *a, void *stream, void *scratch){
+    int device = -1, cores = 0;
+    CNcontext context;
+    CNctxConfigParam config;
+    if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
+       cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
+       cnCtxGetCurrent(&context)!=CN_SUCCESS ||
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
+       cores<=0 || config.visibleClusterNumber<=0){
+        return -1;
+    }
+    const uint32_t clusters = config.visibleClusterNumber;
+    const uint32_t total = clusters*cores;
+    cnrtQueue_t queue = (cnrtQueue_t)stream;
+    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
+    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
+    int status = 0;
+    if(!scratch){
+        return -2;
+    }
+    void *feature = (uint8_t *)scratch+bench_bytes(s, 0);
+    if(dtype == MLUOP_DTYPE_HALF){
+        bench_transpose<half><<<dim, cnrtFuncTypeBlock, queue>>>((half *)scratch, (const half *)p[0], 1, s[3]*s[4], 3, 1);
+    }else{
+        bench_transpose<float><<<dim, cnrtFuncTypeBlock, queue>>>((float *)scratch, (const float *)p[0], 1, s[3]*s[4], 3, 1);
+    }
+    if(cnrtGetLastError() != cnrtSuccess){return -6;}
+    if(dtype == MLUOP_DTYPE_HALF){
+        bench_transpose<half><<<dim, cnrtFuncTypeBlock, queue>>>((half *)feature, (const half *)p[1], s[11], s[12], s[13], 1);
+    }else{
+        bench_transpose<float><<<dim, cnrtFuncTypeBlock, queue>>>((float *)feature, (const float *)p[1], s[11], s[12], s[13], 1);
+    }
+    if(cnrtGetLastError() != cnrtSuccess){return -6;}
+    status = KernelRoipointPool3d(dim, kind, queue, dtype, s[3], s[4], s[20], s[13], a[0], (const int8_t *)scratch, (const int8_t *)feature, (const int8_t *)p[2], (int8_t *)p[3], (int8_t *)p[4]);
+    if(status){
+        return status;
+    }
     return (int)cnrtGetLastError();
 }
