@@ -519,8 +519,9 @@ extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *
 
     kind = cnrtFuncTypeBlock;
     int batch = s[3], rows = s[4], cols = s[13];
-    int rowTile = std::min(64, rows), colTile = std::min(64, cols);
-    int nr = (rows+rowTile-1)/rowTile, nc = (cols+colTile-1)/colTile;
+    // Both endpoints belong to the DP lattice. The kernel still expects S and T.
+    int rowTile = std::min(64, rows+1), colTile = std::min(64, cols+1);
+    int nr = rows/rowTile+1, nc = cols/colTile+1;
     for(int i=6; i<8; ++i){
         bench_fill_words<<<dim, kind, queue>>>((uint32_t *)p[i], bench_num(s, i), 0);
         if(cnrtGetLastError() != cnrtSuccess){return -3;}

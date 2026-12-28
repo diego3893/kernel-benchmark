@@ -461,15 +461,40 @@ extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *
     if(!p || !s || !stream || cnrtGetDevice(&device)!=cnrtSuccess ||
        cnrtDeviceGetAttribute(&cores, cnrtAttrMcorePerCluster, device)!=cnrtSuccess ||
        cnCtxGetCurrent(&context)!=CN_SUCCESS ||
-       cnGetCtxConfigParam(context, CN_CTX_CONFIG_VISIBLE_CLUSTER_NUM, &config)!=CN_SUCCESS ||
-       cores<=0 || config.visibleClusterNumber<=0){
+       cnGetCtxConfigParam(context, CN_CTX_CONFIG_UNION_LIMIT, &config)!=CN_SUCCESS || cores<=0){
         return -1;
     }
-    const uint32_t clusters = config.visibleClusterNumber;
-    const uint32_t total = clusters*cores;
+    // All workspace producers and consumers must share one __sync_all_ipu domain.
     cnrtQueue_t queue = (cnrtQueue_t)stream;
-    cnrtDim3_t dim = {(uint32_t)cores, clusters, 1};
-    cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
+    cnrtDim3_t dim = {(uint32_t)cores, 1, 1};
+    cnrtFunctionType_t kind;
+    switch(config.unionLimit){
+        case CN_KERNEL_CLASS_BLOCK:
+            kind = cnrtFuncTypeBlock;
+            dim.x = 1;
+            break;
+        case CN_KERNEL_CLASS_UNION:
+            kind = cnrtFuncTypeUnion1;
+            break;
+        case CN_KERNEL_CLASS_UNION2:
+            kind = cnrtFuncTypeUnion2;
+            dim.x *= 2;
+            break;
+        case CN_KERNEL_CLASS_UNION4:
+            kind = cnrtFuncTypeUnion4;
+            dim.x *= 4;
+            break;
+        case CN_KERNEL_CLASS_UNION8:
+            kind = cnrtFuncTypeUnion8;
+            dim.x *= 8;
+            break;
+        case CN_KERNEL_CLASS_UNION16:
+            kind = cnrtFuncTypeUnion16;
+            dim.x *= 16;
+            break;
+        default:
+            return -4;
+    }
     const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
     int status = 0;
     if(!scratch){

@@ -638,7 +638,7 @@ extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *
     cnrtFunctionType_t kind = cnrtFuncTypeUnion1;
     const mluOpDataType_t dtype = s[1]==1 ? MLUOP_DTYPE_HALF : MLUOP_DTYPE_FLOAT;
     int status = 0;
-    status = benchBlockKernelFocalLossSigmoidForwardFloat(dim, kind, queue, MLUOP_COMPUTATION_HIGH_PRECISION, p[0], p[1], nullptr, s[3], s[4], a[0], a[1], p[2]);
+    status = benchBlockKernelFocalLossSigmoidForwardFloat(dim, kind, queue, focalLossSigmoidPreference_t::COMPUTATION_HIGH_PRECISION, p[0], p[1], nullptr, s[3], s[4], a[0], a[1], p[2]);
     if(status){
         return status;
     }

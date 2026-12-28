@@ -145,6 +145,14 @@ __mlu_global__ void bench_transpose(T *dst, const T *src, int batches, int rows,
     }
 }
 
+// The masked kernel only writes the in-bounds part of each patch.
+template<typename T>
+__mlu_global__ void bench_clear_columns(T *dst, size_t count){
+    for(size_t i=taskId; i<count; i+=taskDim){
+        dst[i] = (T)0;
+    }
+}
+
 extern "C" size_t bench_workspace_bytes(const int *s){
     return bench_bytes(s, 0)+bench_bytes(s, 3);
 }
@@ -178,6 +186,12 @@ extern "C" int bench_custom_launch(void *, void **p, const int *s, const float *
         bench_transpose<float><<<dim, cnrtFuncTypeBlock, queue>>>((float *)scratch, (const float *)p[0], 1, s[4], s[5]*s[6], 1);
     }
     if(cnrtGetLastError() != cnrtSuccess){return -6;}
+    if(dtype == MLUOP_DTYPE_HALF){
+        bench_clear_columns<half><<<dim, cnrtFuncTypeBlock, queue>>>((half *)tmp, bench_num(s, 3));
+    }else{
+        bench_clear_columns<float><<<dim, cnrtFuncTypeBlock, queue>>>((float *)tmp, bench_num(s, 3));
+    }
+    if(cnrtGetLastError() != cnrtSuccess){return -3;}
     status = KernelMaskedIm2colForward(dim, kind, queue, dtype, scratch, s[5], s[6], s[4], a[0], a[1], a[2], a[3], p[1], p[2], s[11], tmp);
     if(status){
         return status;
