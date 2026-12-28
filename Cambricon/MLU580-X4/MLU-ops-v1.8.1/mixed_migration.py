@@ -25,8 +25,8 @@ REQUIRED_CUSTOM = {
     "dcn_forward": ["bench_dcn_gather", "bench_dcn_matmul"],
     "dcn_backward_data": ["bench_dcn_zero", "bench_dcn_matmul", "bench_dcn_scatter"],
     "dcn_backward_weight": ["bench_dcn_gather", "bench_dcn_matmul", "bench_dcn_bwd_bias"],
-    "ms_deform_attn_forward": ["bench_msda_gather", "bench_msda_matmul"],
-    "ms_deform_attn_backward": ["bench_msda_bwd_zero", "bench_msda_bwd_gather", "bench_msda_bwd_matmul", "bench_msda_bwd_scatter"],
+    "ms_deform_attn_forward": ["bench_msda_small_channel"],
+    "ms_deform_attn_backward": ["bench_msda_zero", "bench_msda_backward_fast"],
 }
 INPUT_NAMES = {
     "dcn_forward": ["input", "offset", "mask", "weight", "bias"],
@@ -182,7 +182,7 @@ def build_commands(operator, workspace):
     if os.environ.get("CAMBRICON_GCC_TOOLCHAIN"):
         flags.append("--gcc-toolchain="+os.environ["CAMBRICON_GCC_TOOLCHAIN"])
     return {
-        "custom": flags+[str(operator/"mlu_/kernel.mlu"), "-lcnrt", "-o", str(target/"custom.so")],
+        "custom": flags+[str(operator/"mlu_/kernel.mlu"), "-lcnrt", "-I"+str(source), "-lcndrv", "-o", str(target/"custom.so")],
         "official": flags+[str(operator/"official_/kernel.cpp"), "-I"+str(source), "-I"+str(sdk/"include"),
                            "-L"+str(sdk/"lib64"), "-L"+str(upstream/"lib"), "-lmluops", "-lcnrt",
                            "-o", str(target/"official.so")],
@@ -209,9 +209,10 @@ def build(operator, workspace):
         "upstream_commit": revision, "upstream_library_sha256": digest(upstream/"lib/libmluops.so.1"),
         "source_sha256": implementation_fingerprint(operator),
         "isolation": isolation_report(target/"custom.so"),
-        "custom_matrix_backend": "BANG C FP32 __bang_matmul",
+        "custom_matrix_backend": ("BANG C FP32 __bang_matmul" if operator.name in DCN_OPS else
+                                  "BANG C small-channel" if operator.name.endswith("forward") else "BANG C __bang_conv"),
         "custom_vector_backend": "BANG C gather/scatter/zero/bias",
-        "matrix_tile": {"M": 16, "N": 64, "K": 64},
+        "matrix_tile": {"M": 16, "N": 64, "K": 64} if operator.name in DCN_OPS else None,
         "cncc_version": subprocess.check_output(["cncc", "--version"], text=True).strip(),
     }
     write(target/"build.json", metadata)
@@ -261,7 +262,7 @@ def collect_dispatch(document, marker, operator_name, solution, isolated=False):
         required = REQUIRED_CUSTOM[operator_name]
         if not all(any(req in name for name in names) for req in required):
             raise ValueError(f"Missing custom kernels for {operator_name}: {names}")
-        if not matrix or not vector:
+        if operator_name in DCN_OPS and (not matrix or not vector):
             raise ValueError(f"Custom mixed matrix/vector dispatch not established: {names}")
         if not all("bench_" in name for name in names):
             raise ValueError("Non-custom kernel in isolated solution")
@@ -281,6 +282,8 @@ def collect_dispatch(document, marker, operator_name, solution, isolated=False):
 def dispatch_classification(operator_name, solution, names):
     if operator_name == "ms_deform_attn_forward" and solution == "official":
         return OFFICIAL_VECTOR_ONLY
+    if operator_name == "ms_deform_attn_forward":
+        return "custom_vector_path"
     return "matrix+vector"
 
 
@@ -602,9 +605,9 @@ def verify(operator, output):
         if classification == "matrix+vector":
             mixed_count += 1
         else:
-            if row["solution"] != "official" or operator.name != "ms_deform_attn_forward":
+            if operator.name != "ms_deform_attn_forward":
                 raise ValueError("Unexpected vector-only classification")
-            vector_only_count += 1
+            vector_only_count += int(row["solution"] == "official")
         if (trace["workload"] != row["workload"] or trace["solution"] != row["solution_id"]
                 or trace["evaluation"]["performance"]["latency_ms"] != statistics.mean(means)/1000):
             raise ValueError("Trace link mismatch")

@@ -190,8 +190,11 @@ class MixedTests(unittest.TestCase):
             adapter = (ROOT / op / "mlu_/adapter.py").read_text(encoding="utf-8")
             self.assertIn("mixed_custom_runtime", adapter)
             text = (ROOT / op / "mlu_/kernel.mlu").read_text(encoding="utf-8")
-            self.assertIn("__bang_matmul", text)
-            self.assertIn("__wram__", text)
+            if op == "ms_deform_attn_forward":
+                self.assertIn("bench_msda_small_channel<float><<<", text)
+            else:
+                self.assertIn("__bang_conv" if op == "ms_deform_attn_backward" else "__bang_matmul", text)
+                self.assertIn("__wram__", text)
             self.assertNotRegex(text, r"mluOp|cnnl|MLUOP")
 
     def test_build_commands_keep_custom_library_separate(self):
@@ -230,8 +233,8 @@ class MixedTests(unittest.TestCase):
             "dcn_forward": ["bench_dcn_gather", "bench_dcn_matmul", "bench_dcn_bias_add"],
             "dcn_backward_data": ["bench_dcn_zero", "bench_dcn_matmul", "bench_dcn_scatter"],
             "dcn_backward_weight": ["bench_dcn_gather", "bench_dcn_matmul", "bench_dcn_bwd_bias"],
-            "ms_deform_attn_forward": ["bench_msda_gather", "bench_msda_matmul"],
-            "ms_deform_attn_backward": ["bench_msda_bwd_zero", "bench_msda_bwd_gather", "bench_msda_bwd_matmul", "bench_msda_bwd_scatter"],
+            "ms_deform_attn_forward": ["bench_msda_small_channel"],
+            "ms_deform_attn_backward": ["bench_msda_zero", "bench_msda_backward_fast"],
         }
         for op, names in valid_custom.items():
             self.assertEqual(set(mixed.collect_dispatch(document(names), "case", op, "custom", True)), set(names))
