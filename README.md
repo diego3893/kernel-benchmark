@@ -1,19 +1,32 @@
 # 算子性能预测基准
 
+## MLU-OPS v1.8.1迁移进度
+
+MLU580-X4上的77个算子、930个用例均通过正确性检查。37个算子移植了官方BANG C内核，23个混合使用官方内核和本地实现，另17个因上游对应路径依赖CNNL、未找到公开计算内核，仍保留自实现。 详见 [逐算子迁移清单](Cambricon/MLU580-X4/MLU-ops-v1.8.1/BANGC_PORTS.md) 。
+
+[当前归档official01](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/archive/official01/README.md) 保留本轮官方库与本地实现的实测结果。自实现基线对应标签 `self-implemented-migration` 和 [历史归档active02](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/archive/active02/README.md) 。
+
+| 迁移状态 | 算子数 | 用例数 | 相对历史官方的绝对偏差中位数 | 相对同轮官方的绝对偏差中位数 | 与历史官方偏差≤10%的用例 |
+|---|---:|---:|---:|---:|---:|
+| 官方内核移植 | 37 | 450 | 3.04% | 1.36% | 332 |
+| 混合移植 | 23 | 276 | 59.73% | 60.16% | 43 |
+| 保留自实现 | 17 | 204 | 1710.30% | 1698.83% | 2 |
+| 合计 | 77 | 930 | 17.41% | 16.02% | 377 |
+
+按用例比较Kernel Active Time的P50，绝对偏差为 `abs(本地耗时 / 官方耗时 - 1) × 100%` 。采用官方代码的60个算子共726个用例，相对历史官方的绝对偏差中位数为9.01%。混合移植仍需优化清零、转置等本地步骤。
+
 ## MLU迁移算子并行采集
 
-[Active测试归档](Cambricon/MLU580-X4/MLU-ops-v1.8.1/results/archive/active02/README.md) 覆盖77个算子和930个用例。每个算子的自实现内核和启动代码都在自己的 `mlu_/kernel.mlu` 中。
-
-本次整理将导出符号统一为 `bench_` 前缀。请重新构建动态库并使用新的运行编号。可用 `MLUOPS_SOURCE` 指定上游源码目录，用 `BENCH_SYSROOT` 指定交叉编译所需的系统根目录。
+可用 `MLUOPS_SOURCE` 指定上游源码目录，用 `BENCH_SYSROOT` 指定交叉编译所需的系统根目录。
 
 在已有寒武纪开发环境的服务器上，从本仓库根目录运行。默认工作区是仓库父目录，包含 `env.sh` 、上游源码及构建目录。可用 `BENCH_WORKSPACE` 更改。已有MLU-OPS 1.8.1库时直接启动，如需先编译上游库则加 `--build` 。每个算子的官方及自实现动态库在分配卡后分别构建。
 
 ```bash
-bash run_mlu_active.sh --run-id active02
-bash run_mlu_active.sh --run-id active02 --resume
+bash run_mlu_active.sh --run-id official02 --devices 0 1 2 3
+bash run_mlu_active.sh --run-id official02 --devices 0 1 2 3 --resume
 ```
 
-第一行启动全量任务。中断或出现失败后才使用第二行，已完整通过的算子会跳过，其余算子整体重跑。若修改了已通过算子的代码或计时环境，应换新编号。启动器调用 `benchmark.py --platform mlu580-x4 --format active` ，直接调用Python入口前须加载环境，使父进程能执行cnmon。
+第一行在0至3号卡上启动全量任务。中断或出现失败后才使用第二行，已完整通过的算子会跳过，其余算子整体重跑。若修改了已通过算子的代码或计时环境，应换新编号。启动器调用 `benchmark.py --platform mlu580-x4 --format active` ，直接调用Python入口前须加载环境，使父进程能执行cnmon。
 
 - 默认扫描物理0至7号卡。可用 `--devices 4 5 6 7` 限定范围，或用 `--operator mluops/abs` 选择算子，可重复。通过 `--dry-run` 只打印任务计划。
 - 每张卡同时运行一个算子，同一算子的两种实现顺序执行。调度依据是cnmon显示利用率和显存使用均为零、无关联进程。机器上的协作脚本通过文件锁互斥。长时间无卡可用时默认等待1800秒，可用 `--idle-timeout` 调整。

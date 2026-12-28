@@ -1,8 +1,10 @@
 # MLU-OPS 1.8.1
 
-在仓库根目录运行 `bash run_mlu_active.sh --run-id active02` 可测试全部77个算子。环境和计时细节见 [运行说明](../../../README.md) 。
+MLU580-X4上的77个算子、930个用例均通过正确性检查。37个算子移植了官方BANG C内核，23个混合使用官方内核和本地实现，另17个因上游对应路径依赖CNNL、未找到公开计算内核，仍保留自实现。 参见 [迁移清单](BANGC_PORTS.md) 和 [official01实测归档及历史对比](results/archive/official01/README.md) 。
 
-每个算子目录保留 `cases.json` 、自实现 `mlu_/kernel.mlu` 、官方入口 `official_/kernel.cpp` 和参考实现 `torch_/ref.py` 。调度器根据 [通用适配器清单](local_ports.json) 和各算子的 `cases.yaml` 识别两类测试，首次运行无需历史结果。
+在仓库根目录运行 `bash run_mlu_active.sh --run-id official02 --devices 0 1 2 3` 可测试全部77个算子。环境和计时细节见 [运行说明](../../../README.md) 。
+
+每个算子目录保留 `cases.json` 、本地实现 `mlu_/kernel.mlu` 、官方入口 `official_/kernel.cpp` 和参考实现 `torch_/ref.py` 。调度器根据 [通用适配器清单](local_ports.json) 和各算子的 `cases.yaml` 识别两类测试，首次运行无需历史结果。
 
 ## 上游构建和GTest
 

@@ -2,13 +2,13 @@
 
 基线tag为 `self-implemented-migration` ，上游提交为 `9b0c8565f28ba8313cf0e6895133f3c69c305dd3` 。
 
-仅abs、sqrt和div完成MLU580-X4实测。其余新移植的57个算子待CNCC编译、精度和性能验证。原有active02归档只反映基线。
+MLU580-X4上的77个算子、930个用例均通过正确性检查。37个算子移植了官方BANG C内核，23个混合使用官方内核和本地实现，另17个因上游对应路径依赖CNNL、未找到公开计算内核，仍保留自实现。 首批试点abs、sqrt和div计入官方内核移植。详见 [official01测试归档](results/archive/official01/README.md) 。
 
 官方设备代码保留上游许可和格式，入口适配当前用例。构建需使用固定版本的上游头文件，运行时不链接算子库。混合移植中的清零、转置、排序、坐标处理等步骤使用本地实现。保留自实现表示上游对应路径依赖CNNL，未找到可移植的公开计算内核。
 
 |算子|配置数|状态|说明|
 |---|---:|---|---|
-| [abs](abs/mlu_/kernel.mlu) |15|试点已实测|修正FP16双缓冲偏移|
+| [abs](abs/mlu_/kernel.mlu) |15|官方内核移植|修正FP16双缓冲偏移|
 | [active_rotated_filter_forward](active_rotated_filter_forward/mlu_/kernel.mlu) |12|官方内核移植||
 | [adam_w](adam_w/mlu_/kernel.mlu) |12|官方内核移植||
 | [ball_query](ball_query/mlu_/kernel.mlu) |12|官方内核移植||
@@ -24,7 +24,7 @@
 | [deform_roi_pool_backward](deform_roi_pool_backward/mlu_/kernel.mlu) |12|混合移植|本地初始化|
 | [deform_roi_pool_forward](deform_roi_pool_forward/mlu_/kernel.mlu) |12|官方内核移植||
 | [diff_iou_rotated_sort_vertices_forward](diff_iou_rotated_sort_vertices_forward/mlu_/kernel.mlu) |12|官方内核移植||
-| [div](div/mlu_/kernel.mlu) |12|试点已实测||
+| [div](div/mlu_/kernel.mlu) |12|官方内核移植||
 | [dynamic_point_to_voxel_backward](dynamic_point_to_voxel_backward/mlu_/kernel.mlu) |12|混合移植|官方索引计算，本地散射|
 | [dynamic_point_to_voxel_forward](dynamic_point_to_voxel_forward/mlu_/kernel.mlu) |12|混合移植|本地坐标去重，官方归约|
 | [fft](fft/mlu_/kernel.mlu) |12|混合移植|仅覆盖8至256的二次幂长度，使用本地R2C计划|
@@ -69,7 +69,7 @@
 | [roipoint_pool3d](roipoint_pool3d/mlu_/kernel.mlu) |12|混合移植|本地转置|
 | [rotated_feature_align_backward](rotated_feature_align_backward/mlu_/kernel.mlu) |12|混合移植|本地初始化|
 | [rotated_feature_align_forward](rotated_feature_align_forward/mlu_/kernel.mlu) |12|官方内核移植||
-| [sqrt](sqrt/mlu_/kernel.mlu) |16|试点已实测||
+| [sqrt](sqrt/mlu_/kernel.mlu) |16|官方内核移植||
 | [sqrt_backward](sqrt_backward/mlu_/kernel.mlu) |12|官方内核移植||
 | [sync_batch_norm_backward_elemt](sync_batch_norm_backward_elemt/mlu_/kernel.mlu) |12|保留自实现|CNNL|
 | [sync_batchnorm_backward_elemt_v2](sync_batchnorm_backward_elemt_v2/mlu_/kernel.mlu) |12|保留自实现|CNNL|
